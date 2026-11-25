@@ -22,9 +22,9 @@
 <link rel="icon" href="assets/marca/simbolo_cor_negativo.svg">
 <link rel="preload" href="assets/fonts/Unbounded.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/Manrope.woff" as="font" type="font/woff" crossorigin>
-<link rel="modulepreload" href="assets/app.js?v=46">
-<link rel="modulepreload" href="assets/icones.js?v=3">
-<link rel="modulepreload" href="assets/cases.js?v=26">
+<link rel="modulepreload" href="assets/app.js?v=48">
+<link rel="modulepreload" href="assets/icones.js?v=4">
+<link rel="modulepreload" href="assets/cases.js?v=27">
 <link rel="modulepreload" href="assets/cases-data.js?v=7">
 <link rel="stylesheet" href="assets/cases.css?v=31">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" defer></script>
@@ -516,7 +516,6 @@ dialog { color: var(--nevoa); }
 .tool .ico { vertical-align: -.15em; margin-right: .32em; }
 .grupos { margin-top: var(--s2); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s2); }
 .grupo { grid-column: span 2; }
-.grupo:nth-child(n+4) { grid-column: span 3; }
 .grupo { padding: var(--s3); }
 .grupo .chips { margin-top: var(--s2); }
 .grupo .chips li { color: var(--nevoa); }
@@ -577,7 +576,7 @@ dialog { color: var(--nevoa); }
   .sobre-foto { max-width: 420px; }
   .metodo-grid, .grupos { grid-template-columns: 1fr 1fr; }
   .depo-grid { grid-template-columns: 1fr; }
-  .grupo, .grupo:nth-child(n+4) { grid-column: auto; }
+  .grupo { grid-column: auto; }
   .grupo:last-child { grid-column: 1 / -1; }
   .stories { grid-template-columns: 1fr; row-gap: var(--s6); }
   .faz-stops { display: none; }
@@ -898,7 +897,7 @@ dialog { color: var(--nevoa); }
     <div class="sec-head">
       <p class="rotulo" data-fade>Linha editorial&nbsp;· Cineteatro São Luiz</p>
       <h2 id="carr-t" class="titulo h2" data-split="words" data-stagger="80">Carrosséis educativos</h2>
-      <p class="lead" data-fade data-delay="200">Criei as seis editorias que organizam a pauta do Cineteatro, cada uma com objetivo e KPIs próprios, e 40% da pauta passou a ser repertório. Os carrosséis educativos reforçam a casa como lugar de formação de público: aprofundam cinema, teatro e música para quem busca mais do que a agenda. Escrevo parte deles e faço o briefing dos demais. Gire as pastas e clique na da frente para abrir.</p>
+      <p class="lead" data-fade data-delay="200">Criei as seis editorias que organizam a pauta do Cineteatro, cada uma com objetivo e KPIs próprios, e 40% da pauta passou a ser repertório. Os carrosséis educativos reforçam a casa como lugar de formação de público: aprofundam cinema, teatro e música para quem busca mais do que a agenda. Pautei e escrevi esses carrosséis. Gire as pastas e clique na da frente para abrir.</p>
     </div>
     <div class="anel" aria-label="Carrosséis"></div>
     <div class="anel-ctrl">
@@ -960,6 +959,7 @@ dialog { color: var(--nevoa); }
         <p class="rotulo">Equipe e automações com Inteligência Artificial</p>
         <h3>Rotina de equipe e automações com Inteligência Artificial</h3>
         <p class="auto-txt">Pauto, faço o briefing e oriento uma equipe de três pessoas, em design, texto e vídeo. Monto o planejamento editorial do mês a partir da programação definida pela gestão e pela curadoria do Cineteatro e apresento à gestão o relatório mensal de resultados. Também participei da seleção de três estagiários e acompanho o desenvolvimento deles.</p>
+        <p class="auto-txt">No dia a dia, uso o Claude de forma avançada: foi com ele que criei este portfólio, os dashboards do Cineteatro e motions para as redes.</p>
       </div>
       <div>
       <p class="auto-txt auto-intro">As tarefas rodam no ClickUp, e uso automações com Claude e Zapier para tirar trabalho manual do caminho:</p>
@@ -992,7 +992,8 @@ dialog { color: var(--nevoa); }
     <div class="grupos">
       <div class="grupo glass" data-rise data-delay="100"><p class="rotulo">Gestão de tarefas</p><ul class="chips"><li data-tool="clickup">ClickUp</li><li data-tool="trello">Trello</li><li data-tool="asana">Asana</li><li data-tool="notion">Notion</li></ul></div>
       <div class="grupo glass" data-rise data-delay="160"><p class="rotulo">Dados e pesquisa</p><ul class="chips"><li data-tool="googleanalytics">GA4</li><li data-tool="googlesearchconsole">Search Console</li><li data-tool="looker">Looker Studio</li><li data-tool="googlesheets">Google Sheets</li><li>Entrevistas com público</li></ul></div>
-      <div class="grupo glass" data-rise data-delay="220"><p class="rotulo">Mídia e canais digitais</p><ul class="chips"><li data-tool="meta">Meta&nbsp;Ads</li><li data-tool="googleads">Google&nbsp;Ads</li><li data-tool="meta">Meta Business Suite</li><li data-tool="instagram">Instagram</li><li data-tool="tiktok">TikTok</li><li data-tool="linkedin">LinkedIn</li><li data-tool="youtube">YouTube</li><li data-tool="whatsapp">WhatsApp Business</li><li data-tool="lojaintegrada">Loja Integrada</li></ul></div>
+      <div class="grupo glass" data-rise data-delay="220"><p class="rotulo">Mídia e canais digitais</p><ul class="chips"><li data-tool="meta">Meta&nbsp;Ads</li><li data-tool="googleads">Google&nbsp;Ads</li><li data-tool="instagram">Instagram</li><li data-tool="tiktok">TikTok</li><li data-tool="linkedin">LinkedIn</li><li data-tool="youtube">YouTube</li><li data-tool="whatsapp">WhatsApp Business</li><li data-tool="lojaintegrada">Loja Integrada</li></ul></div>
+      <div class="grupo glass" data-rise data-delay="250"><p class="rotulo">Agendamento e gestão de redes</p><ul class="chips"><li data-tool="mlabs">mLabs</li><li data-tool="etus">Etus</li><li data-tool="meta">Meta Business Suite</li></ul></div>
       <div class="grupo glass" data-rise data-delay="280"><p class="rotulo">CRM, automação e Inteligência Artificial</p><ul class="chips"><li data-tool="rdstation">RD Station</li><li data-tool="manychat">Manychat</li><li data-tool="zapier">Zapier</li><li data-tool="claude">Claude</li></ul></div>
       <div class="grupo glass" data-rise data-delay="340"><p class="rotulo">Criação</p><ul class="chips"><li data-tool="adobephotoshop">Photoshop</li><li data-tool="adobeillustrator">Illustrator</li><li data-tool="canva">Canva</li><li data-tool="capcut">CapCut</li></ul></div>
     </div>
@@ -1076,7 +1077,7 @@ dialog { color: var(--nevoa); }
     <div class="contato-esq">
       <div>
         <h2 id="cont-t" class="titulo" data-split="words" data-stagger="90">Vamos conversar?</h2>
-        <p class="lead" data-fade data-delay="250">Estou aberto a vagas em estratégia digital, growth, conteúdo e mídias sociais.</p>
+        <p class="lead" data-fade data-delay="250">Estou aberto a vagas em conteúdo, social media, mídia, inbound e automação de marketing.</p>
       </div>
       <div class="contato-acoes" data-rise data-delay="300">
         <a class="btn" href="#contato" data-k="mail"><span data-t="email">Enviar e&#8288;-&#8288;mail</span> <svg viewBox="0 0 13.7 10.7" aria-hidden="true"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></a>
@@ -1148,8 +1149,8 @@ a.hwf-link:focus-visible, .hwf-up:focus-visible { outline: 1px solid currentColo
   </div>
 </dialog>
 
-<script type="module" src="assets/app.js?v=46"></script>
-<script type="module" src="assets/cases.js?v=26"></script>
+<script type="module" src="assets/app.js?v=48"></script>
+<script type="module" src="assets/cases.js?v=27"></script>
 <!-- O model-viewer é carregado pelo cases.js quando a seção de cases se aproxima -->
 </body>
 </html>

@@ -1,4 +1,4 @@
-import ICONS from "./icones.js?v=3";
+import ICONS from "./icones.js?v=4";
 import { createGlassFolder } from "./glass-folder.js";
 document.documentElement.classList.add("js");
 
@@ -289,10 +289,10 @@ const makeSlider = (root) => {
 // ───────── 3 · Trajetória vertical ─────────
 const TRAJ = [
   { ano: "2017\u00a0–\u00a02019", onde: "EEEP Leonel de Moura Brizola", papel: "Comunicação, Imagem e Styling", txt: "Onde comecei a produzir conteúdo: cena, luz, foto e narrativa. É a base visual que levo até hoje para campanhas." },
-  { ano: "2020\u00a0–\u00a02021", onde: "AGP Marketing", papel: "Social media", txt: "Meu primeiro trabalho no digital: conteúdo para marcas de moda infantil, moda casual, moda praia e acessórios." },
-  { ano: "2021", onde: "Fargo\u00a0· Bolsas e sapatos", papel: "Assistente de Marketing e E\u2060-\u2060commerce", txt: "Campanhas de social media e e\u2060-\u2060commerce com foco em conversão, copy, peças e vídeos, ações com influenciadores e lançamento de coleção com catálogos temáticos. Em paralelo, atendi como freelancer marcas como UAU Conceito, La Reine e Theresa Montenegro." },
+  { ano: "2020\u00a0–\u00a02021", onde: "AGP Marketing", papel: "Social media", txt: "Meu primeiro trabalho no digital, em agência: conteúdo para marcas de moda infantil, moda casual, moda praia e acessórios." },
+  { ano: "2021", onde: "Fargo\u00a0· Bolsas e sapatos", papel: "Assistente de Marketing e E\u2060-\u2060commerce", txt: "Campanhas de social media e e\u2060-\u2060commerce com foco em conversão, copy, peças e vídeos, ações com influenciadores e lançamento de coleção com catálogos temáticos. Em paralelo, atendia como freelancer várias marcas ao mesmo tempo, como UAU Conceito, La Reine e Theresa Montenegro." },
   { ano: "2022", onde: "Freelancer", papel: "Marketing digital", txt: "" }, // PENDENTE: descrição curta do que fiz nos freelas
-  { ano: "2023 – 2025", onde: "Desenrolado · Enem Action (YDUQS)", papel: "Analista de Marketing Digital", txt: "Inbound, CRO, conteúdo e monitoramento de patrocinados para o Enem Action." },
+  { ano: "2023 – 2025", onde: "Desenrolado · Enem Action (YDUQS)", papel: "Analista de Marketing Digital", txt: "Na agência Desenrolado, atendi o Enem Action com inbound, CRO, conteúdo e monitoramento de patrocinados." },
   { ano: "2025 – hoje", onde: "Cineteatro São Luiz", papel: "Gestão de Comunicação Digital", txt: "Equipamento da Secult CE gerido pelo Instituto Dragão do Mar. Planejamento digital, linha editorial, dados para a curadoria e orientação da equipe de criação de conteúdo." },
 ];
 const initTimeline = () => {
@@ -601,8 +601,8 @@ const initCarousels = () => {
 
 // ───────── Contato, gaveta e menu ─────────
 // ───────── Materiais dos cases: o texto acompanha a imagem do carrossel ─────────
-const ISCA_OQUE = ["Pesquisa de pautas e temas sociais em alta entre os estudantes", "Briefing da isca digital: público, tema e objetivo", "Diretrizes de redação e de design para a equipe de criação", "Plano de divulgação inbound: redes, landing page, e\u2060-\u2060mail e WhatsApp", "Meta de geração de leads e acompanhamento dos resultados por campanha"];
-const ISCA_COMO = "Defini o tema a partir da pesquisa de pauta, escrevi o briefing, orientei a redação e a direção de arte e acompanhei os leads gerados pela landing page e pelas campanhas.";
+const ISCA_OQUE = ["Pesquisa de pautas e temas sociais em alta entre os estudantes", "Briefing da isca digital: público, tema e objetivo", "Redação completa do material e diretrizes de design para a equipe de criação", "Plano de divulgação inbound: redes, landing page, e\u2060-\u2060mail e WhatsApp", "Meta de geração de leads e acompanhamento dos resultados por campanha"];
+const ISCA_COMO = "Defini o tema a partir da pesquisa de pauta, escrevi o briefing e todo o texto do material, orientei a direção de arte e acompanhei os leads gerados pela landing page e pelas campanhas.";
 const ISCA_HAB = ["Inbound marketing", "Pesquisa de pauta", "Briefing", "Nutrição de leads"];
 const ISCA_FERR = ["RD Station", "Meta Ads", "Google Analytics 4", "WhatsApp"];
 const FAZSOL = { r: "Fargo · campanha de verão", b: "Entender a campanha",
