@@ -1,8 +1,8 @@
 // ───────── Cases · inventário: um RPG de equipamentos para os projetos ─────────
 // Depende de: window.gsap (carregado antes), <model-viewer> (módulo do CDN), window.VINNI (exposto por app.js:
 // MATERIAIS com os textos de cada material, TOOL_SLUG e abrirMaterial, que abre o pop-up de detalhes).
-import { PROJECTS as BASE, FILTROS } from "./cases-data.js?v=7";
-import ICONS from "./icones.js?v=4";
+import { PROJECTS as BASE, FILTROS } from "./cases-data.js?v=11";
+import ICONS from "./icones.js?v=6";
 
 const section = document.querySelector("#cases");
 // O GSAP vem do CDN e o VINNI é criado pelo app.js: se algum ainda não chegou, espera (até 10 s) antes de iniciar
@@ -63,7 +63,7 @@ function iniciar() {
         el.setAttribute("role", "option"); el.setAttribute("aria-label", `${pad(i + 1)} · ${p.titulo}`);
         // miniatura leve (320 px) no slot; o arquivo grande só é usado na lupa e no visualizador. "loading" vem antes de "src" para valer.
         const addImg = (src, cls) => { const img = document.createElement("img"); img.loading = "lazy"; img.decoding = "async"; img.alt = ""; img.src = src.replace(/\/(capas|moda)\//, "/$1/mini/"); if (cls) img.className = cls; el.appendChild(img); };
-        if (p.thumb2) { el.classList.add("par"); addImg(p.thumb2, "ensaio"); addImg(p.thumb, "campanha"); } else addImg(p.thumb);
+        if (p.thumb2) { el.classList.add("par"); if (p.pilha) el.classList.add("pilha"); addImg(p.thumb, "campanha"); addImg(p.thumb2, "ensaio"); } else addImg(p.thumb);
         el.addEventListener("click", () => selectCase(i));
       } else { el.setAttribute("aria-hidden", "true"); el.insertAdjacentHTML("beforeend", "—"); }
       grid.insertBefore(el, cursor);
@@ -126,6 +126,9 @@ function iniciar() {
     $('[data-bloco="resultados"]').hidden = !temDados;
     $f("resultados").innerHTML = temDados ? p.resultados.map((r) =>
       `<div class="kpi"><span class="rotulo">${esc(r.label)}</span><strong class="kpi-valor" data-valor="${esc(r.valor)}">${esc(r.valor)}</strong><span class="kpi-fonte">${esc(r.fonte)}</span></div>`).join("") : "";
+    const links = p.links || [];
+    $('[data-bloco="links"]').hidden = !links.length;
+    $f("links").innerHTML = links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${icone("youtube")}<span>${esc(l.nome)}</span><span class="ficha-link-seta" aria-hidden="true">↗</span><span class="sr-only"> (abre o YouTube em outra aba)</span></a></li>`).join("");
     $f("missao").textContent = p.missao;
     $f("habilidades").innerHTML = p.habilidades.map((h) => `<li>${esc(h)}</li>`).join("");
     $f("entregas").innerHTML = p.entregas.slice(0, 3).map((e) => `<li>${esc(e)}</li>`).join("");
@@ -166,7 +169,10 @@ function iniciar() {
     modelViewer.style.setProperty("--inclinacao", p.orbita.inclinacao);
   }
   // Celular: itens horizontais ganham ~28% de tamanho; os em pé já ocupam bem a altura do palco
-  const raioPara = (p) => (innerWidth <= 640 && !p.vertical ? `${parseFloat(p.orbita.raio) * 0.78}%` : p.orbita.raio);
+  // PERTO aproxima a câmera de todos os projetos: a peça é o centro do inventário e precisa aparecer grande
+  const PERTO = 0.2; // o model-viewer limita a distância máxima (~105%); abaixo disso a peça cresce de fato
+  // os itens em pé (e-books) são altos: ficam um pouco mais longe para caber inteiros na altura do palco
+  const raioPara = (p) => `${(parseFloat(p.orbita.raio) * PERTO * (p.vertical ? 1.38 : innerWidth <= 640 ? 1.1 : 1)).toFixed(1)}%`;
   const flashIgnicao = () => gsap.timeline()
     .fromTo(ignicao, { scale: .05, opacity: 0 }, { scale: .35, opacity: 1, duration: .18, ease: "power2.out" })
     .to(ignicao, { scale: 1.4, opacity: 0, duration: .7, ease: "power2.out" });
@@ -351,7 +357,7 @@ function iniciar() {
 
 /* ---------- Lupa (desktop) e imagem em tela cheia (toque) ---------- */
 // O model-viewer devolve o ponto exato da imagem (UV) sob o cursor e o material atingido; com isso a lupa mostra
-// o trecho certo do arquivo original mesmo com o card inclinado. Nas campanhas de moda, "ensaio" é a imagem de trás.
+// o trecho certo do arquivo original mesmo com o card inclinado. Nos itens com duas peças, "ensaio" é o material da imagem de trás.
 const mouseFino = matchMedia("(hover: hover) and (pointer: fine)");
 const imagemDe = (p, material) => (material === "ensaio" && p.thumb2 ? p.thumb2 : p.thumb);
 const tamanhos = new Map();
@@ -397,7 +403,7 @@ const abrirVisor = () => {
   const p = PROJECTS[current]; if (!p) return;
   visor.querySelector(".cases-visor-titulo").textContent = p.titulo;
   visor.querySelector(".cases-visor-imagens").innerHTML = [p.thumb, p.thumb2].filter(Boolean)
-    .map((src, i) => `<img src="${src}" alt="${esc(p.titulo)}${i ? " · ensaio" : ""}" decoding="async">`).join("");
+    .map((src, i) => `<img src="${src}" alt="${esc(p.titulo)}${i ? ` · ${p.legenda2 || "ensaio"}` : ""}" decoding="async">`).join("");
   esconderLupa(); visor.showModal();
   const cx = visor.querySelector(".cases-visor-imagens"); cx.scrollTop = 0; cx.scrollLeft = 0;
 };

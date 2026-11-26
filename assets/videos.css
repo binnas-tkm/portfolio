@@ -1,0 +1,113 @@
+/* ───────── Vídeos: ilha de edição (player + faixas V1, V2, V3) ───────── */
+.ilha { margin-top: var(--head); display: grid; grid-template-columns: var(--cols); gap: var(--gap); align-items: start; }
+.ilha-palco { position: sticky; top: calc(var(--s7) + var(--s2)); justify-self: center; width: min(100%, 300px); }
+
+/* Player no mesmo aparelho dos stories, para as duas seções conversarem */
+.tela { position: relative; aspect-ratio: 9 / 16; border-radius: 27px; overflow: hidden; background: var(--concreto); cursor: pointer; }
+.tela video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* vídeo horizontal: aparece inteiro, com faixas escuras, como num celular de verdade */
+.tela.contido video { object-fit: contain; background: #000; }
+.tela-estado { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
+  background: radial-gradient(60% 40% at 50% 50%, rgb(14 12 19 / .45), transparent 70%); opacity: 0; transition: opacity .3s var(--ease); }
+.tela-estado svg { width: 58px; height: 58px; filter: drop-shadow(0 6px 18px rgb(14 12 19 / .5)); }
+.tela.pausado .tela-estado { opacity: 1; }
+.tela .tela-som { position: absolute; right: 12px; bottom: 12px; z-index: 2; width: 42px; height: 42px; background: rgb(14 12 19 / .55);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--nevoa); }
+.tela-som svg { width: 17px; height: 17px; }
+.tela-som .on { display: none; }
+.tela-som[aria-pressed="true"] .on { display: block; }
+.tela-som[aria-pressed="true"] .off { display: none; }
+.tela-som[hidden] { display: none; }
+
+/* Detalhes do vídeo que está tocando: empresa e formato, título, habilidades e a linha de progresso */
+.faixas-box { min-width: 0; }
+.faixa-detalhe { padding-bottom: var(--s4); border-bottom: 1px solid var(--nevoa-12); }
+.faixa-detalhe .faixa-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; }
+.faixa-detalhe .faixa-meta .rotulo { color: var(--nevoa-50); }
+.faixa-titulo { margin: var(--s1) 0 0; font-family: var(--font-titulo); font-weight: 500; font-size: clamp(22px, 2vw, 30px); letter-spacing: -.03em; line-height: 1.15; text-wrap: balance; }
+.faixa-detalhe .chips { margin-top: var(--s2); }
+
+/* Trilha: fio pontilhado; a parte já assistida acende no gradiente da marca, com a brasa como cabeça de leitura */
+.trilha { display: block; position: relative; height: 14px; margin-top: var(--s3); }
+.trilha::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed var(--nevoa-12); }
+.trilha i { position: absolute; left: 0; top: calc(50% - 1px); height: 2px; width: calc(var(--p, 0) * 100%); border-radius: 2px;
+  background: linear-gradient(90deg, var(--crepusculo), var(--rubro) 55%, var(--brasa) 85%, var(--ambar)); }
+.trilha b { position: absolute; top: 50%; left: calc(var(--p, 0) * 100%); width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
+  background: var(--brasa); box-shadow: 0 0 0 5px rgb(255 122 26 / .18), 0 0 18px rgb(255 122 26 / .7); }
+
+/* Aviso e setas acima da trilha de capas */
+.faixas-topo { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); margin: var(--s4) 0 var(--s2); }
+.faixas-dica { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 13.5px; color: var(--nevoa-70); }
+.faixas-dica b { font-weight: 600; color: var(--nevoa); }
+.faixas-dica-ico { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--brasa); color: var(--noite); }
+.faixas-dica-ico svg, .faixa-play svg { width: 10px; height: 10px; margin-left: 1px; }
+.so-toque { display: none; }
+@media (hover: none) { .so-mouse { display: none; } .so-toque { display: inline; } }
+.faixas-setas { display: flex; gap: 8px; flex: none; }
+.faixas-setas .seta { width: 40px; height: 40px; }
+.faixas-setas .seta:disabled { opacity: .3; pointer-events: none; }
+
+/* Trilha de capas: todos os vídeos à vista, lado a lado, como clipes numa linha do tempo */
+.faixas { list-style: none; margin: 0; padding: 4px 2px 10px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; overscroll-behavior-x: contain; }
+.faixas::-webkit-scrollbar { display: none; }
+.faixa { position: relative; flex: 0 0 clamp(108px, 9vw, 132px); scroll-snap-align: start; }
+.faixa-capa { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: var(--concreto);
+  box-shadow: 0 0 0 1px var(--nevoa-12); transition: box-shadow .3s, transform .4s var(--ease); }
+.faixa-capa img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.85) brightness(.82); transition: filter .3s; }
+.faixa-capa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgb(14 12 19 / .7)); }
+.faixa-id { position: absolute; left: 9px; top: 8px; z-index: 1; font-family: var(--font-titulo); font-size: 11px; font-weight: 500; letter-spacing: .06em; color: var(--nevoa); }
+.faixa-play { position: absolute; left: 50%; top: 50%; z-index: 1; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; display: grid; place-items: center;
+  background: rgb(14 12 19 / .5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: var(--nevoa); opacity: 0; transition: opacity .3s, background-color .3s; }
+/* barra fina de progresso na base da capa que está tocando */
+.faixa-barra { position: absolute; left: 0; bottom: 0; z-index: 1; height: 3px; width: calc(var(--p, 0) * 100%); background: var(--brasa); }
+.faixa .faixa-corpo { margin-top: 8px; }
+.faixa .faixa-meta, .faixa .faixa-txt, .faixa .trilha { display: none; }
+.faixa h3 { margin: 0; font-family: var(--font-texto); font-weight: 600; font-size: 13px; letter-spacing: 0; line-height: 1.3; color: var(--nevoa-70);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; transition: color .3s; }
+/* o botão fica no título e se estende sobre a capa inteira */
+.faixa-btn { all: unset; cursor: pointer; }
+.faixa-btn::after { content: ""; position: absolute; inset: 0; }
+.faixa:has(.faixa-btn:focus-visible) .faixa-capa { box-shadow: 0 0 0 2px var(--brasa); }
+.faixa:hover .faixa-capa { transform: translateY(-3px); }
+.faixa:hover .faixa-capa img { filter: none; }
+.faixa:hover .faixa-play { opacity: 1; background: var(--brasa); color: var(--noite); }
+.faixa:hover h3 { color: var(--nevoa); }
+.faixa.ativa .faixa-capa { box-shadow: 0 0 0 2px var(--brasa), 0 10px 24px -10px rgb(255 122 26 / .6); }
+.faixa.ativa .faixa-capa img { filter: none; }
+.faixa.ativa .faixa-id { color: var(--brasa); }
+.faixa.ativa .faixa-play { opacity: 0; }
+.faixa.ativa h3 { color: var(--nevoa); }
+.faixa.ativa .faixa-btn { cursor: default; }
+
+/* ───────── Como eu trabalho: apresentações à gestão ───────── */
+.mesa { margin-top: var(--s2); padding: clamp(24px, 3.4vw, 48px); }
+.mesa-head { display: grid; grid-template-columns: var(--cols); gap: var(--gap); align-items: end; }
+.mesa-head h3 { margin-top: var(--s2); font-family: var(--font-titulo); font-weight: 500; font-size: clamp(22px, 2vw, 30px); letter-spacing: -.03em; line-height: 1.12; }
+.mesa-head .auto-txt { margin: 0; }
+.mosaico { margin-top: var(--s5); display: grid; grid-template-columns: 3fr 3fr 3.4fr; grid-template-rows: 1fr 1fr; gap: var(--s2); aspect-ratio: 2.36 / 1; }
+.mosaico figure { position: relative; margin: 0; border-radius: 12px; overflow: hidden; background: var(--concreto); min-height: 0; }
+.mosaico .alto { grid-row: span 2; }
+.mosaico img, .mosaico video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.mosaico figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 14px 12px; pointer-events: none;
+  background: linear-gradient(transparent, rgb(14 12 19 / .82)); font-size: 13px; line-height: 1.35; color: var(--nevoa); }
+.mosaico figcaption .rotulo { display: block; color: var(--brasa); font-size: 10px; margin-bottom: 2px; }
+.mosaico .tela { position: absolute; inset: 0; border-radius: 0; aspect-ratio: auto; }
+.mosaico .tela .tela-som { bottom: auto; top: 12px; }
+
+@media (max-width: 1100px) {
+  .ilha { grid-template-columns: 1fr; }
+  .ilha-palco { position: relative; top: 0; width: min(300px, 72vw); }
+  .mesa-head { grid-template-columns: 1fr; gap: var(--s3); }
+}
+@media (max-width: 720px) {
+  .ilha { gap: var(--s5); }
+  .faixa { flex-basis: 112px; }
+  .mosaico { grid-template-columns: 1fr 1fr; grid-template-rows: none; aspect-ratio: auto; }
+  .mosaico .alto { grid-row: auto; aspect-ratio: 3 / 4; }
+  .mosaico .largo { grid-column: span 2; aspect-ratio: 17 / 10; }
+  /* nas peças estreitas fica só o rótulo, para a legenda não cobrir a foto */
+  .mosaico .alto figcaption { padding: 28px 10px 10px; font-size: 0; }
+  .mosaico .alto figcaption .rotulo { margin: 0; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .faixa-capa { transition: none; } }

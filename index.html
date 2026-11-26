@@ -22,19 +22,19 @@
 <link rel="icon" href="assets/marca/simbolo_cor_negativo.svg">
 <link rel="preload" href="assets/fonts/Unbounded.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/Manrope.woff" as="font" type="font/woff" crossorigin>
-<link rel="modulepreload" href="assets/app.js?v=48">
-<link rel="modulepreload" href="assets/icones.js?v=4">
-<link rel="modulepreload" href="assets/cases.js?v=27">
-<link rel="modulepreload" href="assets/cases-data.js?v=7">
-<link rel="stylesheet" href="assets/cases.css?v=31">
+<link rel="modulepreload" href="assets/app.js?v=66">
+<link rel="modulepreload" href="assets/icones.js?v=6">
+<link rel="modulepreload" href="assets/cases.js?v=39">
+<link rel="modulepreload" href="assets/cases-data.js?v=11">
+<link rel="stylesheet" href="assets/cases.css?v=37">
+<link rel="stylesheet" href="assets/videos.css?v=9">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" defer></script>
-<link rel="modulepreload" href="assets/glass-folder.js">
+<link rel="modulepreload" href="assets/glass-folder.js?v=2">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script src="assets/boot.js"></script>
 <style>
 @font-face { font-family: "Unbounded"; src: url("assets/fonts/Unbounded.woff") format("woff"), url("assets/fonts/Unbounded.ttf") format("truetype"); font-weight: 200 900; font-display: swap; }
 @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope.woff") format("woff"), url("assets/fonts/Manrope.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
-@font-face { font-family: "Instrument Serif"; src: url("assets/fonts/InstrumentSerif-Italic.woff") format("woff"), url("assets/fonts/InstrumentSerif-Italic.ttf") format("truetype"); font-style: italic; font-display: swap; }
 
 /* Paleta Vinni 2026 — 07_cores/tokens.css */
 :root {
@@ -45,7 +45,6 @@
   --noite-70: rgb(14 12 19 / .72); --noite-50: rgb(14 12 19 / .5); --noite-12: rgb(14 12 19 / .12);
   --font-titulo: "Unbounded", system-ui, sans-serif;
   --font-texto: "Manrope", system-ui, sans-serif;
-  --font-acento: "Instrument Serif", Georgia, serif;
   --ease: cubic-bezier(.2, 0, 0, 1);
   --ease-plate: cubic-bezier(.33, 0, 0, 1);
   --gutter: clamp(20px, 3.4vw, 56px);
@@ -58,7 +57,10 @@
 --cols: minmax(0, 5fr) minmax(0, 7fr);
 --cols-r: minmax(0, 7fr) minmax(0, 5fr);
 --edge: max(var(--gutter), calc((100% - var(--max)) / 2));
---r: 18px;
+--r: 8px;
+/* metade de cada passagem entre seções (a passagem inteira tem o dobro) e o amanhecer que sai da faixa de marcas */
+--lado: clamp(150px, 17vw, 260px);
+--pe: calc(var(--lado) * 1.6);
   color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -73,23 +75,25 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 ul, ol, dl, dd, p, h1, h2, h3, figure, blockquote { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-:focus-visible { outline: 1px solid var(--ambar); outline-offset: 3px; }
+:focus-visible { outline: 1px solid var(--brasa); outline-offset: 3px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .wrap { width: min(var(--max), 100% - var(--gutter) * 2); margin-inline: auto; }
 
-/* Tipografia (manual, slide 16): Unbounded nos títulos, Manrope no texto, Instrument Serif só como destaque raro */
-.titulo { font-family: var(--font-titulo); font-weight: 500; line-height: 1.02; letter-spacing: -.03em; }
-h1, h2, h3, h4, .titulo, .rotulo, .tl-head b, .plate-frente, .slide-leg, blockquote { text-wrap: balance; }
+/* Tipografia (manual v3.3, p. 18): Unbounded 300 e 600 no mesmo título, entrelinha 1,06 e tracking -3%; Manrope no texto. Sem serifa. */
+.titulo { font-family: var(--font-titulo); font-weight: 300; line-height: 1.06; letter-spacing: -.03em; }
+h1, h2, h3, h4, .titulo, .rotulo, .tl-head b, .slide-leg, blockquote { text-wrap: balance; }
 p, li, dd, .lead { text-wrap: pretty; }
 .h2 { font-size: clamp(32px, 3.6vw, 56px); }
-.acento { font-family: var(--font-acento); font-style: italic; font-weight: 400; letter-spacing: 0; color: var(--ambar); }
+/* o destaque é o peso firme (600) da mesma fonte, na mesma cor: o contraste entre leve e firme cria a hierarquia */
+.acento { font-weight: 600; }
 .ponto { color: var(--brasa); }
-.rotulo { font-family: var(--font-titulo); font-size: 11px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; line-height: 1.6; color: var(--nevoa-50); }
+.rotulo { font-family: var(--font-titulo); font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; line-height: 1.6; color: var(--nevoa-50); }
 .lead { font-size: clamp(16px, 1.25vw, 19px); line-height: 1.6; color: var(--nevoa-70); }
 .sec { position: relative; padding-block: var(--sec); }
 .sec-head { display: grid; gap: var(--s2); max-width: 820px; }
 .sec-head .lead { margin-top: var(--s1); }
-.glass { background: linear-gradient(160deg, rgb(242 238 232 / .09), rgb(242 238 232 / .03)); border: 1px solid var(--nevoa-12); border-radius: var(--r); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); }
+/* superfície escura do manual: Concreto, chapado, com fio de 1 px (sem vidro e sem gradiente em painel) */
+.glass { background: rgb(43 40 48 / .72); border: 1px solid var(--nevoa-12); border-radius: var(--r); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chips li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 9px; border-radius: 99px; border: 1px solid var(--nevoa-12); font-size: 12.5px; color: var(--nevoa-70); }
 /* Toda ferramenta ou plataforma citada leva o símbolo dela ao lado */
@@ -106,54 +110,24 @@ p, li, dd, .lead { text-wrap: pretty; }
 .js [data-rise], .js [data-fade] { opacity: 0; }
 
 /* Botões */
-/* Botões: mesmo anel de metal líquido das setas (definido em .seta) e, no hover, preenchimento no gradiente da marca */
-.btn { position: relative; display: inline-flex; align-items: center; gap: 16px; overflow: hidden; isolation: isolate; height: 52px; padding: 0 22px; border-radius: 12px; border: 0; color: var(--nevoa); font-family: var(--font-titulo); font-size: 12.5px; font-weight: 500; letter-spacing: .03em; white-space: nowrap;
-  background: radial-gradient(120% 140% at 50% 0%, rgb(242 238 232 / .06), transparent 70%); }
-.btn::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(100deg, #6A4C9C 0%, #D9472B 55%, #FF7A1A 85%, #FFB547 115%); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease-plate); }
-.btn::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1.5px; pointer-events: none;
-  background:
-    conic-gradient(from var(--seta-a), transparent 0deg, rgb(106 76 156 / .9) 50deg, #FF7A1A 95deg, #FFB547 115deg, #FF7A1A 135deg, transparent 185deg 360deg),
-    conic-gradient(from calc(var(--seta-a) * -.6), #2B2830, #8E8A95 45deg, #3A3640 95deg, #D9D4DC 150deg, #2B2830 205deg, #75717C 270deg, #2B2830);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: seta-gira 9s linear infinite; transition: filter .25s; }
-.btn + .btn::after { animation-delay: -4.5s; }
-.btn:hover::before, .btn:focus-visible::before { transform: scaleX(1); }
-.btn:hover::after, .btn:focus-visible::after { filter: brightness(1.3); }
-.btn:focus-visible { outline: 1px solid var(--ambar); outline-offset: 4px; }
+/* Botões: contorno fino em Névoa, raio do manual; no foco e no hover a brasa acende (a brasa é o foco de leitura) */
+.btn { position: relative; display: inline-flex; align-items: center; gap: 16px; height: 52px; padding: 0 22px; border-radius: var(--r); border: 1px solid var(--nevoa-30); color: var(--nevoa); font-family: var(--font-titulo); font-size: 12.5px; font-weight: 500; letter-spacing: .03em; white-space: nowrap;
+  background: transparent; transition: border-color .25s var(--ease), background-color .25s var(--ease), color .25s var(--ease); }
+.btn:hover, .btn:focus-visible { border-color: var(--brasa); background-color: rgb(255 122 26 / .1); }
+.btn:focus-visible { outline: 1px solid var(--brasa); outline-offset: 4px; }
 .btn svg { width: 14px; height: 11px; flex: none; transition: transform .15s var(--ease); }
 .btn:hover svg { transform: translateX(4px); }
 .btn--escuro { background: var(--noite); }
 .link { transition: color .15s var(--ease); }
-.link:hover { color: var(--ambar); }
+.link:hover { color: var(--brasa); }
 
 /* Setas e pontos dos carrosséis */
-/* Setas com anel de metal líquido: base metálica que gira devagar num sentido e um feixe de luz no gradiente
-   da marca (Crepúsculo → Brasa → Âmbar) circulando no outro. Tudo em CSS (conic-gradient + máscara de anel). */
-@property --seta-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.seta { position: relative; isolation: isolate; width: 46px; height: 46px; border-radius: 50%; border: 0; display: grid; place-items: center; flex: none;
-  background: radial-gradient(circle at 50% 28%, rgb(242 238 232 / .07), transparent 68%); transition: background .25s; }
-.seta::before, .seta::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; z-index: -1;
-  animation: seta-gira 7s linear infinite; }
-.seta::before { inset: 0; padding: 1.5px;
-  background:
-    conic-gradient(from var(--seta-a), transparent 0deg, rgb(106 76 156 / .9) 50deg, #FF7A1A 95deg, #FFB547 115deg, #FF7A1A 135deg, transparent 185deg 360deg),
-    conic-gradient(from calc(var(--seta-a) * -.6), #2B2830, #8E8A95 45deg, #3A3640 95deg, #D9D4DC 150deg, #2B2830 205deg, #75717C 270deg, #2B2830);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  transition: padding .25s, filter .25s; }
-/* brilho difuso que acompanha o feixe, bem discreto */
-.seta::after { inset: -3px; opacity: .28; filter: blur(5px);
-  background: conic-gradient(from var(--seta-a), transparent 0deg, #6A4C9C 50deg, #FF7A1A 100deg, #FFB547 118deg, transparent 180deg 360deg);
-  -webkit-mask: radial-gradient(closest-side, transparent 72%, #000 86%, transparent 100%);
-  mask: radial-gradient(closest-side, transparent 72%, #000 86%, transparent 100%); transition: opacity .25s; }
-.seta.next::before, .seta.next::after { animation-delay: -3.5s; }
-@keyframes seta-gira { to { --seta-a: 360deg; } }
-.seta:hover { background: radial-gradient(circle at 50% 28%, rgb(255 122 26 / .16), transparent 70%); }
-.seta:hover::before { padding: 2px; filter: brightness(1.25); }
-.seta:hover::after { opacity: .55; }
-.seta:focus-visible { outline: 1px solid var(--ambar); outline-offset: 4px; }
-@media (prefers-reduced-motion: reduce) { .seta::before, .seta::after { animation: none; --seta-a: 200deg; } }
+/* Setas: círculo de fio fino; a brasa acende no hover */
+.seta { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--nevoa-30); display: grid; place-items: center; flex: none; color: inherit;
+  transition: border-color .25s var(--ease), color .25s var(--ease), background-color .25s var(--ease); }
+.seta:hover { border-color: var(--brasa); color: var(--brasa); background-color: rgb(255 122 26 / .08); }
+.seta:focus-visible { outline: 1px solid var(--brasa); outline-offset: 4px; }
+.claro .seta { border-color: rgb(14 12 19 / .3); }
 .seta svg { width: 14px; height: 11px; }
 .seta.prev svg { transform: scaleX(-1); }
 .dots { display: flex; gap: 8px; align-items: center; }
@@ -234,7 +208,7 @@ p, li, dd, .lead { text-wrap: pretty; }
 .fatos { margin-top: var(--s4); display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 1px solid var(--nevoa-12); }
 .fatos div { padding: var(--s3) var(--s3) 0 0; }
 .fatos div + div { padding-left: var(--s3); border-left: 1px solid var(--nevoa-12); }
-.fatos dt { font-family: var(--font-titulo); font-weight: 500; font-size: clamp(22px, 2vw, 30px); letter-spacing: -.04em; line-height: 1; }
+.fatos dt { font-family: var(--font-titulo); font-weight: 300; font-size: clamp(22px, 2vw, 30px); letter-spacing: -.04em; line-height: 1; }
 .fatos dd { margin-top: 8px; font-size: 13.5px; color: var(--nevoa-50); line-height: 1.4; }
 
 /* Carrossel simples (todas as seções com imagens) */
@@ -253,7 +227,7 @@ p, li, dd, .lead { text-wrap: pretty; }
 .foto img { width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
 
 /* ───────── 3 · Trajetória: linha do tempo vertical ───────── */
-.traj { overflow-x: clip; }
+.traj { overflow-x: clip; padding-top: calc(var(--pe) * .58 + var(--s5)); padding-bottom: var(--lado); }
 .tl { position: relative; margin-top: var(--head); display: grid; gap: 0; }
 .tl-rail { position: absolute; top: 0; bottom: 0; left: 50%; width: 24px; transform: translateX(-50%); pointer-events: none; }
 .tl-rail svg { width: 100%; height: 100%; overflow: visible; }
@@ -261,53 +235,176 @@ p, li, dd, .lead { text-wrap: pretty; }
 .tl-item + .tl-item { margin-top: calc(var(--s5) * -1); }
 .tl-head { position: relative; grid-column: 1; justify-self: end; text-align: right; padding: var(--s1) var(--s5) var(--s1) 0; cursor: default; outline: none; max-width: 460px; }
 .tl-item:nth-child(even of .tl-item) .tl-head { grid-column: 2; justify-self: start; text-align: left; padding: var(--s1) 0 var(--s1) var(--s5); }
-.tl-dot { position: absolute; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; border: 1px solid var(--nevoa-30); background: var(--noite); transition: background .4s, border-color .4s, box-shadow .4s; }
+.tl-dot { position: absolute; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; border: 1px solid rgb(14 12 19 / .3); background: var(--nevoa); transition: background .4s, border-color .4s, box-shadow .4s; }
 .tl-item:nth-child(odd of .tl-item) .tl-dot { right: -5.5px; }
 .tl-item:nth-child(even of .tl-item) .tl-dot { left: -5.5px; }
-.tl-item.passou .tl-dot { background: var(--brasa); border-color: var(--brasa); box-shadow: 0 0 14px rgb(255 122 26 / .6); }
-.tl-ano { font-family: var(--font-titulo); font-size: 12px; letter-spacing: .14em; color: var(--ambar); }
+.tl-item.passou .tl-dot { background: var(--brasa); border-color: var(--brasa); box-shadow: 0 0 0 4px rgb(255 122 26 / .16); }
+.tl-ano { font-family: var(--font-titulo); font-size: 12px; font-weight: 500; letter-spacing: .14em; color: var(--crepusculo); }
 .tl-head b { display: block; margin-top: 6px; font-family: var(--font-titulo); font-weight: 500; font-size: clamp(19px, 1.7vw, 26px); letter-spacing: -.03em; line-height: 1.15; transition: color .2s; }
-.tl-head > span:last-of-type { display: block; margin-top: 4px; font-size: 14.5px; color: var(--nevoa-70); }
-.tl-head:hover b, .tl-head:focus-visible b, .tl-item.open .tl-head b { color: var(--ambar); }
+.tl-head > span:last-of-type { display: block; margin-top: 4px; font-size: 14.5px; color: rgb(14 12 19 / .72); }
+.tl-head:hover b, .tl-head:focus-visible b, .tl-item.open .tl-head b { color: var(--crepusculo); }
+:focus-visible.tl-head { outline: 1px solid var(--crepusculo); outline-offset: 6px; }
 .tl-texto { display: none; }
-.tl-float { position: fixed; left: 0; top: 0; z-index: 40; width: min(400px, calc(50vw - 96px)); padding: var(--s3); pointer-events: none; opacity: 0; font-size: 14.5px; line-height: 1.55; color: var(--nevoa); background: rgb(26 23 32 / .96); box-shadow: 0 24px 48px -20px rgb(0 0 0 / .7); }
-.tl-float .rotulo { color: var(--ambar); display: block; margin-bottom: 8px; }
+.tl-float { position: fixed; left: 0; top: 0; z-index: 40; width: min(400px, calc(50vw - 96px)); padding: var(--s3); pointer-events: none; opacity: 0; font-size: 14.5px; line-height: 1.55; color: var(--nevoa); background: var(--concreto); box-shadow: 0 24px 48px -20px rgb(0 0 0 / .7); }
+.tl-float .rotulo { color: var(--brasa); display: block; margin-bottom: 8px; }
+/* No computador a linha deita: os itens se alternam acima e abaixo de um fio curvo, em 7 trilhas (cada item ocupa 2),
+   para nenhum ficar espremido. A descrição aparece direto, sem depender do mouse. */
+@media (min-width: 1024px) {
+  .tl { --onda: 136px; --haste: 30px; margin-top: var(--head); grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: auto var(--onda) auto; }
+  .tl-rail { left: 0; right: 0; width: auto; transform: none; }
+  .tl-item, .tl-item + .tl-item { display: block; margin: 0; padding: 0; grid-column: var(--c) / span 2; }
+  .tl-item:nth-child(odd of .tl-item) { grid-row: 1; align-self: end; }
+  .tl-item:nth-child(even of .tl-item) { grid-row: 3; align-self: start; }
+  .tl-head, .tl-item:nth-child(even of .tl-item) .tl-head { justify-self: stretch; text-align: left; max-width: none; padding: 0 var(--s4) 0 0; }
+  .tl-item:nth-child(odd of .tl-item) .tl-head { padding-bottom: 0; }
+  /* o ponto fica no fio; uma haste fina liga o ponto ao texto */
+  .tl-item:nth-child(odd of .tl-item) .tl-dot, .tl-item:nth-child(even of .tl-item) .tl-dot { left: 0; right: auto; margin: -5.5px 0 0 -5.5px; }
+  .tl-item:nth-child(odd of .tl-item) .tl-dot { top: calc(100% + var(--haste)); }
+  .tl-item:nth-child(even of .tl-item) .tl-dot { top: calc(var(--haste) * -1); }
+  .tl-head::after { content: ""; position: absolute; left: 0; width: 1px; height: calc(var(--haste) - 8px); background: rgb(14 12 19 / .16); }
+  .tl-item:nth-child(odd of .tl-item) .tl-head::after { top: calc(100% + 2px); }
+  .tl-item:nth-child(even of .tl-item) .tl-head::after { bottom: calc(100% + 2px); }
+  .tl-texto { display: block; margin-top: var(--s1); max-width: 34ch; font-size: 14px; line-height: 1.55; color: rgb(14 12 19 / .64); }
+  .tl-float { display: none; }
+}
 
-/* ───────── 4 · O que eu faço (a volta) ───────── */
-.faz { position: relative; isolation: isolate; min-height: 100svh; overflow: hidden; padding: 0; }
-.faz-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
-.faz-stops { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.stop { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; display: grid; place-items: center; pointer-events: auto; opacity: 0; transform: scale(.6); transition: opacity .4s var(--ease), transform .5s var(--ease); font-family: var(--font-titulo); font-size: 11px; font-weight: 600; color: var(--noite); }
-.stop::before { content: ""; position: absolute; inset: 10px; border-radius: 50%; background: var(--brasa); box-shadow: 0 0 24px rgb(255 122 26 / .55); transition: inset .3s var(--ease), background .3s; }
-.stop span { position: relative; }
-.stop.lit { opacity: 1; transform: scale(1); }
-.stop:hover::before, .stop.ativo::before { inset: 4px; background: var(--ambar); }
-.faz-inner { position: relative; z-index: 3; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s4); padding: var(--sec) var(--edge) var(--s5); pointer-events: none; }
+/* onde há passagem, o respiro da seção é do tamanho dela: nenhum texto fica dentro do degradê */
+#stories, #workshop { padding-bottom: var(--lado); }
+#depoimentos, #formacao { padding-block: var(--lado); }
+#metodo { padding-top: var(--lado); }
+.faz .faz-inner { padding-top: max(var(--sec), var(--lado)); }
+/* ───────── Passagens entre seções ───────── */
+/* Cada ponte é um elemento sem altura na divisa. A cor nasce transparente sobre o fim da seção de cima (continua dela
+   exatamente como está), fica opaca na divisa (que some) e volta a ser transparente sobre o começo da seção de baixo.
+   Escuro → claro passa pela Hora azul, pelo Crepúsculo e por um lilás até a Névoa; claro → escuro faz o caminho inverso.
+   A brasa aparece só como o sol no horizonte, em posição diferente a cada passagem (--sol). Ocupa só o respiro das seções. */
+.ponte { --acima: var(--lado); --abaixo: var(--lado); --sol: 50%; position: relative; z-index: 12; height: 0; pointer-events: none; }
+.ponte::before, .ponte::after { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--acima) * -1); height: calc(var(--acima) + var(--abaixo)); }
+.ponte::after { background: url("assets/marca/grao_tile_256.png"); opacity: .16; mix-blend-mode: overlay;
+  -webkit-mask: linear-gradient(transparent, #000 var(--acima), transparent); mask: linear-gradient(transparent, #000 var(--acima), transparent); }
+.ponte.amanhecer::before { background:
+  radial-gradient(38% calc(var(--abaixo) * .8) at var(--sol) var(--acima), rgb(255 122 26 / .34), rgb(217 71 43 / .14) 45%, transparent 75%),
+  linear-gradient(to bottom, rgb(14 12 19 / 0) 0, rgb(30 31 64 / .78) calc(var(--acima) * .55), #2E3566 var(--acima),
+    rgb(106 76 156 / .9) calc(var(--acima) + (100% - var(--acima)) * .3), rgb(185 171 208 / .62) calc(var(--acima) + (100% - var(--acima)) * .64), rgb(242 238 232 / 0) 100%); }
+.ponte.anoitecer::before { background:
+  radial-gradient(38% calc(var(--acima) * .8) at var(--sol) var(--acima), rgb(255 122 26 / .3), rgb(217 71 43 / .12) 45%, transparent 75%),
+  linear-gradient(to bottom, rgb(242 238 232 / 0) 0, rgb(185 171 208 / .62) calc(var(--acima) * .36), rgb(106 76 156 / .9) calc(var(--acima) * .7), #2E3566 var(--acima),
+    rgb(30 31 64 / .78) calc(var(--acima) + (100% - var(--acima)) * .45), rgb(14 12 19 / 0) 100%); }
+
+/* passagem direta: a Névoa vira Noite (ou o contrário) em degradê opaco, com a curva suavizada nas pontas */
+.ponte.direta.para-escuro::before { background: linear-gradient(to bottom, var(--nevoa) 0, #E4E0DB 14%, #BDB9B6 30%, #86828A 47%, #4E4A55 64%, #26232C 80%, #16141C 91%, var(--noite) 100%); }
+.ponte.direta.para-claro::before { background: linear-gradient(to top, var(--nevoa) 0, #E4E0DB 14%, #BDB9B6 30%, #86828A 47%, #4E4A55 64%, #26232C 80%, #16141C 91%, var(--noite) 100%); }
+
+/* o horizonte que sai dos cases (onde a luz nasce embaixo) e entra nos carrosséis: a mesma faixa de cor dos dois lados da divisa */
+.horizonte-cor { background: linear-gradient(90deg, #17152A 0%, #262850 26%, #42356F 48%, #6A3F62 66%, #8E4636 82%, #6E3A36 100%); }
+#cases .cases-pe { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(220px, 28vw, 400px); z-index: 5; pointer-events: none;
+  -webkit-mask: linear-gradient(transparent, #000); mask: linear-gradient(transparent, #000); }
+.carr-topo { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--lado) * 1.9); z-index: -1; pointer-events: none;
+  -webkit-mask: linear-gradient(#000, transparent); mask: linear-gradient(#000, transparent); }
+
+/* o Sobre sobe por cima da abertura com a borda já dissolvida no gradiente dela */
+.layer-last::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 55vh; pointer-events: none;
+  background: linear-gradient(rgb(14 12 19 / 0), rgb(14 12 19 / .7) 60%, var(--noite)); }
+
+/* ───────── Blocos claros ───────── */
+/* manual v3.3: claro e escuro em equilíbrio. O miolo claro é Névoa com a grade (módulo de 96 px, linha de 1 px, 7%),
+   que some nas bordas de cima e de baixo para não competir com o conteúdo */
+.claro { position: relative; isolation: isolate; background: var(--nevoa) linear-gradient(var(--nevoa), var(--nevoa)); color: var(--noite); }
+.claro .rotulo { color: rgb(14 12 19 / .56); }
+.claro .lead { color: rgb(14 12 19 / .72); }
+.grade::before { content: ""; position: absolute; inset: 0; top: calc(var(--pe) * .58); bottom: var(--lado); z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgb(14 12 19 / .07) 1px, transparent 1px) center top / 96px 96px, linear-gradient(rgb(14 12 19 / .07) 1px, transparent 1px) center top / 96px 96px;
+  -webkit-mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+
+/* ───────── Marcas onde trabalhei ───────── */
+/* Faixa Noite com a luz do crepúsculo subindo da borda de baixo (a composição "Linha" do manual).
+   Os logos ficam nas cores originais e entram como adesivos: contorno branco de recorte e sombra suave (manual, p. 20),
+   o que garante leitura no fundo escuro sem mexer em nenhuma marca. Cada imagem já traz a mesma margem para a sombra,
+   então o vão visível entre todos os adesivos é o mesmo. */
+/* Os adesivos ficam dentro da luz: o horizonte (Hora azul) e o sol passam exatamente atrás da fileira de logos (--meio é
+   metade da altura dela). Acima, a Noite que vem do Sobre; abaixo, a cauda do amanhecer até a Névoa da Trajetória. */
+.marcas { --pb: calc(var(--pe) * .42); --cauda: calc(var(--pe) * .58); --meio: 43px; --horiz: calc(100% - var(--cauda) - var(--pb) - var(--meio));
+  position: relative; z-index: 2; isolation: isolate; display: flex; align-items: center; gap: var(--gap);
+  padding: clamp(48px, 6vw, 96px) 0 var(--pb) var(--edge); }
+.marcas::before { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: calc(var(--cauda) * -1); z-index: -1; pointer-events: none; background:
+  radial-gradient(46% calc(var(--pe) * .62) at 50% var(--horiz), rgb(255 122 26 / .44), rgb(217 71 43 / .2) 40%, transparent 74%),
+  linear-gradient(to bottom, var(--noite) 0, rgb(26 26 56) calc(var(--horiz) * .62), #2E3566 var(--horiz),
+    #5E4A92 calc(var(--horiz) + (100% - var(--horiz)) * .4), #B9ABD0 calc(var(--horiz) + (100% - var(--horiz)) * .74), var(--nevoa) 100%); }
+.marcas::after { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: calc(var(--cauda) * -1); z-index: -1; pointer-events: none; background: url("assets/marca/grao_tile_256.png"); opacity: .16; mix-blend-mode: overlay;
+  -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
+.marcas .marcas-rotulo { color: var(--nevoa-70); }
+.marcas-rotulo { flex: none; max-width: 13em; margin: 0; line-height: 1.5; }
+.marcas-janela { flex: 1; min-width: 0; overflow: hidden;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+/* o giro só começa quando a faixa entra na tela, para a régua do Cineteatro ser a primeira vista; depois não para mais */
+.marcas-trilho { display: flex; width: max-content; animation: marcas-gira 40s linear infinite paused; }
+.marcas.rodando .marcas-trilho { animation-play-state: running; }
+.marcas-lista { --vao: clamp(16px, 2vw, 28px); --esc: 1; display: flex; align-items: center; gap: var(--vao); margin: 0; padding: 0 var(--vao) 0 0; list-style: none; }
+.marcas-lista li { flex: none; display: flex; align-items: center; }
+.marcas-lista img { display: block; width: auto; max-width: none; height: calc(var(--h) * var(--esc)); }
+@keyframes marcas-gira { to { transform: translate3d(-50%, 0, 0); } }
+@media (max-width: 720px) {
+  .marcas { --meio: 32px; flex-direction: column; align-items: stretch; gap: var(--s2); padding: var(--s6) 0 var(--pb); }
+  .marcas-rotulo { max-width: none; padding: 0 var(--edge); }
+  .marcas-lista { --esc: .74; }
+}
+/* com movimento reduzido, a faixa para e pode ser arrastada */
+@media (prefers-reduced-motion: reduce) {
+  .marcas-trilho { animation: none; }
+  .marcas-janela { overflow-x: auto; }
+  .marcas-lista[aria-hidden] { display: none; }
+}
+
+/* ───────── O marcador ───────── */
+/* manual v3.3: o marcador é sempre o ponto laranja, chapado, antes do rótulo */
+p.rotulo[data-fade], .marcas-rotulo { display: flex; align-items: center; gap: 10px; }
+p.rotulo[data-fade]::before, .marcas-rotulo::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--brasa); }
+
+/* ───────── 4 · O que eu faço: um baralho de resultados ───────── */
+/* Retícula com a régua de pixel ao fundo. Os cards ficam empilhados: o da frente traz o resultado e os de trás aparecem
+   na borda, para mostrar que dá para passar. Cada card tem o crepúsculo nascendo da borda de baixo, com grão. */
+.faz { position: relative; isolation: isolate; overflow: hidden; padding: 0; }
+.faz-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;
+  -webkit-mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+.faz-inner { position: relative; z-index: 3; min-height: 100svh; display: grid; grid-template-columns: var(--cols); gap: var(--gap); align-items: center;
+  padding: var(--sec) var(--edge); pointer-events: none; }
 .faz-inner > * { pointer-events: auto; }
-.faz-copy { max-width: 400px; }
+.faz-copy { max-width: 420px; }
 .faz-copy h2 { margin-top: var(--s2); }
 .faz-copy .lead { margin-top: var(--s3); }
-.plate { align-self: flex-end; width: min(560px, 100%); padding: var(--s3); }
-.plate-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.tabs { display: flex; gap: 6px; }
-.tabs button { width: 38px; height: 30px; border-radius: 8px; border: 1px solid var(--nevoa-12); font-family: var(--font-titulo); font-size: 11px; font-weight: 500; color: var(--nevoa-70); transition: background-color .2s, border-color .2s, color .2s; }
-.tabs button[aria-selected="true"] { background: var(--brasa); border-color: var(--brasa); color: var(--noite); }
-.tabs button:hover { border-color: var(--brasa); }
-.plate-body { margin-top: 18px; }
-.plate-frente { font-family: var(--font-titulo); font-weight: 500; font-size: 18px; letter-spacing: -.02em; line-height: 1.2; }
-.plate-onde { margin-top: 4px; font-size: 13px; color: var(--ambar); }
-.plate-num { display: flex; align-items: baseline; gap: 14px; margin-top: 14px; }
-.plate-num b { font-family: var(--font-titulo); font-weight: 500; font-size: clamp(42px, 3.8vw, 58px); letter-spacing: -.06em; line-height: 1; }
-.plate-num span { font-size: 15px; line-height: 1.25; }
-.plate-base { margin-top: 6px; font-size: 12.5px; color: var(--nevoa-50); }
-.plate-marca { margin-top: 14px; padding: 11px 14px; border-radius: 10px; background: var(--nevoa-06); font-size: 14px; line-height: 1.4; }
-.plate-marca .rotulo { display: block; color: var(--ambar); font-size: 10px; margin-bottom: 2px; }
-.plate-link { display: inline-flex; gap: 6px; margin-top: 14px; font-size: 13.5px; font-weight: 600; color: var(--brasa); text-decoration: none; }
-.plate-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-.plate-como { margin-top: 12px; font-size: 13.5px; line-height: 1.55; color: var(--nevoa-70); }
-.plate .chips { margin-top: 12px; }
-.plate-body.troca { animation: troca .45s var(--ease); }
-@keyframes troca { from { opacity: 0; transform: translateY(8px); } }
+.deck { justify-self: end; width: min(540px, 100%); }
+.deck-pilha { position: relative; display: grid; padding: 26px 30px 0 0; outline: none; touch-action: pan-y; cursor: grab; }
+.deck-pilha:active { cursor: grabbing; }
+.deck-pilha:focus-visible .carta[data-pos="0"] { outline: 1px solid var(--brasa); outline-offset: 4px; }
+.carta { grid-area: 1 / 1; position: relative; isolation: isolate; overflow: hidden; padding: clamp(22px, 2.4vw, 32px); border-radius: var(--r);
+  background: var(--concreto); border: 1px solid var(--nevoa-12); box-shadow: 0 30px 60px -30px rgb(0 0 0 / .8);
+  transform: translate(calc(var(--k, 0) * 15px), calc(var(--k, 0) * -13px)) scale(calc(1 - var(--k, 0) * .04));
+  transform-origin: 100% 0; transition: transform .6s var(--ease), opacity .5s var(--ease), filter .5s var(--ease); }
+.carta[data-pos="0"] { z-index: 3; }
+.carta[data-pos="1"] { z-index: 2; opacity: .62; filter: brightness(.7); pointer-events: none; }
+.carta[data-pos="2"] { z-index: 1; opacity: .34; filter: brightness(.55); pointer-events: none; }
+.carta[data-pos="1"] .carta-corpo, .carta[data-pos="2"] .carta-corpo { visibility: hidden; }
+.carta.sai { animation: cartaSai .38s var(--ease) forwards; }
+.carta.entra { animation: cartaEntra .5s var(--ease); }
+@keyframes cartaSai { to { transform: translate(-46%, 18px) rotate(-7deg); opacity: 0; } }
+@keyframes cartaEntra { from { transform: translate(-46%, 18px) rotate(-7deg); opacity: 0; } }
+.carta-topo { display: flex; align-items: center; gap: 14px; }
+.carta-frente { margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+.carta-onde { margin: 2px 0 0; font-size: 13px; color: var(--nevoa-50); }
+.carta-num { margin: clamp(24px, 3vw, 34px) 0 0; }
+.carta-num b { font-family: var(--font-titulo); font-weight: 300; font-size: clamp(52px, 5vw, 72px); letter-spacing: -.06em; line-height: .9; white-space: nowrap; }
+.carta-num i { font-style: normal; font-variant-numeric: tabular-nums; }
+.carta-metrica { margin: 12px 0 0; font-size: 16px; line-height: 1.45; color: var(--nevoa); max-width: 30em; }
+.carta-fonte { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--nevoa-50); }
+/* o botão principal do card vem aceso em Brasa, para chamar mais que o resto */
+.carta-btn { margin-top: var(--s4); height: 46px; padding: 0 20px; color: var(--noite); font-weight: 600; background: var(--brasa); border-color: var(--brasa); }
+.carta-btn:hover, .carta-btn:focus-visible { background: #FF8A35; border-color: #FF8A35; }
+.carta-btn svg { width: 14px; height: 11px; transition: transform .3s var(--ease); }
+.carta-btn:hover svg, .carta-btn:focus-visible svg { transform: translateX(3px); }
+.deck-nav { display: flex; align-items: center; justify-content: flex-end; gap: var(--s2); margin-top: var(--s3); padding-right: 30px; }
+.deck-n { font-family: var(--font-titulo); font-size: 12px; letter-spacing: .08em; color: var(--nevoa-50); min-width: 64px; text-align: center; }
+.deck-n b { font-weight: 500; color: var(--nevoa); }
+@media (prefers-reduced-motion: reduce) { .carta, .carta.sai, .carta.entra { transition: none; animation: none; } }
 
 /* ───────── Costura em pixel ───────── */
 .seam { position: absolute; left: 0; right: 0; top: 0; height: 30svh; width: 100%; pointer-events: none; z-index: 30; }
@@ -375,7 +472,7 @@ dialog { color: var(--nevoa); }
 .drawer .lead { margin-top: 14px; }
 .passos { margin-top: 28px; display: grid; gap: 12px; }
 .passo { padding: 20px 22px; display: grid; grid-template-columns: 40px 1fr; gap: 4px 16px; }
-.passo .n { grid-row: span 2; font-family: var(--font-titulo); font-weight: 600; font-size: 14px; color: var(--ambar); padding-top: 2px; }
+.passo .n { grid-row: span 2; font-family: var(--font-titulo); font-weight: 600; font-size: 14px; color: var(--brasa); padding-top: 2px; }
 .passo h3 { font-family: var(--font-titulo); font-weight: 500; font-size: 16.5px; letter-spacing: -.02em; }
 .passo p, .passo ul { font-size: 15px; line-height: 1.55; color: var(--nevoa-70); }
 .passo ul { display: grid; gap: 6px; margin-top: 4px; }
@@ -427,8 +524,13 @@ dialog { color: var(--nevoa); }
 }
 
 /* ───────── 6 · Carrosséis: anel de pastas de vidro ───────── */
-.carr { overflow: hidden; isolation: isolate; }
-.carr-luz { position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 55% at 50% 62%, rgb(255 122 26 / .32), rgb(217 71 43 / .16) 30%, rgb(106 76 156 / .16) 50%, transparent 72%); }
+.carr { overflow: hidden; isolation: isolate; margin-top: -2px; }
+.carr-luz { position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 55% at 50% 62%, rgb(255 122 26 / .32), rgb(217 71 43 / .16) 30%, rgb(106 76 156 / .16) 50%, transparent 72%);
+  -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
+/* pastas: o crepúsculo da marca no painel de trás, com grão por cima */
+/* a luz nasce do canto de cima, onde fica a aba de trás (imagem espelhada na vertical) */
+.anel .gf-art { object-position: var(--gf-pos, 80% 100%); transform: translate(calc(var(--gf-px) * -7px), calc(var(--gf-py) * -6px)) scale(1.02, -1.02); opacity: .32; filter: saturate(.8); }
+.anel .gf-back::after { content: ""; position: absolute; inset: 0; background: url("assets/marca/grao_tile_256.png"); opacity: .14; mix-blend-mode: overlay; pointer-events: none; }
 .anel-ctrl { display: flex; justify-content: center; align-items: center; gap: var(--s3); margin-top: var(--s2); }
 .anel-ctrl .rotulo { min-width: 90px; text-align: center; }
 .visor { margin-top: var(--head); display: grid; grid-template-columns: var(--cols); gap: var(--gap); align-items: start; }
@@ -442,41 +544,36 @@ dialog { color: var(--nevoa); }
 .visor-mini button { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: var(--concreto); outline-offset: 2px; }
 .visor-mini img { width: 100%; height: 100%; object-fit: cover; opacity: .55; transition: opacity .25s var(--ease); }
 .visor-mini button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--nevoa-12); transition: box-shadow .25s var(--ease); }
-.credito { margin-top: var(--s3); font-size: 12px; color: var(--nevoa-50); }
+.credito { margin-top: var(--s3); font-size: 12px; line-height: 1.7; color: var(--nevoa-50); }
 .carr-fatos { margin-top: var(--head); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--nevoa-12); }
 .carr-fatos div { padding: var(--s3) var(--s3) 0 0; }
 .carr-fatos div + div { padding-left: var(--s3); border-left: 1px solid var(--nevoa-12); }
-.carr-fatos dt, .auto-fatos dt { font-family: var(--font-titulo); font-weight: 500; font-size: clamp(24px, 2.4vw, 36px); letter-spacing: -.04em; line-height: 1; }
+.carr-fatos dt, .auto-fatos dt { font-family: var(--font-titulo); font-weight: 300; font-size: clamp(24px, 2.4vw, 36px); letter-spacing: -.04em; line-height: 1; }
 .carr-fatos dd, .auto-fatos dd { margin-top: var(--s1); font-size: 13.5px; line-height: 1.45; color: var(--nevoa-70); }
 .visor-mini button:hover img, .visor-mini button[aria-current="true"] img { opacity: 1; }
 .visor-mini button[aria-current="true"]::after { box-shadow: inset 0 0 0 2px var(--brasa); }
 
 /* ───────── Depoimentos ───────── */
+/* Aurora "Maré": Névoa com as fitas de Crepúsculo e Hora azul embaixo e a brasa só como ponto de calor, com grão.
+   O título fica na área limpa de cima; os depoimentos são cartões brancos (manual v3.3, p. 16 e p. 30). */
+.aurora { background: var(--nevoa) url("assets/marca/aurora_mare_16x9.jpg") center bottom / cover no-repeat; }
+.aurora::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url("assets/marca/grao_tile_256.png"); opacity: .22; mix-blend-mode: overlay; }
 .depo { padding-block: var(--sec); }
 .depo-grid { margin-top: var(--head); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
-.depo-card { position: relative; overflow: hidden; padding: clamp(20px, 4vw, 44px); display: flex; flex-direction: column; gap: var(--s4); background: var(--concreto); border: 1px solid var(--nevoa-06); border-radius: var(--r); }
-.depo-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--hora-azul), var(--crepusculo) 30%, var(--rubro) 60%, var(--brasa) 80%, var(--ambar)); }
-.depo-topo { display: flex; align-items: center; gap: var(--s2); }
-.depo-topo .selo { flex: none; width: 64px; height: 64px; }
-.depo-topo .selo b { font-size: 19px; }
-.depo-topo .selo em { font-size: 13px; }
-.depo-topo .rotulo { color: var(--nevoa-50); }
-.depo-card blockquote { max-width: 64ch; text-wrap: pretty; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.6; color: var(--nevoa-70); }
+.depo-card { position: relative; padding: clamp(24px, 3.4vw, 44px); display: flex; flex-direction: column; gap: var(--s3); background: #fff; border-radius: var(--r); box-shadow: 0 1px 0 rgb(14 12 19 / .04), 0 32px 64px -40px rgb(14 12 19 / .45); }
+.depo-topo .rotulo { color: rgb(14 12 19 / .56); }
+.depo-card blockquote { max-width: 64ch; text-wrap: pretty; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; color: rgb(14 12 19 / .74); }
 .depo-card blockquote::before { content: "“"; margin-left: -.42em; }
 .depo-card blockquote::after { content: "”"; }
-.depo-card blockquote .acento { font-size: 1.2em; line-height: 1; color: var(--ambar); }
-.depo-card figcaption { margin-top: auto; padding-top: var(--s3); border-top: 1px solid var(--nevoa-12); display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 4px; align-items: center; }
-.depo-card figcaption { column-gap: var(--s2); }
-.depo-foto { grid-row: span 2; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--concreto), 0 0 0 3px var(--brasa); }
-.depo-card figcaption b { font-family: var(--font-titulo); font-weight: 500; font-size: 15px; letter-spacing: -.01em; color: var(--nevoa); }
-.depo-card figcaption span { font-size: 13px; line-height: 1.45; color: var(--nevoa-50); }
+.depo-card blockquote .acento { font-weight: 700; color: var(--noite); }
+.depo-card figcaption { margin-top: auto; padding-top: var(--s3); border-top: 1px solid rgb(14 12 19 / .1); display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s2); row-gap: 4px; align-items: center; }
+.depo-foto { grid-row: span 2; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--brasa); }
+.depo-card figcaption b { font-family: var(--font-titulo); font-weight: 600; font-size: 15px; letter-spacing: -.01em; color: var(--noite); }
+.depo-card figcaption span { font-size: 13px; line-height: 1.45; color: rgb(14 12 19 / .56); }
 
 /* ───────── 7 · Como eu trabalho ───────── */
 .metodo-grid { margin-top: var(--head); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); }
 .etapa { padding: var(--s4); }
-.selo { width: 72px; height: 72px; border-radius: 50%; border: 1px solid var(--nevoa-30); display: grid; place-items: center; align-content: center; text-align: center; }
-.selo b { font-family: var(--font-titulo); font-weight: 600; font-size: 22px; letter-spacing: -.04em; line-height: 1; }
-.selo em { font-family: var(--font-acento); font-size: 14px; color: var(--ambar); line-height: 1.1; }
 .etapa p { margin-top: var(--s3); color: var(--nevoa-70); }
 .sec-head + .auto { margin-top: var(--head); }
 .auto { margin-top: var(--s2); padding: clamp(24px, 3.4vw, 48px); display: grid; grid-template-columns: var(--cols); gap: var(--gap); }
@@ -488,8 +585,8 @@ dialog { color: var(--nevoa); }
 /* A luz nasce de uma borda (manual, p. 15): o gradiente do crepúsculo sobe do canto inferior direito, sempre com grão;
    os blocos são vidro fosco sobre ele (p. 18). A central é o símbolo: quando a brasa chega, ele acende (p. 6 e p. 24) */
 .fluxo { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, .9fr) minmax(0, 1.5fr); column-gap: var(--s5); align-items: center; padding: var(--s4); border-radius: var(--r); border: 1px solid var(--nevoa-12); overflow: hidden;
-  background: radial-gradient(85% 75% at 102% 112%, rgb(255 181 71 / .55), rgb(255 122 26 / .5) 16%, rgb(217 71 43 / .38) 28%, rgb(106 76 156 / .3) 42%, rgb(46 53 102 / .28) 56%, transparent 74%), var(--noite); }
-.fluxo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("assets/marca/grao_tile_256.png"); opacity: .2; mix-blend-mode: overlay; pointer-events: none; }
+  background: var(--noite); }
+/* o esquema é uma constelação (manual v3.3, p. 21): pontos ligados por fios finos sobre Noite chapada, e a brasa é o único ponto quente */
 .fluxo-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .fluxo .no { position: relative; z-index: 1; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--nevoa-12); background: rgb(14 12 19 / .55); -webkit-backdrop-filter: blur(12px) saturate(1.15); backdrop-filter: blur(12px) saturate(1.15); transition: border-color .35s var(--ease), background .35s var(--ease); }
 .fluxo .no b { display: flex; align-items: center; gap: 7px; font-family: var(--font-titulo); font-size: 13px; font-weight: 500; letter-spacing: -.01em; line-height: 1.25; color: var(--nevoa); }
@@ -533,9 +630,20 @@ dialog { color: var(--nevoa); }
 .certs-lista li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--brasa); }
 .certs-lista .meta { color: var(--nevoa-50); }
 
+/* Formação no claro: o acento aqui são os anéis concêntricos do manual (8%), centrados atrás do certificado,
+   e o certificado fica num cartão branco, como documento */
+.aneis::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: repeating-radial-gradient(circle at 74% 58%, transparent 0 71px, rgb(14 12 19 / .08) 71px 72px);
+  -webkit-mask: radial-gradient(circle at 74% 58%, #000 20%, transparent 62%); mask: radial-gradient(circle at 74% 58%, #000 20%, transparent 62%); }
+.claro .formacao li, .claro .formacao li:last-child { border-color: rgb(14 12 19 / .12); }
+.claro .formacao span, .claro .certs-lista .meta, .claro .slide-leg { color: rgb(14 12 19 / .58); }
+.claro .palco { background: #fff; box-shadow: 0 1px 0 rgb(14 12 19 / .04), 0 32px 64px -40px rgb(14 12 19 / .45); }
+.claro .seta { color: var(--noite); }
+@media (max-width: 1023px) { .aneis::before { background-position: 0 0; } }
+
 /* ───────── 9 · Contato ───────── */
 /* margem para o respiro antes do painel ficar igual ao das outras seções (2 × --sec) */
-.contato { margin-top: calc(var(--sec) - var(--s2)); padding: var(--s2); background: radial-gradient(120% 95% at 62% 118%, var(--ambar) 0%, var(--brasa) 15%, var(--rubro) 28%, rgb(106 76 156 / .9) 41%, var(--hora-azul) 54%, var(--noite) 78%); }
+.contato { margin-top: calc(var(--lado) - var(--s2)); padding: var(--s2); background: radial-gradient(120% 95% at 62% 118%, var(--ambar) 0%, var(--brasa) 15%, var(--rubro) 28%, rgb(106 76 156 / .9) 41%, var(--hora-azul) 54%, var(--noite) 78%); }
 .contato-painel { position: relative; border-radius: var(--r); background: var(--noite) linear-gradient(var(--noite), var(--noite)); overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: calc(100svh - 32px); }
 .contato-esq { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s5); padding: clamp(24px, 4.4vw, 64px); }
 .contato h2 { font-size: clamp(40px, 5vw, 84px); max-width: 9em; }
@@ -579,9 +687,8 @@ dialog { color: var(--nevoa); }
   .grupo { grid-column: auto; }
   .grupo:last-child { grid-column: 1 / -1; }
   .stories { grid-template-columns: 1fr; row-gap: var(--s6); }
-  .faz-stops { display: none; }
-  .faz-inner { justify-content: flex-start; }
-  .plate { align-self: stretch; width: auto; margin-top: auto; }
+  .faz-inner { grid-template-columns: 1fr; min-height: 0; align-items: start; row-gap: var(--s5); }
+  .deck { justify-self: start; }
   .contato-painel { grid-template-columns: 1fr; }
   .contato-foto { min-height: 0; aspect-ratio: 4 / 5; order: -1; }
   .contato-painel { min-height: 0; }
@@ -591,12 +698,15 @@ dialog { color: var(--nevoa); }
   .visor-info { width: 100%; }
 }
 @media (max-width: 720px) {
+  .deck-pilha { padding: 20px 20px 0 0; }
+  .deck-nav { padding-right: 20px; }
+  .carta { transform: translate(calc(var(--k, 0) * 10px), calc(var(--k, 0) * -10px)) scale(calc(1 - var(--k, 0) * .04)); }
   .tl-rail { left: 6px; transform: none; }
   .tl-item { grid-template-columns: 1fr; padding: var(--s2) 0; }
   .tl-item + .tl-item { margin-top: 0; }
   .tl-head, .tl-item:nth-child(even of .tl-item) .tl-head { grid-column: 1; justify-self: stretch; text-align: left; padding: 4px 0 4px 40px; max-width: none; cursor: pointer; }
   .tl-item:nth-child(odd of .tl-item) .tl-dot, .tl-item:nth-child(even of .tl-item) .tl-dot { left: 12px; right: auto; margin-left: -5.5px; }
-  .tl-texto { display: block; max-height: 0; overflow: hidden; transition: max-height .5s var(--ease); font-size: 14.5px; color: var(--nevoa-70); }
+  .tl-texto { display: block; max-height: 0; overflow: hidden; transition: max-height .5s var(--ease); font-size: 14.5px; color: rgb(14 12 19 / .72); }
   .tl-item.open .tl-texto { max-height: 400px; }
   .tl-texto p { padding-top: 10px; }
   .tl-float { display: none; }
@@ -608,7 +718,7 @@ dialog { color: var(--nevoa); }
   .hero-pe { flex-direction: column; align-items: flex-start; }
   .anel { height: 330px; }
   .anel-item { top: 56px; }
-  .contato { margin-top: calc(var(--sec) - var(--s1)); padding: var(--s1); }
+  .contato { margin-top: calc(var(--lado) - var(--s1)); padding: var(--s1); }
   .carr-fatos { grid-template-columns: 1fr; }
   .stories { margin-top: var(--s6); padding-top: var(--s4); }
   .story { grid-template-columns: 1fr; gap: var(--s3); }
@@ -632,8 +742,7 @@ dialog { color: var(--nevoa); }
 }
 @media (prefers-reduced-motion: reduce) {
   .rolar i::after { animation: none; }
-  .btn::before, .tl-dot { transition: none; }
-  .btn::after { animation: none; --seta-a: 200deg; }
+  .tl-dot { transition: none; }
   .pulso, .pulso-halo { display: none; }
 }
 </style>
@@ -653,6 +762,7 @@ dialog { color: var(--nevoa); }
     <li><a href="#o-que-faco" data-fecha>O que eu faço</a></li>
     <li><a href="#cases" data-fecha>Cases</a></li>
     <li><a href="#carrosseis" data-fecha>Carrosséis</a></li>
+    <li><a href="#videos" data-fecha>Vídeos</a></li>
     <li><a href="#contato" data-fecha>Contato</a></li>
   </ul></nav>
 </div>
@@ -678,6 +788,7 @@ dialog { color: var(--nevoa); }
             <li><a class="link" href="#o-que-faco">O que eu faço</a></li>
             <li><a class="link" href="#cases">Cases</a></li>
             <li><a class="link" href="#carrosseis">Carrosséis</a></li>
+            <li><a class="link" href="#videos">Vídeos</a></li>
             <li><a class="link" href="#contato">Contato</a></li>
           </ul></nav>
           <a class="mast-cv link" href="#contato" data-k="cv" download>Currículo ↓</a>
@@ -700,9 +811,9 @@ dialog { color: var(--nevoa); }
         <p class="rotulo" data-fade>Sobre mim</p>
         <h2 id="sobre-t" class="titulo" data-split="words" data-stagger="70">Marketing digital com <span class="acento">visão de funil</span> e decisão baseada em dados</h2>
         <div class="sobre-textos" data-rise data-delay="250">
-          <p class="lead">Sou Vinicius Teixeira. Hoje estou à frente da comunicação digital do Cineteatro São Luiz, em Fortaleza, onde faço a gestão do ecossistema de canais e estratégias digitais.</p>
-          <p class="lead">Comecei na produção de conteúdo e fui para o inbound e performance nos canais digitais, sempre olhando o funil inteiro.</p>
-          <p class="lead">Organizo processos e trabalho de forma <i lang="en">data-driven</i>, lendo dados e testando formatos, criativos e estratégias. Uso automações com Inteligência Artificial para ganhar agilidade e eficiência.</p>
+          <p class="lead">Sou Vinicius Teixeira e estive à frente da comunicação digital do Cineteatro São Luiz, em Fortaleza.</p>
+          <p class="lead">Comecei na produção de conteúdo e fui para o inbound e a performance, sempre olhando o funil inteiro.</p>
+          <p class="lead">Trabalho de forma <i lang="en">data-driven</i>, testando formatos e criativos, e uso automações com Inteligência Artificial para ganhar agilidade.</p>
         </div>
         <dl class="fatos" data-rise data-delay="350">
           <div><dt>6 anos</dt><dd>em marketing digital</dd></div>
@@ -712,12 +823,23 @@ dialog { color: var(--nevoa); }
     </div>
   </section>
 
+  <!-- 2b · Marcas onde trabalhei: os logos nas cores originais, como adesivos, rolando sem parar -->
+  <section class="marcas" aria-labelledby="marcas-t">
+    <p id="marcas-t" class="rotulo marcas-rotulo">Marcas onde trabalhei</p>
+    <div class="marcas-janela">
+      <div class="marcas-trilho">
+        <ul class="marcas-lista"><li><img src="assets/marcas/adesivo-idm.webp" width="149" height="72" style="--h:72px" alt="Instituto Dragão do Mar" decoding="async"></li><li><img src="assets/marcas/adesivo-saoluiz.webp" width="115" height="72" style="--h:72px" alt="Cineteatro São Luiz" decoding="async"></li><li><img src="assets/marcas/adesivo-ceara.webp" width="175" height="78" style="--h:78px" alt="Secretaria da Cultura do Ceará" decoding="async"></li><li><img src="assets/marcas/adesivo-enem.webp" width="93" height="86" style="--h:86px" alt="Enem Action" decoding="async"></li><li><img src="assets/marcas/adesivo-fargo.webp" width="101" height="62" style="--h:62px" alt="Fargo" decoding="async"></li><li><img src="assets/marcas/adesivo-theresa.webp" width="166" height="63" style="--h:63px" alt="Theresa Montenegro" decoding="async"></li><li><img src="assets/marcas/adesivo-vilasol.webp" width="156" height="62" style="--h:62px" alt="Vila Sol" decoding="async"></li><li><img src="assets/marcas/adesivo-agp.webp" width="95" height="72" style="--h:72px" alt="AGP Marketing" decoding="async"></li></ul>
+        <ul class="marcas-lista" aria-hidden="true"><li><img src="assets/marcas/adesivo-idm.webp" width="149" height="72" style="--h:72px" alt="" decoding="async"></li><li><img src="assets/marcas/adesivo-saoluiz.webp" width="115" height="72" style="--h:72px" alt="" decoding="async"></li><li><img src="assets/marcas/adesivo-ceara.webp" width="175" height="78" style="--h:78px" alt="" decoding="async"></li><li><img src="assets/marcas/adesivo-enem.webp" width="93" height="86" style="--h:86px" alt="" decoding="async"></li><li><img src="assets/marcas/adesivo-fargo.webp" width="101" height="62" style="--h:62px" alt="" decoding="async"></li><li><img src="assets/marcas/adesivo-theresa.webp" width="166" height="63" style="--h:63px" alt="" decoding="async"></li><li><img src="assets/marcas/adesivo-vilasol.webp" width="156" height="62" style="--h:62px" alt="" decoding="async"></li><li><img src="assets/marcas/adesivo-agp.webp" width="95" height="72" style="--h:72px" alt="" decoding="async"></li></ul>
+      </div>
+    </div>
+  </section>
+
   <!-- 3 · Trajetória -->
-  <section id="trajetoria" class="sec traj" aria-labelledby="traj-t">
+  <section id="trajetoria" class="sec traj claro grade" aria-labelledby="traj-t">
     <div class="wrap">
       <div class="sec-head">
         <p class="rotulo" data-fade>Trajetória</p>
-        <h2 id="traj-t" class="titulo h2" data-split="words" data-stagger="80">Da produção de conteúdo à estratégia digital</h2>
+        <h2 id="traj-t" class="titulo h2" data-split="words" data-stagger="80">Da produção de conteúdo à <span class="acento">estratégia digital</span></h2>
       </div>
       <ol class="tl">
         <li class="tl-rail" aria-hidden="true"><svg preserveAspectRatio="none"></svg></li>
@@ -728,20 +850,24 @@ dialog { color: var(--nevoa); }
   </div>
 </div>
 
+<div class="ponte direta para-escuro" aria-hidden="true"></div>
 <!-- 4 · O que eu faço -->
 <section id="o-que-faco" class="faz" aria-labelledby="faz-t">
   <canvas class="faz-canvas" aria-hidden="true"></canvas>
-  <div class="faz-stops"></div>
   <div class="faz-inner">
     <div class="faz-copy">
       <p class="rotulo" data-fade>O que eu faço</p>
-      <h2 id="faz-t" class="titulo h2" data-split="words" data-stagger="80">Principais resultados que entreguei</h2>
-      <p class="lead" data-fade data-delay="250">Planejamento, conversão e captação. Para cada frente, o resultado e o que eu fiz para chegar lá.</p>
+      <h2 id="faz-t" class="titulo h2" data-split="words" data-stagger="80">Principais resultados que <span class="acento">entreguei</span></h2>
+      <p class="lead" data-fade data-delay="250">Planejamento, conversão e captação: um resultado de cada frente.</p>
     </div>
-    <aside class="plate glass" data-rise data-delay="200" aria-label="Frente selecionada">
-      <div class="plate-head"><p class="rotulo">Frentes de trabalho</p><div class="tabs" role="tablist" aria-label="Frentes"></div></div>
-      <div class="plate-body" role="tabpanel" aria-live="polite"></div>
-    </aside>
+    <div class="deck" data-rise data-delay="200" role="region" aria-roledescription="carrossel" aria-label="Resultados por frente de trabalho">
+      <div class="deck-pilha" tabindex="0" aria-live="polite"></div>
+      <div class="deck-nav">
+        <button class="seta prev" type="button" aria-label="Resultado anterior"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button>
+        <span class="deck-n" aria-hidden="true"><b>01</b> / 03</span>
+        <button class="seta next" type="button" aria-label="Próximo resultado"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -767,12 +893,13 @@ dialog { color: var(--nevoa); }
     <model-viewer class="loot b6" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="80deg 75deg 105%" loading="lazy"></model-viewer>
   </div>
   <div class="fagulhas" aria-hidden="true"></div>
+  <div class="cases-pe horizonte-cor" aria-hidden="true"></div>
 
   <div class="cases-ui">
     <header class="cases-hud">
       <div>
         <span class="rotulo">Cases</span>
-        <h2 id="cases-titulo" class="titulo hud-titulo">Inventário de projetos</h2>
+        <h2 id="cases-titulo" class="titulo hud-titulo">Inventário de <span class="acento">projetos</span></h2>
       </div>
       <div class="hud-direita">
         <nav class="abas" role="tablist" aria-label="Filtrar projetos"></nav>
@@ -811,13 +938,14 @@ dialog { color: var(--nevoa); }
       </div>
       <div class="ficha-bloco bloco-linha" data-anim><span class="rotulo">Impacto</span><div class="nivel" data-f="nivel"></div></div>
       <div class="ficha-bloco" data-anim><span class="rotulo">Atributos</span><div class="attrs" data-f="atributos"></div></div>
+      <div class="ficha-bloco" data-anim data-bloco="links" hidden><span class="rotulo">Assista no YouTube</span><ul class="ficha-links" data-f="links"></ul></div>
       <div class="ficha-bloco no-completo" data-anim data-bloco="resultados"><span class="rotulo">Resultados</span><div class="kpis" data-f="resultados"></div></div>
       <div class="ficha-bloco no-completo" data-anim><span class="rotulo">Missão</span><p class="missao" data-f="missao"></p></div>
       <div class="ficha-bloco no-completo" data-anim><span class="rotulo">Entregas</span><ul class="entregas" data-f="entregas"></ul><span class="rotulo entregas-mais" data-f="mais"></span></div>
       <div class="ficha-bloco no-completo" data-anim><span class="rotulo">Habilidades</span><ul class="chips habilidades" data-f="habilidades"></ul></div>
       </div>
       <div class="ficha-pe">
-        <p class="ficha-chamada" data-anim>Quer saber o que foi feito, por quê e como? Confira os detalhes do projeto.</p>
+        <p class="ficha-chamada" data-anim>O que foi feito, por quê e como está no case completo.</p>
         <button type="button" class="cta" data-anim data-f="link">Abrir case completo <span class="cta-icone" aria-hidden="true">→</span></button>
       </div>
     </article>
@@ -834,12 +962,192 @@ dialog { color: var(--nevoa); }
   <p class="sr-only" aria-live="polite" data-f="anuncio"></p>
 </section>
 
-<!-- 5b · Stories -->
+<!-- 5b · Carrosséis -->
+<section id="carrosseis" class="sec carr" aria-labelledby="carr-t">
+  <div class="carr-luz" aria-hidden="true"></div>
+  <div class="carr-topo horizonte-cor" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative;z-index:31">
+    <div class="sec-head">
+      <p class="rotulo" data-fade>Linha editorial&nbsp;· Cineteatro São Luiz</p>
+      <h2 id="carr-t" class="titulo h2" data-split="words" data-stagger="80"><span class="acento">Carrosséis</span> educativos</h2>
+      <p class="lead" data-fade data-delay="200">Cinema, teatro e música em profundidade, nas seis editorias que criei para o Cineteatro, onde 40% da pauta virou repertório. Gire as pastas e clique na da frente para abrir.</p>
+    </div>
+    <div class="anel" aria-label="Carrosséis"></div>
+    <div class="anel-ctrl">
+      <button class="seta prev" data-anel="-1" aria-label="Girar para a pasta anterior"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button>
+      <span class="rotulo anel-n">01 / 07</span>
+      <button class="seta next" data-anel="1" aria-label="Girar para a próxima pasta"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button>
+    </div>
+    <div class="visor" role="tabpanel">
+      <div class="slider" data-slider="carrossel">
+        <div class="slider-view"><div class="slider-track"></div></div>
+        <div class="slider-ctrl"><div class="dots"></div><div class="botoes"><button class="seta prev" aria-label="Lâmina anterior"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button><button class="seta next" aria-label="Próxima lâmina"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button></div></div>
+      </div>
+      <div class="visor-info">
+        <p class="rotulo visor-n"></p>
+        <h3></h3>
+        <p class="lead visor-linha"></p>
+        <div class="visor-mini" role="group" aria-label="Lâminas do carrossel"></div>
+        <p class="credito">Pauta e redação: Vinicius Teixeira<br>Design dos carrosséis: Maiza Barros</p>
+      </div>
+    </div>
+    <dl class="carr-fatos" data-rise>
+      <div><dt>+169%</dt><dd>de interações no Instagram entre ago/25 e jun/26, em relação aos mesmos meses do ano anterior</dd></div>
+      <div><dt>+10,8%</dt><dd>de seguidores no Instagram entre ago/25 e out/26, mesmo com três meses de defeso eleitoral</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 5c · Vídeos -->
+<section id="videos" class="sec" aria-labelledby="videos-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="rotulo" data-fade>Vídeo&nbsp;· Reels</p>
+      <h2 id="videos-t" class="titulo h2" data-split="words" data-stagger="80">Do conceito à <span class="acento">edição</span></h2>
+      <p class="lead" data-fade data-delay="200">Reels que conceituei, pautei ou editei, um deles com Inteligência Artificial.</p>
+    </div>
+    <div class="ilha">
+      <div class="ilha-palco" data-rise data-delay="100">
+        <div class="fone-corpo">
+          <div class="tela pausado">
+            <video playsinline muted preload="none" poster="assets/video/capas/don-juan-claude-code.webp" data-src="assets/video/don-juan-claude-code.mp4" aria-label="Banda Sinfônica da Uece: Don Juan"></video>
+            <span class="tela-estado" aria-hidden="true"><svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="28" fill="rgb(14 12 19 / .55)" stroke="rgb(242 238 232 / .35)"/><path d="M24 19.5v19l15-9.5z" fill="#F2EEE8"/></svg></span>
+            <button type="button" class="seta tela-som" aria-pressed="false" aria-label="Ativar som"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9.5l5 5M22 9.5l-5 5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="faixas-box" data-rise data-delay="200">
+      <div class="faixa-detalhe" aria-live="polite">
+        <p class="faixa-meta"></p>
+        <p class="faixa-titulo"></p>
+        <ul class="chips"></ul>
+        <span class="trilha" aria-hidden="true"><i></i><b></b></span>
+      </div>
+      <div class="faixas-topo">
+        <p class="faixas-dica"><span class="faixas-dica-ico"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L9.6 6z" fill="currentColor"/></svg></span><span><b>9 vídeos.</b> <span class="so-mouse">Clique</span><span class="so-toque">Toque</span> em uma capa para assistir.</span></p>
+        <div class="faixas-setas"><button type="button" class="seta prev" data-rolar="-1" aria-label="Ver vídeos anteriores"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button><button type="button" class="seta next" data-rolar="1" aria-label="Ver mais vídeos"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button></div>
+      </div>
+      <ol class="faixas">
+        <li class="faixa ativa" data-video="assets/video/don-juan-claude-code.mp4" data-capa="assets/video/capas/don-juan-claude-code.webp">
+          <span class="faixa-id" aria-hidden="true">V1</span>
+          <span class="faixa-play" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L9.6 6z" fill="currentColor"/></svg></span>
+          <div class="faixa-corpo">
+            <p class="faixa-meta"><span class="rotulo">Cineteatro São Luiz</span><span class="rotulo">Reel&nbsp;· 1:40</span></p>
+            <h3><button type="button" class="faixa-btn" aria-pressed="true">Banda Sinfônica da Uece: Don&nbsp;Juan</button></h3>
+            <div class="faixa-txt"><div>
+              <ul class="chips"><li>Pauta e roteiro</li><li>Edição</li><li>Motions e legendas</li><li data-tool="claude">Claude Code</li></ul>
+            </div></div>
+            <span class="trilha" aria-hidden="true"><i></i><b></b></span>
+          </div>
+        </li>
+        <li class="faixa" data-video="assets/video/csl-68-anos-1.mp4" data-capa="assets/video/capas/csl-68-anos-1.webp">
+          <span class="faixa-id" aria-hidden="true">V2</span>
+          <span class="faixa-play" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L9.6 6z" fill="currentColor"/></svg></span>
+          <div class="faixa-corpo">
+            <p class="faixa-meta"><span class="rotulo">Cineteatro São Luiz</span><span class="rotulo">Reel&nbsp;· 2:40</span></p>
+            <h3><button type="button" class="faixa-btn" aria-pressed="false">Campanha de 68 anos do Cineteatro, parte&nbsp;1</button></h3>
+            <div class="faixa-txt"><div>
+              <ul class="chips"><li>Conceito de campanha</li><li>Roteiro e pauta</li><li>Briefing de montagem</li></ul>
+            </div></div>
+            <span class="trilha" aria-hidden="true"><i></i><b></b></span>
+          </div>
+        </li>
+        <li class="faixa" data-video="assets/video/csl-68-anos-2.mp4" data-capa="assets/video/capas/csl-68-anos-2.webp">
+          <span class="faixa-id" aria-hidden="true">V3</span>
+          <span class="faixa-play" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L9.6 6z" fill="currentColor"/></svg></span>
+          <div class="faixa-corpo">
+            <p class="faixa-meta"><span class="rotulo">Cineteatro São Luiz</span><span class="rotulo">Reel&nbsp;· 2:43</span></p>
+            <h3><button type="button" class="faixa-btn" aria-pressed="false">Campanha de 68 anos do Cineteatro, parte&nbsp;2</button></h3>
+            <div class="faixa-txt"><div>
+              <ul class="chips"><li>Conceito de campanha</li><li>Roteiro e pauta</li><li>Briefing de montagem</li></ul>
+            </div></div>
+            <span class="trilha" aria-hidden="true"><i></i><b></b></span>
+          </div>
+        </li>
+        <li class="faixa" data-video="assets/video/csl-prima-facie.mp4" data-capa="assets/video/capas/csl-prima-facie.webp">
+          <span class="faixa-id" aria-hidden="true">V4</span>
+          <span class="faixa-play" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L9.6 6z" fill="currentColor"/></svg></span>
+          <div class="faixa-corpo">
+            <p class="faixa-meta"><span class="rotulo">Cineteatro São Luiz</span><span class="rotulo">Reel&nbsp;· 1:04</span></p>
+            <h3><button type="button" class="faixa-btn" aria-pressed="false">Prima Facie com Débora Falabella</button></h3>
+            <div class="faixa-txt"><div>
+              <ul class="chips"><li>Roteiro e pauta</li><li>Captação</li><li>Edição</li><li>Estratégia de divulgação</li></ul>
+            </div></div>
+            <span class="trilha" aria-hidden="true"><i></i><b></b></span>
+          </div>
+        </li>
+        <li class="faixa" data-video="assets/video/csl-motion-defeso.mp4" data-capa="assets/video/capas/csl-motion-defeso.webp?v=2" data-encaixe="contain">
+          <span class="faixa-id" aria-hidden="true">V5</span>
+          <span class="faixa-play" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L9.6 6z" fill="currentColor"/></svg></span>
+          <div class="faixa-corpo">
+            <p class="faixa-meta"><span class="rotulo">Cineteatro São Luiz</span><span class="rotulo">Motion&nbsp;· 0:32</span></p>
+            <h3><button type="button" class="faixa-btn" aria-pressed="false">Motion do pós-defeso eleitoral</button></h3>
+            <div class="faixa-txt"><div>
+              <ul class="chips"><li>Roteiro</li><li>Motion design</li></ul>
+            </div></div>
+            <span class="trilha" aria-hidden="true"><i></i><b></b></span>
+          </div>
+        </li>
+        <li class="faixa" data-video="assets/video/csl-azirai.mp4" data-capa="assets/video/capas/csl-azirai.webp">
+          <span class="faixa-id" aria-hidden="true">V6</span>
+          <span class="faixa-play" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L9.6 6z" fill="currentColor"/></svg></span>
+          <div class="faixa-corpo">
+            <p class="faixa-meta"><span class="rotulo">Cineteatro São Luiz</span><span class="rotulo">Reel&nbsp;· 0:59</span></p>
+            <h3><button type="button" class="faixa-btn" aria-pressed="false">Vídeo educativo de Azira'i</button></h3>
+            <div class="faixa-txt"><div>
+              <ul class="chips"><li>Conceito</li><li>Roteiro</li></ul>
+            </div></div>
+            <span class="trilha" aria-hidden="true"><i></i><b></b></span>
+          </div>
+        </li>
+        <li class="faixa" data-video="assets/video/reel-enem-10-anos.mp4" data-capa="assets/video/capas/reel-enem-10-anos.webp">
+          <span class="faixa-id" aria-hidden="true">V7</span>
+          <span class="faixa-play" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L9.6 6z" fill="currentColor"/></svg></span>
+          <div class="faixa-corpo">
+            <p class="faixa-meta"><span class="rotulo">Enem Action</span><span class="rotulo">Reel&nbsp;· 0:35</span></p>
+            <h3><button type="button" class="faixa-btn" aria-pressed="false">Campanha de 10 anos com Manu Aparecida</button></h3>
+            <div class="faixa-txt"><div>
+              <ul class="chips"><li>Conceito de campanha</li><li>Influenciadores</li><li data-tool="instagram">Reels</li><li data-tool="capcut">CapCut</li></ul>
+            </div></div>
+            <span class="trilha" aria-hidden="true"><i></i><b></b></span>
+          </div>
+        </li>
+        <li class="faixa" data-video="assets/video/ea-compartilhavel.mp4" data-capa="assets/video/capas/ea-compartilhavel.webp">
+          <span class="faixa-id" aria-hidden="true">V8</span>
+          <span class="faixa-play" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L9.6 6z" fill="currentColor"/></svg></span>
+          <div class="faixa-corpo">
+            <p class="faixa-meta"><span class="rotulo">Enem Action</span><span class="rotulo">Reel&nbsp;· 0:07</span></p>
+            <h3><button type="button" class="faixa-btn" aria-pressed="false">Vídeo compartilhável para estudantes</button></h3>
+            <div class="faixa-txt"><div>
+              <ul class="chips"><li>Ideia e roteiro</li><li>Trend</li><li>Atuação</li><li>Edição</li></ul>
+            </div></div>
+            <span class="trilha" aria-hidden="true"><i></i><b></b></span>
+          </div>
+        </li>
+        <li class="faixa" data-video="assets/video/ebooks-enem-action.mp4" data-capa="assets/video/capas/ebooks-enem-action.webp" data-som="0">
+          <span class="faixa-id" aria-hidden="true">V9</span>
+          <span class="faixa-play" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L9.6 6z" fill="currentColor"/></svg></span>
+          <div class="faixa-corpo">
+            <p class="faixa-meta"><span class="rotulo">Enem Action</span><span class="rotulo">Vídeo&nbsp;· 0:10</span></p>
+            <h3><button type="button" class="faixa-btn" aria-pressed="false">E&#8288;-&#8288;books Férias com Conteúdo</button></h3>
+            <div class="faixa-txt"><div>
+              <ul class="chips"><li>Redação</li><li>Isca digital</li><li>Inbound</li></ul>
+            </div></div>
+            <span class="trilha" aria-hidden="true"><i></i><b></b></span>
+          </div>
+        </li>
+      </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5d · Stories -->
 <section id="stories" class="sec" aria-labelledby="stories-t">
   <div class="wrap">
     <div class="sec-head">
-      <p class="rotulo" data-fade>Stories</p>
-      <h2 id="stories-t" class="titulo h2" data-split="words" data-stagger="80">Stories para Fargo e Enem Action</h2>
+      <p class="rotulo" data-fade>Instagram</p>
+      <h2 id="stories-t" class="titulo h2" data-split="words" data-stagger="80">Stories para <span class="acento">Fargo e Enem Action</span></h2>
     </div>
     <div class="stories">
       <article class="story" aria-labelledby="st-fargo-t">
@@ -863,9 +1171,9 @@ dialog { color: var(--nevoa); }
         <div class="slider-ctrl"><div><span class="rotulo slide-n"></span><p class="slide-leg"></p></div><div class="botoes"><button class="seta prev" aria-label="Story anterior"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button><button class="seta next" aria-label="Próximo story"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button></div></div>
       </div>
         <div class="story-texto" data-rise data-delay="200">
-          <p class="rotulo">Fargo&nbsp;· stories</p>
-          <h3 id="st-fargo-t">Conteúdo e design para stories</h3>
-          <p class="lead">Criei os stories da Fargo do roteiro ao design, com um storytelling que dava continuidade à narrativa das campanhas. Buscava sair do óbvio, explorando outros formatos e outras visualidades da identidade da marca para despertar o desejo do público: lançamentos, vitrines, quizzes e paletas da coleção.</p>
+          <p class="rotulo">Fargo</p>
+          <h3 id="st-fargo-t">Conteúdo e design</h3>
+          <p class="lead">Criei os stories da Fargo do roteiro ao design, fora do óbvio e em sintonia com as campanhas: lançamentos, vitrines, quizzes e paletas da coleção.</p>
         </div>
       </article>
       <article class="story" aria-labelledby="st-enem-t">
@@ -881,65 +1189,31 @@ dialog { color: var(--nevoa); }
         <div class="slider-ctrl"><div><span class="rotulo slide-n"></span><p class="slide-leg"></p></div><div class="botoes"><button class="seta prev" aria-label="Story anterior"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button><button class="seta next" aria-label="Próximo story"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button></div></div>
       </div>
         <div class="story-texto" data-rise data-delay="200">
-          <p class="rotulo">Enem Action&nbsp;· stories</p>
-          <h3 id="st-enem-t">Planejamento e redação de stories</h3>
-          <p class="lead">Planejei e escrevi os stories do Enem Action com storytelling em sequência, variando editorias, temas, pautas frias e pautas quentes, e conduzindo o público até CTAs que levam às iscas digitais.</p>
+          <p class="rotulo">Enem Action</p>
+          <h3 id="st-enem-t">Planejamento e redação</h3>
+          <p class="lead">Planejei e escrevi stories em sequência, com pautas frias e quentes, que levavam o público às iscas digitais.</p>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- 6 · Carrosséis -->
-<section id="carrosseis" class="sec carr" aria-labelledby="carr-t">
-  <div class="carr-luz" aria-hidden="true"></div>
-  <div class="wrap" style="position:relative;z-index:31">
-    <div class="sec-head">
-      <p class="rotulo" data-fade>Linha editorial&nbsp;· Cineteatro São Luiz</p>
-      <h2 id="carr-t" class="titulo h2" data-split="words" data-stagger="80">Carrosséis educativos</h2>
-      <p class="lead" data-fade data-delay="200">Criei as seis editorias que organizam a pauta do Cineteatro, cada uma com objetivo e KPIs próprios, e 40% da pauta passou a ser repertório. Os carrosséis educativos reforçam a casa como lugar de formação de público: aprofundam cinema, teatro e música para quem busca mais do que a agenda. Pautei e escrevi esses carrosséis. Gire as pastas e clique na da frente para abrir.</p>
-    </div>
-    <div class="anel" aria-label="Carrosséis"></div>
-    <div class="anel-ctrl">
-      <button class="seta prev" data-anel="-1" aria-label="Girar para a pasta anterior"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button>
-      <span class="rotulo anel-n">01 / 07</span>
-      <button class="seta next" data-anel="1" aria-label="Girar para a próxima pasta"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button>
-    </div>
-    <div class="visor" role="tabpanel">
-      <div class="slider" data-slider="carrossel">
-        <div class="slider-view"><div class="slider-track"></div></div>
-        <div class="slider-ctrl"><div class="dots"></div><div class="botoes"><button class="seta prev" aria-label="Lâmina anterior"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button><button class="seta next" aria-label="Próxima lâmina"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button></div></div>
-      </div>
-      <div class="visor-info">
-        <p class="rotulo visor-n"></p>
-        <h3></h3>
-        <p class="lead visor-linha"></p>
-        <div class="visor-mini" role="group" aria-label="Lâminas do carrossel"></div>
-        <p class="credito">Design dos carrosséis: Maiza Barros</p>
-      </div>
-    </div>
-    <dl class="carr-fatos" data-rise>
-      <div><dt>+169%</dt><dd>de interações no Instagram entre ago/25 e jun/26, em relação aos mesmos meses do ano anterior</dd></div>
-      <div><dt>+10,8%</dt><dd>de seguidores no Instagram entre ago/25 e out/26, mesmo com três meses de defeso eleitoral</dd></div>
-    </dl>
-  </div>
-</section>
-
+<div class="ponte amanhecer" style="--sol: 24%" aria-hidden="true"></div>
 <!-- Depoimentos -->
-<section id="depoimentos" class="sec depo" aria-labelledby="depo-t">
+<section id="depoimentos" class="sec depo claro aurora" aria-labelledby="depo-t">
   <div class="wrap">
     <div class="sec-head">
       <p class="rotulo" data-fade>Depoimentos</p>
-      <h2 id="depo-t" class="titulo h2" data-split="words" data-stagger="80">Quem trabalhou comigo</h2>
+      <h2 id="depo-t" class="titulo h2" data-split="words" data-stagger="80">Quem <span class="acento">trabalhou comigo</span></h2>
     </div>
     <div class="depo-grid">
       <figure class="depo-card" data-rise data-delay="100">
-        <div class="depo-topo"><span class="selo"><b>01</b><em>conteúdo</em></span><p class="rotulo">Secult&nbsp;CE&nbsp;· RECE</p></div>
+        <div class="depo-topo"><p class="rotulo">Secult&nbsp;CE&nbsp;· RECE</p></div>
         <blockquote>Quando Vinicius assumiu os canais digitais, percebi um aumento considerável da <span class="acento">qualidade e da periodicidade</span> nos conteúdos do Cineteatro São Luiz: publicações que saíam do óbvio e conectavam assuntos de interesse do público, sem perder o cineteatro de vista. Além disso, é um ótimo comunicador, tanto nos vídeos quanto como ponto focal para auxiliar em demandas de gestão de comunicação.</blockquote>
         <figcaption><img class="depo-foto" src="assets/depo/maira.webp" alt="Foto de Maíra Suspiro" width="96" height="96" loading="lazy" decoding="async"><b>Maíra Suspiro</b><span>Coordenadora de Comunicação Estratégica e Integrada da Secult&nbsp;CE e RECE até julho de&nbsp;2026</span></figcaption>
       </figure>
       <figure class="depo-card" data-rise data-delay="200">
-        <div class="depo-topo"><span class="selo"><b>02</b><em>estratégia</em></span><p class="rotulo">Cineteatro São Luiz</p></div>
+        <div class="depo-topo"><p class="rotulo">Cineteatro São Luiz</p></div>
         <blockquote>Um dos principais pontos fortes do Vinicius é a criatividade e a atenção às tendências e às oportunidades de melhoria na comunicação digital do Cineteatro São Luiz. Além de apresentar ideias inovadoras, acompanha os resultados de cada campanha e ação, avaliando o que funciona e o que pode ser aprimorado. Destaco também sua <span class="acento">visão estratégica</span> e sua disposição para propor soluções.</blockquote>
         <figcaption><img class="depo-foto" src="assets/depo/sara.webp" alt="Foto de Sara Nogueira" width="96" height="96" loading="lazy" decoding="async"><b>Sara Nogueira</b><span>Coordenadora Administrativo-Financeiro do Cineteatro São Luiz (IDM&nbsp;/ Secult&nbsp;CE)</span></figcaption>
       </figure>
@@ -947,22 +1221,23 @@ dialog { color: var(--nevoa); }
   </div>
 </section>
 
+<div class="ponte anoitecer" style="--sol: 70%" aria-hidden="true"></div>
 <!-- 7 · Como eu trabalho -->
 <section id="metodo" class="sec" aria-labelledby="met-t">
   <div class="wrap">
     <div class="sec-head">
       <p class="rotulo" data-fade>Como eu trabalho</p>
-      <h2 id="met-t" class="titulo h2" data-split="words" data-stagger="80">Processos, automação e ferramentas</h2>
+      <h2 id="met-t" class="titulo h2" data-split="words" data-stagger="80">Processos, <span class="acento">automação</span> e ferramentas</h2>
     </div>
     <div class="auto glass" data-rise data-delay="150">
       <div>
         <p class="rotulo">Equipe e automações com Inteligência Artificial</p>
         <h3>Rotina de equipe e automações com Inteligência Artificial</h3>
-        <p class="auto-txt">Pauto, faço o briefing e oriento uma equipe de três pessoas, em design, texto e vídeo. Monto o planejamento editorial do mês a partir da programação definida pela gestão e pela curadoria do Cineteatro e apresento à gestão o relatório mensal de resultados. Também participei da seleção de três estagiários e acompanho o desenvolvimento deles.</p>
-        <p class="auto-txt">No dia a dia, uso o Claude de forma avançada: foi com ele que criei este portfólio, os dashboards do Cineteatro e motions para as redes.</p>
+        <p class="auto-txt">Orientei uma equipe de design, texto e vídeo, com pauta, briefing e planejamento editorial mensal a partir da programação do Cineteatro. Também ajudei a selecionar e formar três estagiários.</p>
+        <p class="auto-txt">Uso o Claude de forma avançada: criei com ele este portfólio, os dashboards do Cineteatro e motions para as redes.</p>
       </div>
       <div>
-      <p class="auto-txt auto-intro">As tarefas rodam no ClickUp, e uso automações com Claude e Zapier para tirar trabalho manual do caminho:</p>
+      <p class="auto-txt auto-intro">No Cineteatro, criei automações com Claude e Zapier a partir das tarefas no ClickUp:</p>
       <div class="fluxo" role="group" aria-label="Esquema das automações: as tasks do ClickUp passam pelo Claude e pelo Zapier, que geram quatro saídas">
         <svg class="fluxo-svg" aria-hidden="true"></svg>
         <div class="no no--origem" data-no="origem">
@@ -978,20 +1253,42 @@ dialog { color: var(--nevoa); }
           <span class="no-icos" data-icos="claude zapier"></span>
         </div>
         <ul class="fluxo-saidas">
-          <li class="no" data-no="s0"><b><img class="marcador" src="assets/marca/simbolo_cor_negativo.svg" alt="">Calendário editorial</b><span class="sub">se atualiza sozinho a cada mudança nas tasks; é o que os gestores acompanham</span></li>
+          <li class="no" data-no="s0"><b><img class="marcador" src="assets/marca/simbolo_cor_negativo.svg" alt="">Calendário editorial</b><span class="sub">atualizado sozinho a cada mudança; era o que a gestão acompanhava</span></li>
           <li class="no" data-no="s1"><b><img class="marcador" src="assets/marca/simbolo_cor_negativo.svg" alt="">Auditorias</b><span class="sub">periódicas, das redes sociais e do site</span></li>
           <li class="no" data-no="s2"><b><img class="marcador" src="assets/marca/simbolo_cor_negativo.svg" alt="">Notificações</b><span class="sub">automáticas para o time</span></li>
           <li class="no" data-no="s3"><b><img class="marcador" src="assets/marca/simbolo_cor_negativo.svg" alt="">Posts em massa</b><span class="sub">disparo nas redes sociais</span></li>
         </ul>
       </div>
       <dl class="auto-fatos">
-        <div><dt>3h+</dt><dd>de trabalho manual a menos por dia com as automações (estimativa minha)</dd></div>
+        <div><dt>3h+</dt><dd>a menos de trabalho manual por dia (estimativa minha)</dd></div>
       </dl>
       </div>
     </div>
+<div class="mesa glass" data-rise data-delay="150">
+  <div class="mesa-head">
+    <div>
+      <p class="rotulo">Apresentações à gestão</p>
+      <h3>Do plano tático ao relatório mensal</h3>
+    </div>
+    <p class="auto-txt">Apresentei à gestão do Cineteatro o plano tático do ano, a linha editorial e os relatórios mensais de desempenho.</p>
+  </div>
+  <div class="mosaico">
+    <figure class="alto">
+      <div class="tela pausado">
+        <video playsinline muted loop preload="none" poster="assets/video/capas/relatorio-gestao.webp" data-src="assets/video/relatorio-gestao.mp4" aria-label="Vinicius apresentando o relatório mensal de resultados à gestão do Cineteatro"></video>
+        <span class="tela-estado" aria-hidden="true"><svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="28" fill="rgb(14 12 19 / .55)" stroke="rgb(242 238 232 / .35)"/><path d="M24 19.5v19l15-9.5z" fill="#F2EEE8"/></svg></span>
+        <button type="button" class="seta tela-som" aria-pressed="false" aria-label="Ativar som"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9.5l5 5M22 9.5l-5 5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
+      </div>
+      <figcaption><span class="rotulo">Relatório mensal</span>Resultados apresentados à gestão</figcaption>
+    </figure>
+    <figure class="alto"><img loading="lazy" decoding="async" src="assets/fotos/plano-tatico-2026.webp" width="900" height="1200" alt="Vinicius em reunião, com o Plano Tático 2026 de comunicação do Cineteatro São Luiz na tela" style="object-position:60% 50%"><figcaption><span class="rotulo">Plano tático</span>Comunicação do Cineteatro em 2026</figcaption></figure>
+    <figure class="largo"><img loading="lazy" decoding="async" src="assets/fotos/linha-editorial-mapa.webp" width="900" height="531" alt="Vinicius apresentando o mapa das editorias do Cineteatro em reunião com a equipe"><figcaption><span class="rotulo">Linha editorial</span>O mapa das editorias</figcaption></figure>
+    <figure class="largo"><img loading="lazy" decoding="async" src="assets/fotos/linha-editorial-editoria.webp" width="900" height="530" alt="Vinicius apontando para o slide da editoria Informativo, com objetivo e KPIs"><figcaption><span class="rotulo">Editoria</span>Objetivo e KPIs de cada uma</figcaption></figure>
+  </div>
+</div>
     <div class="grupos">
       <div class="grupo glass" data-rise data-delay="100"><p class="rotulo">Gestão de tarefas</p><ul class="chips"><li data-tool="clickup">ClickUp</li><li data-tool="trello">Trello</li><li data-tool="asana">Asana</li><li data-tool="notion">Notion</li></ul></div>
-      <div class="grupo glass" data-rise data-delay="160"><p class="rotulo">Dados e pesquisa</p><ul class="chips"><li data-tool="googleanalytics">GA4</li><li data-tool="googlesearchconsole">Search Console</li><li data-tool="looker">Looker Studio</li><li data-tool="googlesheets">Google Sheets</li><li>Entrevistas com público</li></ul></div>
+      <div class="grupo glass" data-rise data-delay="160"><p class="rotulo">Dados e pesquisa</p><ul class="chips"><li data-tool="googleanalytics">GA4</li><li data-tool="googlesearchconsole">Search Console</li><li data-tool="looker">Looker Studio</li><li data-tool="funnelytics">Funnelytics</li><li data-tool="googlesheets">Google Sheets</li><li>Entrevistas com público</li></ul></div>
       <div class="grupo glass" data-rise data-delay="220"><p class="rotulo">Mídia e canais digitais</p><ul class="chips"><li data-tool="meta">Meta&nbsp;Ads</li><li data-tool="googleads">Google&nbsp;Ads</li><li data-tool="instagram">Instagram</li><li data-tool="tiktok">TikTok</li><li data-tool="linkedin">LinkedIn</li><li data-tool="youtube">YouTube</li><li data-tool="whatsapp">WhatsApp Business</li><li data-tool="lojaintegrada">Loja Integrada</li></ul></div>
       <div class="grupo glass" data-rise data-delay="250"><p class="rotulo">Agendamento e gestão de redes</p><ul class="chips"><li data-tool="mlabs">mLabs</li><li data-tool="etus">Etus</li><li data-tool="meta">Meta Business Suite</li></ul></div>
       <div class="grupo glass" data-rise data-delay="280"><p class="rotulo">CRM, automação e Inteligência Artificial</p><ul class="chips"><li data-tool="rdstation">RD Station</li><li data-tool="manychat">Manychat</li><li data-tool="zapier">Zapier</li><li data-tool="claude">Claude</li></ul></div>
@@ -1000,12 +1297,37 @@ dialog { color: var(--nevoa); }
   </div>
 </section>
 
-<!-- 8 · Formação e certificações -->
-<section id="formacao" class="sec escuro" aria-labelledby="form-t">
+<!-- 8 · Workshops e rodas de conversa -->
+<section id="workshop" class="sec workshop" aria-labelledby="work-t">
+  <div class="wrap work-grid">
+    <div class="slider work-media" data-slider data-case="eventos" data-rise data-delay="100">
+      <div class="slider-view"><div class="slider-track">
+        <figure class="slide work-foto"><img loading="lazy" decoding="async" src="assets/fotos/roda-conversa.webp" alt="Vinicius com estudantes do Colégio César Cals depois da roda de conversa" style="object-position:50% 45%" data-leg="Feira das Profissões&nbsp;· Colégio César Cals&nbsp;· set 2026"></figure>
+        <figure class="slide work-foto"><img decoding="async" src="assets/fotos/workshop.webp" alt="Vinicius conduzindo o workshop Estratégias Digitais, apontando para um quadro de segmentação e proposta de valor" loading="lazy" data-leg="Workshop Estratégias Digitais&nbsp;· UFC&nbsp;· 13 nov 2025"></figure>
+      </div></div>
+      <div class="slider-ctrl"><p class="slide-leg"></p><div class="botoes"><button class="seta prev" aria-label="Evento anterior"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button><button class="seta next" aria-label="Próximo evento"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button></div></div>
+    </div>
+    <div class="work-texto">
+      <div class="work-head">
+        <p class="rotulo" data-fade>Workshops e rodas de conversa</p>
+        <h2 id="work-t" class="titulo h2" data-split="words" data-stagger="80">Levando a prática para a <span class="acento">sala de aula</span></h2>
+      </div>
+      <div class="evento" data-material-box="eventos" aria-live="polite">
+        <p class="rotulo evento-d"></p>
+        <h3 class="material-t"></h3>
+        <p class="lead material-l"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ponte direta para-claro" aria-hidden="true"></div>
+<!-- 9 · Formação e certificações -->
+<section id="formacao" class="sec claro aneis" aria-labelledby="form-t">
   <div class="wrap">
     <div class="sec-head">
       <p class="rotulo" data-fade>Formação</p>
-      <h2 id="form-t" class="titulo h2" data-split="words" data-stagger="80">Formação e certificações</h2>
+      <h2 id="form-t" class="titulo h2" data-split="words" data-stagger="80">Formação e <span class="acento">certificações</span></h2>
     </div>
     <div class="form-grid">
       <div data-rise data-delay="100">
@@ -1047,36 +1369,13 @@ dialog { color: var(--nevoa); }
   </div>
 </section>
 
-<!-- 9 · Workshops e rodas de conversa -->
-<section id="workshop" class="sec workshop" aria-labelledby="work-t">
-  <div class="wrap work-grid">
-    <div class="slider work-media" data-slider data-case="eventos" data-rise data-delay="100">
-      <div class="slider-view"><div class="slider-track">
-        <figure class="slide work-foto"><img loading="lazy" decoding="async" src="assets/fotos/roda-conversa.webp" alt="Vinicius com estudantes do Colégio César Cals depois da roda de conversa" style="object-position:50% 45%" data-leg="Feira das Profissões&nbsp;· Colégio César Cals&nbsp;· set 2026"></figure>
-        <figure class="slide work-foto"><img decoding="async" src="assets/fotos/workshop.webp" alt="Vinicius conduzindo o workshop Estratégias Digitais, apontando para um quadro de segmentação e proposta de valor" loading="lazy" data-leg="Workshop Estratégias Digitais&nbsp;· UFC&nbsp;· 13 nov 2025"></figure>
-      </div></div>
-      <div class="slider-ctrl"><p class="slide-leg"></p><div class="botoes"><button class="seta prev" aria-label="Evento anterior"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button><button class="seta next" aria-label="Próximo evento"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button></div></div>
-    </div>
-    <div class="work-texto">
-      <div class="work-head">
-        <p class="rotulo" data-fade>Workshops e rodas de conversa</p>
-        <h2 id="work-t" class="titulo h2" data-split="words" data-stagger="80">Levando a prática para a sala de aula</h2>
-      </div>
-      <div class="evento" data-material-box="eventos" aria-live="polite">
-        <p class="rotulo evento-d"></p>
-        <h3 class="material-t"></h3>
-        <p class="lead material-l"></p>
-      </div>
-    </div>
-  </div>
-</section>
-
+<div class="ponte direta para-escuro" aria-hidden="true"></div>
 <!-- 10 · Contato -->
 <section id="contato" class="contato" aria-labelledby="cont-t">
   <div class="contato-painel">
     <div class="contato-esq">
       <div>
-        <h2 id="cont-t" class="titulo" data-split="words" data-stagger="90">Vamos conversar?</h2>
+        <h2 id="cont-t" class="titulo" data-split="words" data-stagger="90">Vamos <span class="acento">conversar?</span></h2>
         <p class="lead" data-fade data-delay="250">Estou aberto a vagas em conteúdo, social media, mídia, inbound e automação de marketing.</p>
       </div>
       <div class="contato-acoes" data-rise data-delay="300">
@@ -1100,7 +1399,7 @@ dialog { color: var(--nevoa); }
   <div class="hwf-top">
     <div class="hwf-brand"><strong>Vinicius Teixeira</strong><span>Estratégia digital em Fortaleza, CE</span></div>
     <nav class="hwf-col" aria-label="Portfólio"><h3>Portfólio</h3><ul>
-      <li><a class="hwf-link" href="#sobre">Sobre</a></li><li><a class="hwf-link" href="#cases">Cases</a></li><li><a class="hwf-link" href="#carrosseis">Carrosséis</a></li></ul></nav>
+      <li><a class="hwf-link" href="#sobre">Sobre</a></li><li><a class="hwf-link" href="#cases">Cases</a></li><li><a class="hwf-link" href="#carrosseis">Carrosséis</a></li><li><a class="hwf-link" href="#videos">Vídeos</a></li></ul></nav>
     <nav class="hwf-col" aria-label="Contato"><h3>Contato</h3><ul>
       <li><a class="hwf-link hwf-link--mail" href="#contato" data-k="mail"><span data-t="email">E&#8288;-&#8288;mail</span></a></li><li><a class="hwf-link" href="#contato" data-k="tel"><span data-t="fone">Telefone</span></a></li></ul></nav>
     <nav class="hwf-col" aria-label="Redes"><h3>Redes</h3><ul>
@@ -1149,8 +1448,9 @@ a.hwf-link:focus-visible, .hwf-up:focus-visible { outline: 1px solid currentColo
   </div>
 </dialog>
 
-<script type="module" src="assets/app.js?v=48"></script>
-<script type="module" src="assets/cases.js?v=27"></script>
+<script type="module" src="assets/app.js?v=66"></script>
+<script type="module" src="assets/cases.js?v=39"></script>
+<script type="module" src="assets/videos.js?v=5"></script>
 <!-- O model-viewer é carregado pelo cases.js quando a seção de cases se aproxima -->
 </body>
 </html>

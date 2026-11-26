@@ -1,9 +1,9 @@
-import ICONS from "./icones.js?v=4";
-import { createGlassFolder } from "./glass-folder.js";
+import ICONS from "./icones.js?v=6";
+import { createGlassFolder } from "./glass-folder.js?v=2";
 document.documentElement.classList.add("js");
 
 // ───────── Símbolos das ferramentas e plataformas ─────────
-const TOOL_SLUG = { "ClickUp": "clickup", "Trello": "trello", "Asana": "asana", "Notion": "notion", "Google Analytics 4": "googleanalytics", "Search Console": "googlesearchconsole", "Looker Studio": "looker", "Google Sheets": "googlesheets", "Meta Ads": "meta", "Google Ads": "googleads", "RD Station": "rdstation", "Manychat": "manychat", "WhatsApp": "whatsapp", "Claude": "claude", "Claude Code": "claude", "Zapier": "zapier", "ChatGPT": "openai", "Photoshop": "adobephotoshop", "CapCut": "capcut", "Instagram": "instagram", "LinkedIn": "linkedin", "YouTube": "youtube", "TikTok": "tiktok", "Canva": "canva", "Illustrator": "adobeillustrator", "Loja Integrada": "lojaintegrada", "Meta Business Suite": "meta" };
+const TOOL_SLUG = { "ClickUp": "clickup", "Trello": "trello", "Asana": "asana", "Notion": "notion", "Google Analytics 4": "googleanalytics", "Search Console": "googlesearchconsole", "Looker Studio": "looker", "Google Sheets": "googlesheets", "Meta Ads": "meta", "Google Ads": "googleads", "RD Station": "rdstation", "Manychat": "manychat", "WhatsApp": "whatsapp", "Claude": "claude", "Claude Code": "claude", "Zapier": "zapier", "ChatGPT": "openai", "Photoshop": "adobephotoshop", "CapCut": "capcut", "Instagram": "instagram", "LinkedIn": "linkedin", "YouTube": "youtube", "TikTok": "tiktok", "Canva": "canva", "Illustrator": "adobeillustrator", "Loja Integrada": "lojaintegrada", "Meta Business Suite": "meta", "YouTube Studio": "youtube", "Funnelytics": "funnelytics" };
 const lum = (hex) => { const n = parseInt(hex.slice(1), 16); return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; };
 const icon = (slug, light) => {
   const i = ICONS[slug];
@@ -286,19 +286,20 @@ const makeSlider = (root) => {
   return { reset() { idx = 0; pos.v = 0; pos.target = 0; track.style.transform = "translate3d(0, 0, 0)"; update(); }, go };
 };
 
-// ───────── 3 · Trajetória vertical ─────────
+// ───────── 3 · Trajetória: vertical no celular e no tablet, deitada no computador ─────────
+const deitada = matchMedia("(min-width: 1024px)");
 const TRAJ = [
-  { ano: "2017\u00a0–\u00a02019", onde: "EEEP Leonel de Moura Brizola", papel: "Comunicação, Imagem e Styling", txt: "Onde comecei a produzir conteúdo: cena, luz, foto e narrativa. É a base visual que levo até hoje para campanhas." },
+  { ano: "2017\u00a0–\u00a02019", onde: "EEEP Leonel de Moura Brizola", papel: "Comunicação, Imagem e Styling", txt: "Onde comecei a produzir conteúdo: cena, luz, foto e narrativa." },
   { ano: "2020\u00a0–\u00a02021", onde: "AGP Marketing", papel: "Social media", txt: "Meu primeiro trabalho no digital, em agência: conteúdo para marcas de moda infantil, moda casual, moda praia e acessórios." },
-  { ano: "2021", onde: "Fargo\u00a0· Bolsas e sapatos", papel: "Assistente de Marketing e E\u2060-\u2060commerce", txt: "Campanhas de social media e e\u2060-\u2060commerce com foco em conversão, copy, peças e vídeos, ações com influenciadores e lançamento de coleção com catálogos temáticos. Em paralelo, atendia como freelancer várias marcas ao mesmo tempo, como UAU Conceito, La Reine e Theresa Montenegro." },
+  { ano: "2021", onde: "Fargo\u00a0· Bolsas e sapatos", papel: "Assistente de Marketing e E\u2060-\u2060commerce", txt: "Social media e e\u2060-\u2060commerce com foco em conversão: campanhas, influenciadores e lançamentos de coleção. Em paralelo, atendia como freelancer várias marcas ao mesmo tempo, como UAU Conceito, La Reine e Theresa Montenegro." },
   { ano: "2022", onde: "Freelancer", papel: "Marketing digital", txt: "" }, // PENDENTE: descrição curta do que fiz nos freelas
   { ano: "2023 – 2025", onde: "Desenrolado · Enem Action (YDUQS)", papel: "Analista de Marketing Digital", txt: "Na agência Desenrolado, atendi o Enem Action com inbound, CRO, conteúdo e monitoramento de patrocinados." },
-  { ano: "2025 – hoje", onde: "Cineteatro São Luiz", papel: "Gestão de Comunicação Digital", txt: "Equipamento da Secult CE gerido pelo Instituto Dragão do Mar. Planejamento digital, linha editorial, dados para a curadoria e orientação da equipe de criação de conteúdo." },
+  { ano: "2025 – hoje", onde: "Cineteatro São Luiz", papel: "Gestão de Comunicação Digital", txt: "Planejamento digital, linha editorial, dados para a curadoria e orientação da equipe de conteúdo." },
 ];
 const initTimeline = () => {
   const list = $(".tl"), section = $("#trajetoria"), float = $(".tl-float");
   list.insertAdjacentHTML("beforeend", TRAJ.map((t, i) => `
-    <li class="tl-item" data-i="${i}">
+    <li class="tl-item" data-i="${i}" style="--c:${i + 1}">
       <div class="tl-head" tabindex="0" aria-describedby="tl-t${i}">
         <i class="tl-dot" aria-hidden="true"></i>
         <span class="tl-ano">${t.ano}</span><b>${t.onde}</b><span>${t.papel}</span>
@@ -323,7 +324,7 @@ const initTimeline = () => {
     return [x, y];
   };
   const show = (i) => {
-    if (!TRAJ[i].txt) return; // item ainda sem descrição: só período e título
+    if (deitada.matches || !TRAJ[i].txt) return; // item ainda sem descrição: só período e título
     if (ativo !== i) { ativo = i; $(".rotulo", float).textContent = `${TRAJ[i].ano}\u00a0· ${TRAJ[i].onde}`; $("p", float).textContent = TRAJ[i].txt; }
     const [x, y] = alvo(i);
     if (fo.target < 1) { fx.v = fx.target = x; fy.v = fy.target = y; place(); }
@@ -342,15 +343,44 @@ const initTimeline = () => {
   });
   addEventListener("scroll", () => { if (fo.target > 0) hide(); }, { passive: true });
 
-  // O trilho: fio que desce com a rolagem e uma brasa na ponta (o símbolo nunca gira).
+  // O trilho: fio que avança com a rolagem e uma brasa na ponta (o símbolo nunca gira).
   const rail = $(".tl-rail svg");
   const runS = new Spring(0, { tension: 140, friction: 30 }, () => {});
-  let lastRun = -1;
+  const BRASA = `<defs><radialGradient id="bg1"><stop offset="0" stop-color="#FFB547" stop-opacity=".9"/><stop offset=".4" stop-color="#FF7A1A" stop-opacity=".4"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></radialGradient></defs>`;
+  let lastRun = -1, geo = "", fio = null, fioLen = 0, xs = [];
+  // deitada: o fio é uma curva que passa por todos os pontos, alternando em cima e embaixo, e segue tracejado depois de "hoje"
+  const montar = (r) => {
+    const k = `${Math.round(r.width)}x${Math.round(r.height)}`;
+    if (k === geo) return; geo = k; lastRun = -1;
+    const pts = items.map((it) => { const d = $(".tl-dot", it).getBoundingClientRect(); return [d.left + d.width / 2 - r.left, d.top + d.height / 2 - r.top]; });
+    const passo = pts.length > 1 ? pts[1][0] - pts[0][0] : 120;
+    const seg = (a, b) => { const m = a[0] + (b[0] - a[0]) / 2; return ` C ${m} ${a[1]} ${m} ${b[1]} ${b[0]} ${b[1]}`; };
+    let d = `M ${pts[0][0]} ${pts[0][1]}`; for (let i = 1; i < pts.length; i++) d += seg(pts[i - 1], pts[i]);
+    const cauda = d + seg(pts.at(-1), [pts.at(-1)[0] + passo, (pts.at(-2) || pts[0])[1]]);
+    rail.setAttribute("viewBox", `0 0 ${r.width} ${r.height}`);
+    rail.innerHTML = `${BRASA}<path d="${cauda}" fill="none" stroke="rgba(14,12,19,.2)" stroke-dasharray="4 6"/>
+      <path class="tl-fio" d="${d}" fill="none" stroke="#0E0C13" stroke-opacity=".7" stroke-width="1.25"/>
+      <circle class="halo" r="14" fill="url(#bg1)"/><circle class="ponta" r="4.5" fill="#FF7A1A"/>`;
+    fio = $(".tl-fio", rail); fioLen = fio.getTotalLength(); xs = pts.map((p) => p[0]);
+  };
   vigiar(list);
   subscribe(() => {
     if (!perto.has(list)) return;
     const r = list.getBoundingClientRect();
     if (r.bottom < -100 || r.top > innerHeight + 100) return;
+    if (deitada.matches) {
+      montar(r);
+      runS.to(clamp01((innerHeight * 0.82 - r.top) / (r.height + innerHeight * 0.2)));
+      const run = runS.v * fioLen;
+      if (Math.abs(run - lastRun) < 0.3) return;
+      lastRun = run;
+      fio.setAttribute("stroke-dasharray", `${run} ${fioLen + 10}`);
+      const p = fio.getPointAtLength(run);
+      for (const c of rail.querySelectorAll("circle")) { c.setAttribute("cx", p.x); c.setAttribute("cy", p.y); }
+      items.forEach((it, i) => it.classList.toggle("passou", xs[i] <= p.x + 1));
+      return;
+    }
+    geo = "";
     const H = r.height;
     const p = clamp01((innerHeight * 0.6 - r.top) / (H || 1));
     runS.to(p);
@@ -358,114 +388,98 @@ const initTimeline = () => {
     if (Math.abs(run - lastRun) > 0.3) {
       lastRun = run;
       rail.setAttribute("viewBox", `0 0 24 ${H}`);
-      rail.innerHTML = `<line x1="12" y1="0" x2="12" y2="${H}" stroke="rgba(242,238,232,.14)" stroke-dasharray="4 6"/>
-        <rect x="11.5" y="0" width="1" height="${run}" fill="#F2EEE8" opacity=".8"/>
-        <circle cx="12" cy="${run}" r="14" fill="url(#bg1)"/><circle cx="12" cy="${run}" r="4.5" fill="#FF7A1A"/>
-        <defs><radialGradient id="bg1"><stop offset="0" stop-color="#FFB547" stop-opacity=".9"/><stop offset=".4" stop-color="#FF7A1A" stop-opacity=".4"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></radialGradient></defs>`;
+      rail.innerHTML = `<line x1="12" y1="0" x2="12" y2="${H}" stroke="rgba(14,12,19,.2)" stroke-dasharray="4 6"/>
+        <rect x="11.5" y="0" width="1" height="${run}" fill="#0E0C13" opacity=".7"/>
+        <circle cx="12" cy="${run}" r="14" fill="url(#bg1)"/><circle cx="12" cy="${run}" r="4.5" fill="#FF7A1A"/>${BRASA}`;
       items.forEach((it) => { const ir = it.getBoundingClientRect(); it.classList.toggle("passou", ir.top + ir.height / 2 - r.top <= run + 2); });
     }
   });
 };
 
-// ───────── 4 · O que eu faço: a volta com quatro paradas ─────────
+// ───────── 4 · O que eu faço: um baralho de resultados ─────────
+// Números sempre com a fonte embaixo. `num` é o número que conta; `uni`, a unidade.
 const FRENTES = [
-  { n: "01", frente: "Planejamento e operação de comunicação digital", onde: "Cineteatro São Luiz", num: "4x", metrica: "mais engajamento no Instagram", base: "Em média, 36% das pessoas alcançadas interagem por mês desde ago/25. No ano anterior, eram 8% a 9%.", caso: "csl" },
-  { n: "02", frente: "Inbound e conversão em matrícula", onde: "Enem Action · YDUQS", num: "44,5%", metrica: "dos leads Enem Action em 2024 vieram das campanhas em que atuei", base: "o maior percentual entre as marcas do grupo", caso: "ea" },
-  { n: "03", frente: "Campanhas de captação", onde: "Simuladão do Enem", num: "+12,9%", metrica: "de aumento relativo na taxa de conversão", base: "de 2023 para 2024", caso: "ea" },
+  { n: "01", rotulo: "Planejamento", frente: "Planejamento e operação de comunicação digital", onde: "Cineteatro São Luiz", pre: "", num: 4, casas: 0, uni: "x", metrica: "mais engajamento no Instagram", base: "Em média, 36% das pessoas alcançadas interagiram por mês a partir de ago/25. No ano anterior, eram 8% a 9%.", caso: "csl" },
+  { n: "02", rotulo: "Conversão", frente: "Inbound e conversão em matrícula", onde: "Enem Action · YDUQS", pre: "", num: 44.5, casas: 1, uni: "%", metrica: "dos leads Enem Action em 2024 vieram das campanhas em que atuei", base: "O maior percentual entre as marcas do grupo.", caso: "ea" },
+  { n: "03", rotulo: "Captação", frente: "Campanhas de captação", onde: "Simuladão do Enem", pre: "+", num: 12.9, casas: 1, uni: "%", metrica: "de aumento relativo na taxa de conversão", base: "De 2023 para 2024.", caso: "ea" },
 ];
-const PATH = [[0.60, 0.88], [0.46, 0.82], [0.38, 0.60], [0.43, 0.36], [0.57, 0.19], [0.73, 0.14], [0.87, 0.21], [0.94, 0.36], [0.90, 0.54], [0.76, 0.58], [0.68, 0.70], [0.72, 0.86]];
-const STOP_IDX = [2, 4, 7];
 const initFaz = () => {
-  const section = $("#o-que-faco"), canvas = $(".faz-canvas"), ctx = canvas.getContext("2d");
-  const stopsBox = $(".faz-stops"), tabs = $(".tabs", section), body = $(".plate-body", section);
-  let sel = 0;
-  const render = (i, anim) => {
-    const r = FRENTES[i];
-    body.innerHTML = `<p class="plate-frente">${r.frente}</p><p class="plate-onde">${r.onde}</p>
-      <div class="plate-num"><b>${r.num}</b><span>${r.metrica}</span></div><p class="plate-base">${r.base}</p>
-      <a class="plate-link" href="#cases" data-cases-filtro="${r.caso}">Ver o case <span aria-hidden="true">→</span></a>`;
-    if (anim) { body.classList.remove("troca"); void body.offsetWidth; body.classList.add("troca"); }
-    $$("button", tabs).forEach((b, k) => b.setAttribute("aria-selected", k === i));
-    $$(".stop", stopsBox).forEach((b, k) => b.classList.toggle("ativo", k === i));
+  const section = $("#o-que-faco"), canvas = $(".faz-canvas"), ctx = canvas.getContext("2d"), pilha = $(".deck-pilha", section);
+  const fmt = (v, casas) => v.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
+  // card enxuto: Unbounded só no número, Manrope no resto; sem ícones, para o crepúsculo ao fundo respirar
+  pilha.innerHTML = FRENTES.map((r, i) => `<article class="carta" data-i="${i}" aria-label="${r.n} de ${pad(FRENTES.length)}: ${r.frente}">
+      <div class="carta-topo"><div><p class="carta-frente">${r.frente}</p><p class="carta-onde">${r.onde}</p></div></div>
+      <div class="carta-corpo">
+        <p class="carta-num"><b aria-label="${r.pre}${fmt(r.num, r.casas)}${r.uni}"><span aria-hidden="true">${r.pre}<i data-num="${r.num}" data-casas="${r.casas}">${fmt(r.num, r.casas)}</i>${r.uni}</span></b></p>
+        <p class="carta-metrica">${r.metrica}</p>
+        <p class="carta-fonte">${r.base}</p>
+        <a class="btn carta-btn" href="#cases" data-cases-filtro="${r.caso}">Ver o case <svg viewBox="0 0 13.7 10.7" aria-hidden="true"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></a>
+      </div>
+    </article>`).join("");
+  const cartas = $$(".carta", pilha), N = cartas.length, contador = $(".deck-n b", section);
+  let atual = 0, ocupado = false, visto = false;
+  // ignição: o número do card da frente conta do zero
+  const contar = (carta) => {
+    const el = $("[data-num]", carta), alvo = +el.dataset.num, casas = +el.dataset.casas;
+    if (reduced) return;
+    const t0 = performance.now(), dur = 900;
+    const passo = (now) => { const t = Math.min(1, (now - t0) / dur), e = 1 - (1 - t) ** 3; el.textContent = fmt(alvo * e, casas); if (t < 1) requestAnimationFrame(passo); };
+    el.textContent = fmt(0, casas); requestAnimationFrame(passo);
   };
-  const select = (i) => { if (i === sel) return; sel = i; render(i, true); };
-  FRENTES.forEach((r, i) => {
-    const t = document.createElement("button"); t.setAttribute("role", "tab"); t.textContent = r.n; t.setAttribute("aria-label", r.frente); t.addEventListener("click", () => select(i)); tabs.appendChild(t);
-    const s = document.createElement("button"); s.className = "stop"; s.innerHTML = `<span>${r.n}</span>`; s.setAttribute("aria-label", r.frente);
-    s.addEventListener("click", () => select(i)); s.addEventListener("mouseenter", () => select(i)); stopsBox.appendChild(s);
-  });
-  render(0, false);
+  const posicionar = () => {
+    cartas.forEach((c, i) => { const k = (i - atual + N) % N; c.dataset.pos = k; c.style.setProperty("--k", k); c.setAttribute("aria-hidden", String(k !== 0)); $$("a", c).forEach((a) => (a.tabIndex = k ? -1 : 0)); });
+    contador.textContent = pad(atual + 1);
+  };
+  const ir = (dir) => {
+    if (ocupado) return;
+    const sai = cartas[atual];
+    atual = (atual + dir + N) % N;
+    if (reduced) { posicionar(); return; }
+    ocupado = true;
+    if (dir > 0) {
+      // o da frente sai para a esquerda e volta para o fundo do baralho
+      sai.classList.add("sai");
+      setTimeout(() => { sai.classList.remove("sai"); posicionar(); contar(cartas[atual]); ocupado = false; }, 380);
+    } else {
+      // o do fundo volta pela esquerda para a frente
+      posicionar(); const vem = cartas[atual]; vem.classList.add("entra"); contar(vem);
+      setTimeout(() => { vem.classList.remove("entra"); ocupado = false; }, 500);
+    }
+  };
+  posicionar();
+  $(".deck-nav .prev", section).addEventListener("click", () => ir(-1));
+  $(".deck-nav .next", section).addEventListener("click", () => ir(1));
+  pilha.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); ir(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); ir(-1); } });
+  // arrastar para o lado também passa o card
+  let x0 = null;
+  pilha.addEventListener("pointerdown", (e) => { if (e.target.closest("a")) return; x0 = e.clientX; });
+  addEventListener("pointerup", (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) ir(dx < 0 ? 1 : -1); });
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !visto) { visto = true; contar(cartas[atual]); } }, { threshold: 0.5 }).observe(pilha);
 
-  let W = 1, H = 1, ratio = 1, pts = [], cum = [], total = 1, stopDist = [], baked = null;
+  // Fundo: a retícula de pontos e, sob o cursor, a régua de pixel (braços na linha e na coluna, pontos virando quadrados)
+  let W = 1, H = 1, ratio = 1, baked = null, last = 0, parado = false;
   const PITCH = 13;
   const build = () => {
     W = section.clientWidth; H = section.clientHeight; ratio = Math.min(devicePixelRatio || 1, coarse ? 1 : 2);
     canvas.width = Math.round(W * ratio); canvas.height = Math.round(H * ratio);
-    const P = PATH.map(([x, y]) => [x * W, y * H]), N = P.length;
-    pts = []; stopDist = [];
-    for (let i = 0; i < N; i++) {
-      const p0 = P[(i - 1 + N) % N], p1 = P[i], p2 = P[(i + 1) % N], p3 = P[(i + 2) % N];
-      const n = Math.max(4, Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / 3));
-      if (STOP_IDX.includes(i)) stopDist.push(pts.length);
-      for (let s = 0; s < n; s++) {
-        const t = s / n, t2 = t * t, t3 = t2 * t;
-        pts.push([0.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
-                  0.5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)]);
-      }
-    }
-    pts.push(P[0]);
-    cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
-    total = cum[cum.length - 1];
-    const stopIdx = stopDist.slice();
-    stopDist = stopIdx.map((k) => cum[k]);
-    $$(".stop", stopsBox).forEach((b, k) => { const p = pts[stopIdx[k]]; b.style.left = `${p[0]}px`; b.style.top = `${p[1]}px`; b._p = p; });
-    parado = false;
     baked = document.createElement("canvas"); baked.width = canvas.width; baked.height = canvas.height;
     const b = baked.getContext("2d"); b.setTransform(ratio, 0, 0, ratio, 0, 0); b.fillStyle = "rgba(242,238,232,.12)"; b.beginPath();
     for (let y = PITCH / 2; y < H; y += PITCH) for (let x = PITCH / 2; x < W; x += PITCH) { b.moveTo(x + 1.2, y); b.arc(x, y, 1.2, 0, 6.2832); }
-    b.fill();
+    b.fill(); parado = false;
   };
-  let lap = 0, heat = 1, armed = false, lapStart = 0, coolStart = 0, last = 0, parado = false;
   const pointer = { x: 0, y: 0, on: false }, light = { x: 0, y: 0, heat: 0, spread: 0 };
-  const ease = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
-  const trailTo = (dist) => { const out = []; for (let i = 0; i < pts.length; i++) { if (cum[i] <= dist) { out.push(pts[i]); continue; } const a = pts[i - 1], b = pts[i], r = (dist - cum[i - 1]) / (cum[i] - cum[i - 1] || 1); out.push([a[0] + (b[0] - a[0]) * r, a[1] + (b[1] - a[1]) * r]); break; } return out; };
-  const stroke = (points, from = 0) => { ctx.beginPath(); ctx.moveTo(points[from][0], points[from][1]); for (let i = from + 1; i < points.length; i++) ctx.lineTo(points[i][0], points[i][1]); ctx.stroke(); };
   const frame = () => {
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(baked, 0, 0); ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    if (armed && light.heat > 0.01) {
-      const ci = Math.round((light.x - PITCH / 2) / PITCH), cj = Math.round((light.y - PITCH / 2) / PITCH), reach = 320 * light.spread;
-      const sq = (i, j, v) => { if (v < 0.3 || (i + j) & 1) return; const x = PITCH / 2 + i * PITCH, y = PITCH / 2 + j * PITCH, s = PITCH * (0.7 + 0.3 * Math.min(1, (v - 0.3) / 0.7)); ctx.fillStyle = v > 0.8 ? "#FFE3B8" : v > 0.5 ? "#FFB547" : "#FF7A1A"; ctx.fillRect(x - s / 2, y - s / 2, s, s); };
-      const span = Math.ceil(reach / PITCH);
-      for (let k = -span; k <= span; k++) { const v = (1 - Math.abs(k * PITCH) / Math.max(reach, 1)) * 0.82 * light.heat; sq(ci + k, cj, v); sq(ci, cj + k, v); }
-      for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) { const d = Math.hypot(i, j) * PITCH / 54; if (d < 1) sq(ci + i, cj + j, (1 - d) * (1 - d) * 0.95 * light.heat); }
-    }
-    if (W < 1024) return;
-    const dist = total * ease(lap), points = lap >= 1 ? pts : trailTo(dist);
-    if (points.length < 2) return;
-    ctx.lineCap = "round"; ctx.lineJoin = "round";
-    ctx.save(); ctx.globalCompositeOperation = "lighter";
-    ctx.strokeStyle = "rgba(255,122,26,.07)"; ctx.lineWidth = 16; stroke(points);
-    ctx.strokeStyle = "rgba(255,122,26,.12)"; ctx.lineWidth = 7; stroke(points); ctx.restore();
-    ctx.strokeStyle = "rgba(255,122,26,.85)"; ctx.lineWidth = 2.2; stroke(points);
-    if (heat > 0.01) {
-      const from = Math.max(0, points.length - 70), tip = points[points.length - 1];
-      const g = ctx.createLinearGradient(points[from][0], points[from][1], tip[0], tip[1]); g.addColorStop(0, "rgba(255,181,71,0)"); g.addColorStop(1, `rgba(255,181,71,${heat})`);
-      ctx.strokeStyle = g; ctx.lineWidth = 3.2; stroke(points, from);
-      ctx.save(); ctx.globalCompositeOperation = "lighter";
-      const sp = ctx.createRadialGradient(tip[0], tip[1], 0, tip[0], tip[1], 18); sp.addColorStop(0, `rgba(255,248,236,${0.85 * heat})`); sp.addColorStop(.4, `rgba(255,181,71,${0.4 * heat})`); sp.addColorStop(1, "rgba(255,122,26,0)");
-      ctx.fillStyle = sp; ctx.beginPath(); ctx.arc(tip[0], tip[1], 18, 0, 6.2832); ctx.fill(); ctx.restore();
-    }
-    $$(".stop", stopsBox).forEach((stop, k) => {
-      if (dist < stopDist[k] && lap < 1) return;
-      stop.classList.add("lit");
-      const age = Math.min(1, (dist - stopDist[k]) / 120);
-      if (age < 1 && lap < 1 && stop._p) { ctx.strokeStyle = `rgba(255,181,71,${(1 - age) * 0.6})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(stop._p[0], stop._p[1], 14 + age * 26, 0, 6.2832); ctx.stroke(); }
-    });
+    if (light.heat <= 0.01) return;
+    const ci = Math.round((light.x - PITCH / 2) / PITCH), cj = Math.round((light.y - PITCH / 2) / PITCH), reach = 320 * light.spread;
+    const sq = (i, j, v) => { if (v < 0.3 || (i + j) & 1) return; const x = PITCH / 2 + i * PITCH, y = PITCH / 2 + j * PITCH, s = PITCH * (0.7 + 0.3 * Math.min(1, (v - 0.3) / 0.7)); ctx.fillStyle = v > 0.8 ? "#FFE3B8" : v > 0.5 ? "#FFB547" : "#FF7A1A"; ctx.fillRect(x - s / 2, y - s / 2, s, s); };
+    const span = Math.ceil(reach / PITCH);
+    for (let k = -span; k <= span; k++) { const v = (1 - Math.abs(k * PITCH) / Math.max(reach, 1)) * 0.82 * light.heat; sq(ci + k, cj, v); sq(ci, cj + k, v); }
+    for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) { const d = Math.hypot(i, j) * PITCH / 54; if (d < 1) sq(ci + i, cj + j, (1 - d) * (1 - d) * 0.95 * light.heat); }
   };
-  build(); addEventListener("resize", build);
-  new IntersectionObserver(([e]) => { if (e.isIntersecting && !lapStart) lapStart = performance.now(); }, { threshold: 0.35 }).observe(section);
+  build(); new ResizeObserver(build).observe(section);
   if (!reduced && !coarse) {
-    addEventListener("pointermove", (e) => { const r = section.getBoundingClientRect(); pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; pointer.on = pointer.x >= 0 && pointer.y >= 0 && pointer.x <= r.width && pointer.y <= r.height && !e.target.closest(".plate"); }, { passive: true });
+    addEventListener("pointermove", (e) => { const r = section.getBoundingClientRect(); pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; pointer.on = pointer.x >= 0 && pointer.y >= 0 && pointer.x <= r.width && pointer.y <= r.height && !e.target.closest(".deck"); }, { passive: true });
     document.addEventListener("pointerleave", () => (pointer.on = false));
   }
   vigiar(section);
@@ -474,7 +488,6 @@ const initFaz = () => {
     const r = section.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight) return;
     const dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now;
-    if (lapStart) { lap = reduced ? 1 : Math.min(1, (now - lapStart) / 6000); if (lap >= 1) { if (!coolStart) coolStart = now; heat = reduced ? 0 : Math.max(0, 1 - (now - coolStart) / 800); if (heat <= 0) armed = true; } }
     const want = pointer.on ? 0.95 : 0;
     if (light.heat <= 0.001 && want > 0) { light.x = pointer.x; light.y = pointer.y; }
     else if (dt) {
@@ -484,8 +497,7 @@ const initFaz = () => {
       light.spread += (ws - light.spread) * (1 - Math.exp(-dt / (ws > light.spread ? 0.38 : 0.09)));
     }
     light.heat += (want - light.heat) * (1 - Math.exp(-dt / (want > light.heat ? 0.14 : 0.3)));
-    if (armed && pointer.on) $$(".stop", stopsBox).forEach((s, k) => { if (s._p && Math.hypot(s._p[0] - pointer.x, s._p[1] - pointer.y) < 40) select(k); });
-    const ocioso = (!lapStart || (lap >= 1 && heat <= 0)) && light.heat < 0.001 && !pointer.on;
+    const ocioso = light.heat < 0.001 && !pointer.on;
     if (ocioso && parado) return;
     frame(); parado = ocioso;
   }, () => (coarse ? 1000 / 30 : 0));
@@ -505,7 +517,8 @@ const initCarousels = () => {
   const ring = $(".anel"), N = CARR.length, nLabel = $(".anel-n");
   const visor = $(".visor"), viewer = $('[data-slider="carrossel"]'), track = $(".slider-track", viewer);
   // a arte do painel de trás: a receita "marble" do original, com as cores da paleta Vinni
-  const recipe = { style: "marble", colors: ["#0E0C13", "#2E3566", "#6A4C9C", "#1a1220", "#D9472B", "#FF7A1A", "#FFB547"], scale: 0.7, warp: 3.4, angle: -0.5, gloss: 0.5, veins: 0.45 };
+  // fundo das pastas: o gradiente crepúsculo da marca (luz nascendo da borda de baixo), com grão; cada pasta enquadra um trecho diferente dele
+  const CREPUSCULO = "assets/marca/gradiente_crepusculo_16x9.webp";
   const fw = matchMedia("(max-width: 720px)").matches ? 230 : 300;
   let cur = 0, shown = -1, slider = null;
   const mini = $(".visor-mini", visor);
@@ -530,7 +543,7 @@ const initCarousels = () => {
     // as lâminas entram ao contrário para a capa ficar na frente da pilha, mais perto do vidro
     const files = Array.from({ length: Math.min(4, c.n) }, (_, k) => ({ name: `Lâmina ${k + 1}`, meta: `${pad(k + 1)}/${pad(c.n)}`, image: `assets/carrosseis/mini/c${i + 1}-${pad(k + 1)}.webp`, k })).reverse();
     const folder = createGlassFolder({
-      label: c.t, meta: `${pad(i + 1)}\u00a0· ${c.n} lâminas`, tone: "dark", art: recipe, seed: i * 7 + 3,
+      label: c.t, meta: `${pad(i + 1)}\u00a0· ${c.n} lâminas`, tone: "dark", image: CREPUSCULO, art: "none",
       labelPlacement: "top-left", width: fw, appearDelay: i * 120, files,
       onHit: () => { if (i === cur) folder.setOpen(!folder.open); else go(i); },
       onFileSelect: (file) => {
@@ -539,6 +552,7 @@ const initCarousels = () => {
         if (r.top > innerHeight * 0.7 || r.bottom < 0) scrollTo(visor);
       },
     });
+    holder.style.setProperty("--gf-pos", ["100% 100%", "90% 100%", "100% 95%", "95% 100%", "100% 100%", "85% 100%", "100% 95%"][i % 7]);
     holder.appendChild(folder.el); ring.appendChild(holder);
     return { holder, folder };
   });
@@ -549,13 +563,17 @@ const initCarousels = () => {
     if (move !== girando) { girando = move; items.forEach(({ holder }) => (holder.style.willChange = move ? "transform, opacity" : "auto")); }
   });
   function layout(v) {
-    const R = Math.min(ring.clientWidth * 0.4, 440);
+    // no celular o anel abre mais e as pastas de trás encolhem mais: a da frente fica sozinha no centro
+    // e as vizinhas só aparecem na borda da tela, sem encostar nela
+    const cel = ring.clientWidth < 600;
+    const R = cel ? ring.clientWidth * 0.8 : Math.min(ring.clientWidth * 0.4, 440);
     items.forEach(({ holder }, i) => {
       const a = ((i - v) / N) * Math.PI * 2;
       const depth = (Math.cos(a) + 1) / 2;
-      holder.style.transform = `translate3d(${Math.sin(a) * R}px, ${(1 - depth) * -40}px, 0) scale(${0.56 + 0.44 * depth})`;
+      const escala = cel ? 0.4 + 0.6 * depth * depth : 0.56 + 0.44 * depth;
+      holder.style.transform = `translate3d(${Math.sin(a) * R}px, ${(1 - depth) * -40}px, 0) scale(${escala})`;
       holder.style.zIndex = String(Math.round(depth * 100));
-      holder.style.opacity = String(0.18 + 0.82 * depth);
+      holder.style.opacity = String(cel && depth < 0.3 ? 0 : 0.18 + 0.82 * depth);
       holder.style.pointerEvents = depth < 0.25 ? "none" : "";
       holder.toggleAttribute("inert", depth < 0.25);
     });
@@ -602,73 +620,74 @@ const initCarousels = () => {
 // ───────── Contato, gaveta e menu ─────────
 // ───────── Materiais dos cases: o texto acompanha a imagem do carrossel ─────────
 const ISCA_OQUE = ["Pesquisa de pautas e temas sociais em alta entre os estudantes", "Briefing da isca digital: público, tema e objetivo", "Redação completa do material e diretrizes de design para a equipe de criação", "Plano de divulgação inbound: redes, landing page, e\u2060-\u2060mail e WhatsApp", "Meta de geração de leads e acompanhamento dos resultados por campanha"];
-const ISCA_COMO = "Defini o tema a partir da pesquisa de pauta, escrevi o briefing e todo o texto do material, orientei a direção de arte e acompanhei os leads gerados pela landing page e pelas campanhas.";
+const ISCA_COMO = "Defini o tema, escrevi o briefing e todo o texto, orientei a direção de arte e acompanhei os leads gerados.";
 const ISCA_HAB = ["Inbound marketing", "Pesquisa de pauta", "Briefing", "Nutrição de leads"];
 const ISCA_FERR = ["RD Station", "Meta Ads", "Google Analytics 4", "WhatsApp"];
 const FAZSOL = { r: "Fargo · campanha de verão", b: "Entender a campanha",
   oque: ["Concepção conceitual: o verão como estado de espírito da persona da marca, com a luz do sol que faz dentro dela", "Planejamento de cenários para uma diária inteira: piquenique, casa com piscina, grutas e praia", "Produção executiva do ensaio, da equipe às locações", "Casting e styling dos looks com as bolsas e os sapatos da coleção", "Pós-produção e tratamento das imagens no Photoshop"],
-  porque: "A coleção de verão pedia uma narrativa maior que o produto: o amor pelo verão, a leveza e a doçura da persona da marca na estação mais colorida da Fargo.",
-  como: "A produção levou o dia inteiro e rodou por diferentes cenários. Dividi o styling e a produção com Lívia Costa, e a pós-produção exigiu trabalho no Photoshop.",
+  porque: "A coleção pedia uma narrativa maior que o produto: o amor pelo verão e a leveza da persona da Fargo.",
+  como: "Uma diária inteira por vários cenários. Dividi o styling e a produção com Lívia Costa, com pós-produção no Photoshop.",
   hab: ["Concepção criativa", "Planejamento de cenário", "Produção executiva", "Casting", "Styling"], ferr: ["Photoshop"] };
 const OASIS = { r: "Vila Sol · moda praia", b: "Entender a campanha",
   oque: ["Concepção criativa a partir de uma pergunta: qual a sensação de um dia no paraíso?", "Planejamento e composição de cenário entre grutas, rochas, coqueiros e praia", "Produção do ensaio e styling dos looks da coleção", "Direção de acting das modelos durante as fotos", "Pós-produção das imagens no Photoshop"],
   porque: "A coleção precisava vender uma sensação, a de passar um dia no paraíso, para a cliente se imaginar ali com as peças.",
-  como: "Atuei na concepção criativa, na produção e no styling, ajudando no acting das modelos e na composição de cenário, em dupla com Marianny Silva. Na pós-produção, também usei o Photoshop.",
+  como: "Concepção, produção e styling em dupla com Marianny Silva, com direção das modelos, composição de cenário e pós-produção no Photoshop.",
   hab: ["Concepção criativa", "Produção", "Styling", "Direção de modelos", "Composição de cenário"], ferr: ["Photoshop"] };
 const MATERIAIS = {
   moda: [
-    { ...FAZSOL, t: "Campanha Faz Sol Dentro de Mim", l: "Narra o amor pelo verão e a leveza e a doçura da persona da Fargo, com a luz do sol que faz dentro dela." },
+    { ...FAZSOL, t: "Campanha Faz Sol Dentro de Mim", l: "O amor pelo verão e a leveza da persona da Fargo, com a luz do sol que faz dentro dela." },
     { ...FAZSOL, t: "Faz Sol Dentro de Mim · ensaio", l: "Uma diária inteira entre piquenique, casa com piscina, grutas e praia, com as bolsas e os sapatos da coleção." },
     { ...OASIS, t: "Campanha Oásis", l: "Qual a sensação de um dia no paraíso? Essa era a pergunta da campanha da coleção Oásis, da Vila Sol." },
-    { ...OASIS, t: "Oásis · ensaio", l: "Concepção, produção e styling, com direção de acting das modelos e composição de cenário entre rochas e praia." },
+    { ...OASIS, t: "Oásis · ensaio", l: "Concepção, produção, styling e direção das modelos entre rochas e praia." },
   ],
   csl: [
-    { t: "Plano de Comunicação Digital\u00a0· documento", l: "A versão completa do plano: do diagnóstico à execução, com cada estratégia apoiada em dados.", b: "Entender o plano",
-      ctx: "Quando cheguei, quase toda a aquisição e o relacionamento passavam pelo Instagram, e o conteúdo se resumia a cards de agenda. Os dados estavam nos painéis, mas não circulavam como rotina de decisão, e a página de vendas, onde a compra acontece, recebia pouca atenção.",
-      oque: ["Diagnóstico com dados dos canais (GA4, Search Console e redes), entrevistas com a equipe e escuta com espectadores antes das sessões", "Três gargalos: dependência de um único canal, perda de público entre o interesse e a compra e nenhuma trilha de retorno para quem já foi", "6 objetivos e 17 resultados-chave em quatro anos, do alcance à conversão na Sympla, com canais próprios (WhatsApp, e-mail e site) e busca orgânica", "16 sprints trimestrais, cada um fechando com a revisão do que entrou, do que os números mostram e do que muda. O plano foi aprovado pela gestão"],
-      porque: "A comunicação digital precisava de uma direção para quatro anos que reduzisse a dependência de um único canal e desse à curadoria dados para decidir.",
-      como: "Cruzei dados dos canais, do site e da bilheteria com pesquisas de mercado e com a escuta do público, e transformei o diagnóstico em objetivos mensuráveis.",
-      hab: ["Pesquisa de mercado", "Análise de dados", "Planejamento estratégico", "OKRs", "Escrita estratégica"], ferr: ["Google Analytics 4", "Search Console", "Looker Studio", "Google Sheets"] },
-    { t: "Plano de Comunicação Digital\u00a0· apresentação", l: "A versão em slides, feita para apresentar a estratégia aos gestores. O plano foi aprovado pela diretoria.", b: "Entender o plano",
-      oque: ["Síntese da pesquisa e da análise do ambiente de marketing", "Objetivos e metas do ciclo em formato de leitura rápida", "Estratégias de canais e de conteúdos, com os dados que as sustentam", "Narrativa em três partes: diagnóstico, decisão e execução"],
-      porque: "O documento é a referência completa, mas os gestores precisavam ver a tese, os dados e as decisões em poucos minutos para aprovar o plano. A apresentação foi aprovada pela diretoria.",
-      como: "Condensei os 14 capítulos do documento numa narrativa visual, priorizando os dados que justificam cada decisão.",
-      hab: ["Storytelling com dados", "Comunicação executiva", "Síntese", "Visualização de dados"], ferr: ["Canva"] },
-    { t: "Dashboard · Curva ABC de bilheteria", l: "Idealizei e construí este dashboard de forma autônoma. Ele classifica os eventos por arrecadação e por público e acompanha o funil de cada um. Os números estão borrados por confidencialidade.", b: "Entender o dashboard",
+    { t: "Plano de Comunicação Digital\u00a0· documento e apresentação", l: "Do diagnóstico à execução, com cada estratégia apoiada em dados, e a versão em slides que apresentei aos gestores. Aprovado pela diretoria.", b: "Entender o plano",
+      ctx: "Quando cheguei, quase tudo passava pelo Instagram, o conteúdo se resumia a cards de agenda, e os dados e a página de vendas recebiam pouca atenção.",
+      oque: ["Diagnóstico com dados dos canais (GA4, Search Console e redes), entrevistas com a equipe e escuta com espectadores antes das sessões", "Três gargalos: dependência de um único canal, perda de público entre o interesse e a compra e nenhuma trilha de retorno para quem já foi", "6 objetivos e 17 resultados-chave em quatro anos, do alcance à conversão na Sympla, com canais próprios (WhatsApp, e-mail e site) e busca orgânica", "16 sprints trimestrais, cada um fechando com uma revisão", "Versão em slides em três partes: diagnóstico, decisão e execução"],
+      porque: "A comunicação precisava de uma direção para quatro anos, menos dependente de um único canal e com dados para a curadoria decidir.",
+      como: "Cruzei dados dos canais, do site e da bilheteria com pesquisa de mercado e escuta do público, e condensei os 14 capítulos em slides para a gestão.",
+      hab: ["Pesquisa de mercado", "Análise de dados", "Planejamento estratégico", "OKRs", "Escrita estratégica", "Storytelling com dados", "Comunicação executiva"], ferr: ["Google Analytics 4", "Search Console", "Looker Studio", "Google Sheets", "Canva"] },
+    { t: "Dashboard · Curva ABC de bilheteria", l: "Idealizei e construí sozinho este dashboard, que classifica os eventos por arrecadação e público e acompanha o funil de cada um. Números borrados por confidencialidade.", b: "Entender o dashboard",
       oque: ["Classificação dos eventos em classes A, B e C, por arrecadação e por público", "Funil de cada evento: views da campanha, cliques, sessões na página de venda, ingressos e comparecimento", "Diagnóstico automático que aponta onde a venda travou (alcance, conversão ou comparecimento) e sugere onde agir"],
-      porque: "Para subsidiar decisões de curadoria e gestão do equipamento. A leitura desse material já apoiou decisões dos gestores.",
-      como: "Montei a base de dados de bilheteria e dos canais no Google Sheets e construí o dashboard final, com a curva ABC, usando o Claude Code. O material foi adotado para apoiar o processo curatorial.",
+      porque: "Para apoiar decisões de curadoria e gestão, e já foi usado pelos gestores.",
+      como: "Montei a base de bilheteria e dos canais no Google Sheets e construí o dashboard com o Claude Code. Ele foi adotado no processo curatorial.",
       hab: ["Análise de dados", "Curva ABC", "Funil de conversão", "Visualização de dados"], ferr: ["Google Sheets", "Claude Code"] },
-    { t: "Dashboard · OKRs 2027⁠–⁠2030", l: "Defini os OKRs de comunicação digital a partir das metas do contrato de gestão entre Secult CE, IDM e Cineteatro, dos objetivos de bilheteria e do histórico de performance do equipamento. O dashboard acompanha os 17 resultados-chave contra os marcos de cada ano. Os números estão borrados por confidencialidade.", b: "Entender o dashboard",
+    { t: "Dashboard · OKRs 2027⁠–⁠2030", l: "Defini os OKRs a partir das metas do contrato de gestão, dos objetivos de bilheteria e do histórico do equipamento. O dashboard acompanha os 17 resultados-chave. Números borrados por confidencialidade.", b: "Entender o dashboard",
       oque: ["Visão geral dos 6 objetivos e dos 17 resultados-chave", "Atingimento de cada resultado-chave em relação ao marco do ano, com três níveis de meta: regular, boa e ótima", "Uma página por objetivo, com linha de base, realizado e o que falta para o marco"],
-      porque: "Para o plano virar rotina de decisão: cada sprint trimestral fecha com uma revisão do que entrou, do que os números mostram e do que muda.",
-      como: "Reuni os dados de Instagram, YouTube, TikTok, LinkedIn, site e base própria num Google Sheets, numa série mensal desde 2024, com dicionário de métricas, validação dos dados e um registro do que explica cada pico. A partir dessa base, usei o Claude Code para criar o dashboard.",
+      porque: "Para o plano virar rotina de decisão, com uma revisão a cada sprint trimestral.",
+      como: "Reuni os dados das redes, do site e da base própria numa série mensal no Google Sheets, com dicionário de métricas e validação, e criei o dashboard com o Claude Code.",
       hab: ["OKRs", "Análise de dados", "Visualização de dados"], ferr: ["Google Sheets", "Claude Code"] },
     { t: "Linha Editorial para os canais digitais", l: "O guia do que publicar, em que proporção e com que frequência. 40% da pauta passou a ser conteúdo de repertório.", b: "Entender o documento",
       oque: ["Estudo do histórico e dos resultados dos conteúdos anteriores", "Estudo do comportamento, dos desejos e das dúvidas da audiência", "Seis editorias, por objetivo e por resultado: Programação, Educativo, Curatorial, Interativo, Institucional e Informativo", "Calibragem do peso de cada editoria na pauta", "Frequência de publicações ao longo do mês"],
-      porque: "Para a pauta deixar de depender só da agenda e cada publicação ter um objetivo e um sinal de sucesso claro, como salvamentos, compartilhamentos ou cliques até a página de venda.",
-      como: "Categorizei o histórico de publicações, comparei o desempenho de cada tipo de conteúdo e cruzei com o que a audiência pergunta e procura. Escrevo parte das publicações e faço o briefing das demais.",
+      porque: "Para a pauta não depender só da agenda e cada publicação ter um objetivo e um sinal claro de sucesso.",
+      como: "Analisei o histórico de publicações e o que a audiência procurava. Escrevi parte dos posts e fiz o briefing dos demais.",
       hab: ["Planejamento editorial", "Análise de conteúdo", "Pesquisa de audiência"], ferr: ["Instagram", "Google Sheets", "ClickUp"] },
   ],
   ea: [
     { t: "E\u2060-\u2060book Estudos sobre Cinema", l: "Isca digital da campanha Férias com Conteúdo, para atrair estudantes interessados em cinema.", b: "Entender o material",
-      oque: ISCA_OQUE, porque: "Julho tem menos conversões. Um conteúdo útil e temático mantém a plataforma relevante nas férias e traz novos leads qualificados para o funil.",
+      oque: ISCA_OQUE, porque: "Julho tem menos conversões. Um conteúdo útil mantém a plataforma relevante nas férias e traz leads qualificados.",
       como: ISCA_COMO, hab: ISCA_HAB, ferr: ISCA_FERR },
-    { t: "E\u2060-\u2060book História da Moda", l: "Isca digital da campanha Férias com Conteúdo, sobre o que a moda e a indumentária dizem da cultura e da história de um povo.", b: "Entender o material",
-      oque: ISCA_OQUE, porque: "Um tema de repertório cultural, útil para a redação e para as questões de humanas, atrai um público interessado e mantém a base ativa no período de menos conversões.",
+    { t: "E\u2060-\u2060book História da Moda", l: "Isca digital da campanha Férias com Conteúdo sobre o que a moda diz da cultura e da história de um povo.", b: "Entender o material",
+      oque: ISCA_OQUE, porque: "Um tema de repertório útil para a redação atrai um público interessado e mantém a base ativa nas férias.",
       como: ISCA_COMO, hab: ISCA_HAB, ferr: ISCA_FERR },
     { t: "Planner 30 dias de Redação", l: "Isca digital para o estudante organizar 30 dias de prática de redação antes do Enem.", b: "Entender o material",
-      oque: ISCA_OQUE, porque: "A redação é uma das etapas que mais preocupam o estudante. Um planner prático gera leads e mantém a base engajada até a prova.",
+      oque: ISCA_OQUE, porque: "A redação é o que mais preocupa o estudante. Um planner prático gera leads e mantém a base engajada até a prova.",
       como: ISCA_COMO, hab: ISCA_HAB, ferr: ISCA_FERR },
     { t: "Relatório anual de desempenho das redes", l: "Leitura anual das redes do Enem Action para orientar as decisões do ano seguinte.", b: "Entender o material",
       oque: ["Diretrizes de análise: métricas definidas por rede e comparação com o ano anterior", "Dados analisados: alcance, impressões, interações, seguidores e visualizações", "Leitura do contexto que explica picos e quedas: campanhas, orçamento e mudanças de estratégia", "Recomendações para o ano seguinte"],
-      porque: "Mostra o que funcionou, onde investir conteúdo e verba e como as redes contribuem para a captação de leads, que é o objetivo de negócio da marca.",
+      porque: "Mostra o que funcionou e onde investir conteúdo e verba para captar leads.",
       como: "Consolidei os dados das redes, comparei os períodos e transformei os números numa narrativa com recomendações para a gestão.",
       hab: ["Análise de dados", "Storytelling com dados", "Apresentação de resultados"], ferr: ["Instagram", "TikTok"] },
+    { t: "Aulões ao vivo e grupos de WhatsApp", l: "Estratégia de retenção que propus: grupos de WhatsApp para os estudantes, com os aulões ao vivo como motivo para entrar.", b: "Entender a estratégia",
+      ctx: "No começo de 2025, vi nos dados que a retenção caía em períodos em que não esperávamos baixas.",
+      oque: ["Análise de churn e de outros indicadores de retenção no Google Analytics 4 para localizar as quedas", "Proposta de grupos de WhatsApp para os estudantes interagirem entre si e ficarem mais próximos do Enem Action", "Novidades e materiais em primeira mão como isca para entrar nos grupos, com os aulões ao vivo à frente", "Jornada da estratégia desenhada no Funnelytics, do convite para o grupo até a aula ao vivo", "Estratégia e pauta das lives no YouTube e briefing das thumbnails para a equipe de design"],
+      porque: "Os estudantes precisavam de um motivo para ficar perto da plataforma. Funcionou muito bem no período mais forte de aquisição, de agosto a outubro.",
+      como: "Analisei o churn no GA4, desenhei a jornada no Funnelytics e acompanhei as lives no YouTube Studio.",
+      hab: ["Estratégia de retenção", "Análise de churn", "Comunidade", "Jornada do usuário", "Estratégia de canal"], ferr: ["Google Analytics 4", "Funnelytics", "YouTube Studio", "WhatsApp"] },
   ],
   eventos: [
-    { d: "Set 2026\u00a0· Feira das Profissões\u00a0· Colégio César Cals, Fortaleza", t: "Roda de conversa: O mercado e o profissional de comunicação", l: "Participei da roda de conversa O mercado e o profissional de comunicação, na programação da Feira das Profissões do Colégio César Cals, conversando com estudantes do ensino médio sobre carreira e o dia a dia da área." },
-    { d: "13 nov 2025\u00a0· Universidade Federal do Ceará", t: "Workshop Estratégias Digitais", l: "Conduzi o workshop Estratégias Digitais para alunos de Publicidade e Jornalismo da UFC. Trabalhamos segmentação, proposta de valor e como transformar dados em decisões de comunicação." },
+    { d: "Set 2026\u00a0· Feira das Profissões\u00a0· Colégio César Cals, Fortaleza", t: "Roda de conversa: O mercado e o profissional de comunicação", l: "Conversei com estudantes do ensino médio sobre carreira e o dia a dia da comunicação." },
+    { d: "13 nov 2025\u00a0· Universidade Federal do Ceará", t: "Workshop Estratégias Digitais", l: "Para alunos de Publicidade e Jornalismo da UFC: segmentação, proposta de valor e como transformar dados em decisões." },
   ],
 };
 const initMateriais = () => {
@@ -845,8 +864,15 @@ function banner(url) {
 }
 $$("img").forEach((img) => img.addEventListener("error", () => banner(img.getAttribute("src")), { once: true }));
 
+// Marcas onde trabalhei: a faixa gira só depois de entrar na tela
+const initMarcas = () => {
+  const m = $(".marcas"); if (!m) return;
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { m.classList.add("rodando"); o.disconnect(); } }, { threshold: 0.6 }).observe(m);
+};
+
 decorateTools();
 initTimeline();
+initMarcas();
 initReveals();
 initStack();
 initSeams();
