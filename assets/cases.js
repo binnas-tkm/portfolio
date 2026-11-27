@@ -444,10 +444,11 @@ area.addEventListener("click", abrirVisor);
       allLoot.forEach((l, i) => l.setAttribute("src", lista[i % lista.length]));
     });
   };
-  const obsPerto = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { carregarModelos(); obsPerto.disconnect(); } }, { rootMargin: "150% 0px" });
+  const obsPerto = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { carregarModelos(); obsPerto.disconnect(); } }, { rootMargin: matchMedia("(max-width: 900px), (pointer: coarse)").matches ? "40% 0px" : "150% 0px" });
   obsPerto.observe(section);
   // Também começa em segundo plano depois que a página termina de carregar: quem pula direto para os cases pelo menu não espera
-  const conexaoLenta = () => { const c = navigator.connection; return !!c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || "")); };
+  const celular = matchMedia("(max-width: 900px), (pointer: coarse)").matches;
+  const conexaoLenta = () => { const c = navigator.connection; return celular || (!!c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || ""))); };
   const emSegundoPlano = () => { if (conexaoLenta()) return; setTimeout(() => (window.requestIdleCallback || ((fn) => setTimeout(fn, 1000)))(carregarModelos, { timeout: 4000 }), 3500); };
   if (document.readyState === "complete") emSegundoPlano(); else addEventListener("load", emSegundoPlano, { once: true });
   const prefetch = () => {

@@ -24,9 +24,9 @@
 <link rel="preload" href="assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="assets/app.js?v=68">
 <link rel="modulepreload" href="assets/icones.js?v=6">
-<link rel="modulepreload" href="assets/cases.js?v=41">
+<link rel="modulepreload" href="assets/cases.js?v=42">
 <link rel="modulepreload" href="assets/cases-data.js?v=12">
-<link rel="stylesheet" href="assets/cases.css?v=41">
+<link rel="stylesheet" href="assets/cases.css?v=44">
 <link rel="stylesheet" href="assets/videos.css?v=10">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" defer></script>
 <link rel="modulepreload" href="assets/glass-folder.js?v=2">
@@ -286,6 +286,7 @@ main > section { position: relative; z-index: 6; }
 .ceu-aneis { position: absolute; left: 0; top: 0;
   -webkit-mask: radial-gradient(closest-side, #000 25%, transparent); mask: radial-gradient(closest-side, #000 25%, transparent); }
 .ceu::after { content: ""; position: absolute; inset: 0; background: url("assets/marca/grao_tile_256.png"); opacity: .16; mix-blend-mode: overlay; }
+@media (max-width: 900px), (pointer: coarse) { .ceu { isolation: auto; } .ceu::after { mix-blend-mode: normal; opacity: .045; } }
 
 /* o Sobre sobe por cima da abertura com a borda já dissolvida no gradiente dela. A borda só aparece quando a rolagem começa
    (--borda, de 0 a 1, vem do ceu.js): parada no topo, ela cobriria o nome, a assinatura e o "Conheça o portfólio" */
@@ -1431,9 +1432,9 @@ a.hwf-link:focus-visible, .hwf-up:focus-visible { outline: 1px solid currentColo
   </div>
 </dialog>
 
-<script type="module" src="assets/ceu.js?v=5"></script>
+<script type="module" src="assets/ceu.js?v=6"></script>
 <script type="module" src="assets/app.js?v=68"></script>
-<script type="module" src="assets/cases.js?v=41"></script>
+<script type="module" src="assets/cases.js?v=42"></script>
 <script type="module" src="assets/videos.js?v=5"></script>
 <script type="module" src="assets/leque.js?v=3"></script>
 <!-- O model-viewer é carregado pelo cases.js quando a seção de cases se aproxima -->

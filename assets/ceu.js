@@ -66,9 +66,13 @@ if (main && inicio) {
 
     /* 2 · as luzes que cruzam as divisas (x em fração da largura) */
     const div = (x, yy, w, h, bg, extra = "") => `<div style="left:${Math.round(x - w / 2)}px;top:${Math.round(yy - h / 2)}px;width:${Math.round(w)}px;height:${Math.round(h)}px;background:${bg};${extra}"></div>`;
-    const D = Math.max(640, Math.min(1700, W * 1.18)), ax = W * .74, ay = T("form");
+    const D = Math.max(640, Math.min(1700, W * 1.18)), ax = W * .74, ay = T("form"), hc = B("cases") - T("cases");
     luzes.innerHTML = [
       div(W * .5, yh, W * .92, L * 1.98, sol(.44)),
+      // o inventário dentro do céu: hora azul em cima à esquerda, crepúsculo atrás do palco e o sol baixo à direita
+      div(W * .16, T("cases") + hc * .3, W * .95, hc * .9, nevoa("46 53 102", .55)),
+      div(W * .62, T("cases") + hc * .58, W * 1.25, hc * 1.05, nevoa("106 76 156", .3)),
+      div(W * .82, T("cases") + hc * .86, W * .95, hc * .85, sol(.3)),
       div(W * .6, B("cases"), W * 1.5, L * 6, nevoa("106 76 156", .26)),
       div(W * .6, B("cases"), W * 1.2, L * 4.3, sol(.34)),
       div(W * .14, T("videos"), W * .85, L * 3.9, nevoa("46 53 102", .7)),
