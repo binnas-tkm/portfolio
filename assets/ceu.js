@@ -29,7 +29,9 @@ if (main && inicio) {
       const b = e.getBoundingClientRect(); r[k] = { t: b.top + scrollY - base, b: b.bottom + scrollY - base };
     }
     const T0 = inicio.getBoundingClientRect().top + scrollY - base;
-    const W = main.clientWidth, H = Math.ceil(main.scrollHeight - T0);
+    // a altura vem do conteúdo de main (offsetHeight); scrollHeight contava o próprio céu, que então nunca encolhia
+    // e deixava a página rolando depois do rodapé
+    const W = main.clientWidth, H = Math.ceil(main.offsetHeight - T0);
     const L = medida.offsetHeight || 200;
     const sig = [W, H, L, ...Object.values(r).map((v) => Math.round(v.t))].join(",");
     if (sig === assinatura) return;

@@ -53,7 +53,8 @@ export const PROJECTS = [
   { ...EA, idx: 4, data: "2025", tipo: "estratégia", acento: "retenção no período mais quente", nivel: 5,
     atributos: [["Estratégia", 90], ["Dados", 80], ["Conteúdo", 70], ["Comunidade", 75]],
     links: [{ nome: "Aulão de Matemática", url: "https://www.youtube.com/live/VuFeMj9F-JM" }, { nome: "Aulão de Redação", url: "https://www.youtube.com/live/aQhSo4e1vZA" }],
-    resultados: [], thumb: "assets/capas/auloes-ea.webp", model: "assets/modelos/auloes-ea.glb",
+    resultados: [], thumb: "assets/capas/auloes-ea.webp", model: "assets/modelos/auloes-ea.glb?v=2",
+    thumb2: "assets/capas/whatsapp-grupo-1.webp", thumb3: "assets/capas/whatsapp-grupo-2.webp", legenda2: "grupo de WhatsApp", legenda3: "grupo de WhatsApp",
     orbita: { raio: "400%", fov: "30deg", inclinacao: "-2deg" }, luz: { y: 0, escala: 1.06 } },
 
   { ...MODA, idx: 0, pilha: true, data: "ago/2021", meta: "Fargo · Concepção, produção e styling", tipo: "campanha", acento: "campanha e ensaio, do conceito à imagem", nivel: 4,

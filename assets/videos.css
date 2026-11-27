@@ -111,3 +111,5 @@
   .mosaico .alto figcaption .rotulo { margin: 0; font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .faixa-capa { transition: none; } }
+
+@media (max-width: 720px) { .mosaico figcaption .rotulo, .mosaico .alto figcaption .rotulo { font-size: 11px; } }

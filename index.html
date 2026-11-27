@@ -20,21 +20,21 @@
 <meta property="og:image:alt" content="Marca Vinni, estrategista de conteúdo. Vinicius Teixeira: conteúdo, mídias, inbound e automação de marketing">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/marca/simbolo_cor_negativo.svg">
-<link rel="preload" href="assets/fonts/Unbounded.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="assets/fonts/Manrope.woff" as="font" type="font/woff" crossorigin>
-<link rel="modulepreload" href="assets/app.js?v=67">
+<link rel="preload" href="assets/fonts/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="assets/app.js?v=68">
 <link rel="modulepreload" href="assets/icones.js?v=6">
-<link rel="modulepreload" href="assets/cases.js?v=39">
-<link rel="modulepreload" href="assets/cases-data.js?v=11">
-<link rel="stylesheet" href="assets/cases.css?v=38">
-<link rel="stylesheet" href="assets/videos.css?v=9">
+<link rel="modulepreload" href="assets/cases.js?v=41">
+<link rel="modulepreload" href="assets/cases-data.js?v=12">
+<link rel="stylesheet" href="assets/cases.css?v=41">
+<link rel="stylesheet" href="assets/videos.css?v=10">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" defer></script>
 <link rel="modulepreload" href="assets/glass-folder.js?v=2">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script src="assets/boot.js"></script>
 <style>
-@font-face { font-family: "Unbounded"; src: url("assets/fonts/Unbounded.woff") format("woff"), url("assets/fonts/Unbounded.ttf") format("truetype"); font-weight: 200 900; font-display: swap; }
-@font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope.woff") format("woff"), url("assets/fonts/Manrope.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Unbounded"; src: url("assets/fonts/Unbounded.woff2") format("woff2"), url("assets/fonts/Unbounded.woff") format("woff"), url("assets/fonts/Unbounded.ttf") format("truetype"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope.woff2") format("woff2"), url("assets/fonts/Manrope.woff") format("woff"), url("assets/fonts/Manrope.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
 
 /* Paleta Vinni 2026 — 07_cores/tokens.css */
 :root {
@@ -59,7 +59,7 @@
 --edge: max(var(--gutter), calc((100% - var(--max)) / 2));
 --r: 8px;
 /* metade de cada passagem entre seções (a passagem inteira tem o dobro) e o amanhecer que sai da faixa de marcas */
---lado: clamp(150px, 17vw, 260px);
+--lado: clamp(120px, 17vw, 260px);
 --pe: calc(var(--lado) * 1.6);
   color-scheme: dark;
 }
@@ -131,8 +131,9 @@ p, li, dd, .lead { text-wrap: pretty; }
 .seta svg { width: 14px; height: 11px; }
 .seta.prev svg { transform: scaleX(-1); }
 .dots { display: flex; gap: 8px; align-items: center; }
-.dots button { width: 8px; height: 8px; border-radius: 99px; background: var(--nevoa-30); transition: width .3s var(--ease), background .3s; }
+.dots button { position: relative; width: 8px; height: 8px; border-radius: 99px; background: var(--nevoa-30); transition: width .3s var(--ease), background .3s; }
 .dots button[aria-current="true"] { width: 22px; background: var(--brasa); }
+.dots button::after { content: ""; position: absolute; inset: -16px -4px; }
 
 /* ───────── Véu ───────── */
 .veil { position: fixed; inset: 0; z-index: 60; background: var(--noite); }
@@ -159,12 +160,13 @@ p, li, dd, .lead { text-wrap: pretty; }
 .hero.sem-video .hero-logo { opacity: 1; }
 .hero.sem-video .hero-video { display: none; }
 .mast { position: absolute; z-index: 20; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: var(--s3) var(--edge); }
+.mast-sim { display: block; padding: 8px; margin: -8px; }
 .mast-sim img { width: 26px; height: 28px; }
 .mast nav ul { display: flex; gap: 36px; }
 .mast nav a, .mast-cv { font-family: var(--font-titulo); font-size: 12px; letter-spacing: .02em; }
 .mast-cv { font-weight: 600; }
 .mast-dir { display: flex; align-items: center; gap: 44px; }
-.burger { display: none; padding: 8px; margin-right: -8px; }
+.burger { display: none; padding: 14px 8px; margin: -14px -8px -14px 0; }
 .burger i { display: block; width: 24px; height: 1px; background: var(--nevoa); }
 .burger i + i { margin-top: 6px; }
 .hero-pe { position: absolute; z-index: 20; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s3); padding: var(--s4) var(--edge); }
@@ -396,11 +398,35 @@ p.rotulo[data-fade]::before, .marcas-rotulo::before { content: ""; flex: none; w
 /* Moda: as lâminas da campanha como prova impressa */
 .mk-foto { position: relative; width: 88%; }
 .mk-foto img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; box-shadow: 0 1px 0 rgb(0 0 0 / .06), 0 36px 60px -24px rgb(14 12 19 / .55); }
-/* Stories: celular com as telas deslizando por dentro */
-.stories { margin-top: var(--s7); padding-top: var(--s5); border-top: 1px solid var(--noite-12); display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); position: relative; z-index: 31; }
-.story { display: grid; grid-template-columns: minmax(200px, 250px) minmax(0, 1fr); gap: var(--s4); align-items: start; }
-.story h3 { margin-top: var(--s2); font-family: var(--font-titulo); font-weight: 500; font-size: clamp(19px, 1.6vw, 23px); letter-spacing: -.02em; line-height: 1.2; text-wrap: balance; }
-.story .lead { margin-top: var(--s2); font-size: 16px; }
+/* Stories: um leque de telas inclinadas, como fotos espalhadas na mesa. As setas (ou o arrasto) giram o leque; a tela do meio
+   fica à frente e a legenda embaixo diz de quem é, o que foi feito e qual é o story. As posições ficam fixas e as telas passam
+   por elas: cada uma ganha a inclinação do lugar em que chega. */
+#stories { overflow-x: clip; }
+.leque { --w: clamp(170px, 16vw, 232px); --passo: calc(var(--w) * .9); margin-top: var(--head); outline: none; }
+.leque-cartas { position: relative; height: calc(var(--w) * 16 / 9 + 100px); margin: 0; padding: 0; list-style: none; touch-action: pan-y; user-select: none; }
+.leque-carta { --k: 0; --y: 0px; --r: 0deg; --s: 1; position: absolute; left: 50%; top: 50px; width: var(--w); aspect-ratio: 9 / 16; margin-left: calc(var(--w) / -2);
+  border-radius: 16px; overflow: hidden; background: var(--concreto); cursor: pointer; box-shadow: 0 1px 0 rgb(242 238 232 / .06) inset, 0 34px 60px -26px rgb(0 0 0 / .75);
+  transform: translate3d(calc(var(--k) * var(--passo)), var(--y), 0) rotate(var(--r)) scale(var(--s));
+  transition: transform .75s var(--ease), opacity .45s var(--ease); }
+.leque-carta img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.leque-carta.ativa { cursor: default; }
+.leque-carta.fora { opacity: 0; pointer-events: none; }
+.leque:focus-visible .leque-carta.ativa { outline: 2px solid var(--brasa); outline-offset: 4px; }
+.leque-pe { display: flex; align-items: center; justify-content: center; gap: var(--s4); margin-top: var(--s4); }
+.leque-info { flex: 0 1 34em; text-align: center; }
+.leque-info .rotulo { justify-content: center; }
+.leque-texto { margin-top: var(--s2); font-size: 17px; line-height: 1.5; color: var(--nevoa); text-wrap: balance; }
+.leque + .leque { margin-top: var(--s7); }
+.leque-n { margin-top: var(--s2); font-size: 13px; line-height: 1.4; color: var(--nevoa-50); min-height: 1.4em; }
+@media (max-width: 720px) {
+  .leque { --w: 46vw; --passo: calc(var(--w) * .64); }
+  .leque-cartas { height: calc(var(--w) * 16 / 9 + 70px); }
+  .leque-carta { top: 35px; border-radius: 12px; }
+  .leque-pe { flex-wrap: wrap; gap: var(--s3) var(--s2); }
+  .leque-info { order: -1; flex-basis: 100%; }
+  .leque-texto { font-size: 15.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .leque-carta { transition: none; } }
 .fone-corpo { padding: 8px; border-radius: 34px; background: #17151c; box-shadow: inset 0 0 0 1px #34313b, 0 40px 70px -30px rgb(14 12 19 / .55); }
 .fone .slider-view { aspect-ratio: 9 / 16; border-radius: 27px; background: var(--concreto); }
 .fone .slide img { width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
@@ -564,7 +590,7 @@ dialog { color: var(--nevoa); }
 .fluxo .no { position: relative; z-index: 1; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--nevoa-12); background: rgb(14 12 19 / .55); -webkit-backdrop-filter: blur(12px) saturate(1.15); backdrop-filter: blur(12px) saturate(1.15); transition: border-color .35s var(--ease), background .35s var(--ease); }
 .fluxo .no b { display: flex; align-items: center; gap: 7px; font-family: var(--font-titulo); font-size: 13px; font-weight: 500; letter-spacing: -.01em; line-height: 1.25; color: var(--nevoa); }
 .fluxo .no .sub { display: block; margin-top: 4px; font-size: 12px; line-height: 1.4; color: var(--nevoa-50); }
-.no-rotulo { display: block; margin-bottom: var(--s1); font-family: var(--font-titulo); font-size: 9.5px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--nevoa-50); }
+.no-rotulo { display: block; margin-bottom: var(--s1); font-family: var(--font-titulo); font-size: 10.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--nevoa-50); }
 .no-icos { display: flex; gap: 6px; margin-bottom: var(--s1); }
 .no--hub .no-icos { margin: var(--s1) 0 0; }
 .no-icos .ico { width: 16px; height: 16px; }
@@ -654,7 +680,6 @@ dialog { color: var(--nevoa); }
   .depo-grid { grid-template-columns: 1fr; }
   .grupo { grid-column: auto; }
   .grupo:last-child { grid-column: 1 / -1; }
-  .stories { grid-template-columns: 1fr; row-gap: var(--s6); }
   .faz-inner { grid-template-columns: 1fr; min-height: 0; align-items: start; row-gap: var(--s5); }
   .deck { justify-self: start; }
   .contato-painel { grid-template-columns: 1fr; }
@@ -688,10 +713,6 @@ dialog { color: var(--nevoa); }
   .anel-item { top: 56px; }
   .contato { margin-top: calc(var(--lado) - var(--s1)); padding: var(--s1); }
   .carr-fatos { grid-template-columns: 1fr; }
-  .stories { margin-top: var(--s6); padding-top: var(--s4); }
-  .story { grid-template-columns: 1fr; gap: var(--s3); }
-  .story .fone { width: min(240px, 66vw); margin-inline: auto; }
-  .story-texto { order: -1; }
   .carr-fatos div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--nevoa-12); margin-top: var(--s3); }
   .auto-fatos { grid-template-columns: 1fr; }
   .fluxo { grid-template-columns: 1fr; row-gap: var(--s4); padding: var(--s3); }
@@ -1113,51 +1134,53 @@ dialog { color: var(--nevoa); }
       <p class="rotulo" data-fade>Instagram</p>
       <h2 id="stories-t" class="titulo h2" data-split="words" data-stagger="80">Stories para <span class="acento">Fargo e Enem Action</span></h2>
     </div>
-    <div class="stories">
-      <article class="story" aria-labelledby="st-fargo-t">
-      <div class="fone slider" data-slider data-rise data-delay="100">
-        <div class="fone-corpo"><div class="slider-view"><div class="slider-track">
-          <div class="slide"><img loading="lazy" decoding="async" src="assets/stories/fargo-01.webp" alt="Story da Fargo: Faz sol dentro de mim · verão 2021" data-leg="Faz sol dentro de mim&nbsp;· verão 2021"></div>
-          <div class="slide"><img loading="lazy" decoding="async" src="assets/stories/fargo-02.webp" alt="Story da Fargo: Campanha de verão" data-leg="Campanha de verão"></div>
-          <div class="slide"><img loading="lazy" decoding="async" src="assets/stories/fargo-03.webp" alt="Story da Fargo: Collab Fargo + Linus" data-leg="Collab Fargo + Linus"></div>
-          <div class="slide"><img loading="lazy" decoding="async" src="assets/stories/fargo-04.webp" alt="Story da Fargo: As mais amadas da coleção" data-leg="As mais amadas da coleção"></div>
-          <div class="slide"><img loading="lazy" decoding="async" src="assets/stories/fargo-05.webp" alt="Story da Fargo: Vitrine: sapatilhas" data-leg="Vitrine: sapatilhas"></div>
-          <div class="slide"><img loading="lazy" decoding="async" src="assets/stories/fargo-06.webp" alt="Story da Fargo: Verão que vem de dentro · verão 2022" data-leg="Verão que vem de dentro&nbsp;· verão 2022"></div>
-          <div class="slide"><img loading="lazy" decoding="async" src="assets/stories/fargo-07.webp" alt="Story da Fargo: Vitrine: rasteira" data-leg="Vitrine: rasteira"></div>
-          <div class="slide"><img loading="lazy" decoding="async" src="assets/stories/fargo-08.webp" alt="Story da Fargo: Novidade: rasteiras" data-leg="Novidade: rasteiras"></div>
-          <div class="slide"><img loading="lazy" decoding="async" src="assets/stories/fargo-09.webp" alt="Story da Fargo: Paleta suave" data-leg="Paleta suave"></div>
-          <div class="slide"><img loading="lazy" decoding="async" src="assets/stories/fargo-10.webp" alt="Story da Fargo: O que o verde simboliza" data-leg="O que o verde simboliza"></div>
-          <div class="slide"><img loading="lazy" decoding="async" src="assets/stories/fargo-11.webp" alt="Story da Fargo: Quiz: tudo sobre o tênis iate" data-leg="Quiz: tudo sobre o tênis iate"></div>
-          <div class="slide"><img loading="lazy" decoding="async" src="assets/stories/fargo-12.webp" alt="Story da Fargo: Quiz: o cabedal em malha knit" data-leg="Quiz: o cabedal em malha knit"></div>
-          <div class="slide"><img loading="lazy" decoding="async" src="assets/stories/fargo-13.webp" alt="Story da Fargo: Solado sustentável" data-leg="Solado sustentável"></div>
-          <div class="slide"><img loading="lazy" decoding="async" src="assets/stories/fargo-14.webp" alt="Story da Fargo: Conforto com impacto positivo" data-leg="Conforto com impacto positivo"></div>
-        </div></div></div>
-        <div class="slider-ctrl"><div><span class="rotulo slide-n"></span><p class="slide-leg"></p></div><div class="botoes"><button class="seta prev" aria-label="Story anterior"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button><button class="seta next" aria-label="Próximo story"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button></div></div>
-      </div>
-        <div class="story-texto" data-rise data-delay="200">
-          <p class="rotulo">Fargo</p>
-          <h3 id="st-fargo-t">Conteúdo e design</h3>
-          <p class="lead">Criei os stories da Fargo do roteiro ao design, fora do óbvio e em sintonia com as campanhas: lançamentos, vitrines, quizzes e paletas da coleção.</p>
+    <div class="leque" data-rise data-delay="100" role="region" aria-roledescription="carrossel" aria-labelledby="st-fargo-t" tabindex="0">
+      <ul class="leque-cartas">
+        <li class="leque-carta" data-leg="Faz sol dentro de mim&nbsp;· verão 2021"><img loading="lazy" decoding="async" src="assets/stories/fargo-01.webp" alt="Story da Fargo: Faz sol dentro de mim · verão 2021" draggable="false"></li>
+        <li class="leque-carta" data-leg="Campanha de verão"><img loading="lazy" decoding="async" src="assets/stories/fargo-02.webp" alt="Story da Fargo: Campanha de verão" draggable="false"></li>
+        <li class="leque-carta" data-leg="Collab Fargo + Linus"><img loading="lazy" decoding="async" src="assets/stories/fargo-03.webp" alt="Story da Fargo: Collab Fargo + Linus" draggable="false"></li>
+        <li class="leque-carta" data-leg="As mais amadas da coleção"><img loading="lazy" decoding="async" src="assets/stories/fargo-04.webp" alt="Story da Fargo: As mais amadas da coleção" draggable="false"></li>
+        <li class="leque-carta" data-leg="Vitrine: sapatilhas"><img loading="lazy" decoding="async" src="assets/stories/fargo-05.webp" alt="Story da Fargo: Vitrine: sapatilhas" draggable="false"></li>
+        <li class="leque-carta" data-leg="Verão que vem de dentro&nbsp;· verão 2022"><img loading="lazy" decoding="async" src="assets/stories/fargo-06.webp" alt="Story da Fargo: Verão que vem de dentro · verão 2022" draggable="false"></li>
+        <li class="leque-carta" data-leg="Vitrine: rasteira"><img loading="lazy" decoding="async" src="assets/stories/fargo-07.webp" alt="Story da Fargo: Vitrine: rasteira" draggable="false"></li>
+        <li class="leque-carta" data-leg="Novidade: rasteiras"><img loading="lazy" decoding="async" src="assets/stories/fargo-08.webp" alt="Story da Fargo: Novidade: rasteiras" draggable="false"></li>
+        <li class="leque-carta" data-leg="Paleta suave"><img loading="lazy" decoding="async" src="assets/stories/fargo-09.webp" alt="Story da Fargo: Paleta suave" draggable="false"></li>
+        <li class="leque-carta" data-leg="O que o verde simboliza"><img loading="lazy" decoding="async" src="assets/stories/fargo-10.webp" alt="Story da Fargo: O que o verde simboliza" draggable="false"></li>
+        <li class="leque-carta" data-leg="Quiz: tudo sobre o tênis iate"><img loading="lazy" decoding="async" src="assets/stories/fargo-11.webp" alt="Story da Fargo: Quiz: tudo sobre o tênis iate" draggable="false"></li>
+        <li class="leque-carta" data-leg="Quiz: o cabedal em malha knit"><img loading="lazy" decoding="async" src="assets/stories/fargo-12.webp" alt="Story da Fargo: Quiz: o cabedal em malha knit" draggable="false"></li>
+        <li class="leque-carta" data-leg="Solado sustentável"><img loading="lazy" decoding="async" src="assets/stories/fargo-13.webp" alt="Story da Fargo: Solado sustentável" draggable="false"></li>
+        <li class="leque-carta" data-leg="Conforto com impacto positivo"><img loading="lazy" decoding="async" src="assets/stories/fargo-14.webp" alt="Story da Fargo: Conforto com impacto positivo" draggable="false"></li>
+      </ul>
+      <div class="leque-pe">
+        <button class="seta prev" type="button" aria-label="Story anterior da Fargo"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button>
+        <div class="leque-info">
+          <p class="rotulo">Fargo&nbsp;· Conteúdo e design</p>
+          <h3 id="st-fargo-t" class="sr">Stories da Fargo</h3>
+          <p class="leque-texto">Criei os stories da Fargo do roteiro ao design, fora do óbvio e em sintonia com as campanhas: lançamentos, vitrines, quizzes e paletas da coleção.</p>
+          <p class="leque-n" aria-live="polite"></p>
         </div>
-      </article>
-      <article class="story" aria-labelledby="st-enem-t">
-      <div class="fone slider" data-slider data-rise data-delay="100">
-        <div class="fone-corpo"><div class="slider-view"><div class="slider-track">
-          <div class="slide"><img loading="lazy" decoding="async" src="assets/stories/enem-01.webp" alt="Story do Enem Action: Pauta quente: estreia de Divertida Mente 2" data-leg="Pauta quente: estreia de Divertida Mente&nbsp;2"></div>
-          <div class="slide"><img loading="lazy" decoding="async" src="assets/stories/enem-02.webp" alt="Story do Enem Action: CTA para o e - book de moda" data-leg="CTA para o e&#8288;-&#8288;book de moda"></div>
-          <div class="slide"><img loading="lazy" decoding="async" src="assets/stories/enem-03.webp" alt="Story do Enem Action: CTA para o planner de redação" data-leg="CTA para o planner de redação"></div>
-          <div class="slide"><img loading="lazy" decoding="async" src="assets/stories/enem-04.webp" alt="Story do Enem Action: #DicaBônus: e - book de cinema" data-leg="#DicaBônus: e&#8288;-&#8288;book de cinema"></div>
-          <div class="slide"><img loading="lazy" decoding="async" src="assets/stories/enem-05.webp" alt="Story do Enem Action: CTA para o e - book de cinema" data-leg="CTA para o e&#8288;-&#8288;book de cinema"></div>
-          <div class="slide"><img loading="lazy" decoding="async" src="assets/stories/enem-06.webp" alt="Story do Enem Action: Interativo: com quem você faria o Enem?" data-leg="Interativo: com quem você faria o Enem?"></div>
-        </div></div></div>
-        <div class="slider-ctrl"><div><span class="rotulo slide-n"></span><p class="slide-leg"></p></div><div class="botoes"><button class="seta prev" aria-label="Story anterior"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button><button class="seta next" aria-label="Próximo story"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button></div></div>
+        <button class="seta next" type="button" aria-label="Próximo story da Fargo"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button>
       </div>
-        <div class="story-texto" data-rise data-delay="200">
-          <p class="rotulo">Enem Action</p>
-          <h3 id="st-enem-t">Planejamento e redação</h3>
-          <p class="lead">Planejei e escrevi stories em sequência, com pautas frias e quentes, que levavam o público às iscas digitais.</p>
+    </div>
+    <div class="leque" data-rise data-delay="100" role="region" aria-roledescription="carrossel" aria-labelledby="st-enem-t" tabindex="0">
+      <ul class="leque-cartas">
+        <li class="leque-carta" data-leg="Pauta quente: estreia de Divertida Mente&nbsp;2"><img loading="lazy" decoding="async" src="assets/stories/enem-01.webp" alt="Story do Enem Action: Pauta quente: estreia de Divertida Mente 2" draggable="false"></li>
+        <li class="leque-carta" data-leg="CTA para o e&#8288;-&#8288;book de moda"><img loading="lazy" decoding="async" src="assets/stories/enem-02.webp" alt="Story do Enem Action: CTA para o e - book de moda" draggable="false"></li>
+        <li class="leque-carta" data-leg="CTA para o planner de redação"><img loading="lazy" decoding="async" src="assets/stories/enem-03.webp" alt="Story do Enem Action: CTA para o planner de redação" draggable="false"></li>
+        <li class="leque-carta" data-leg="#DicaBônus: e&#8288;-&#8288;book de cinema"><img loading="lazy" decoding="async" src="assets/stories/enem-04.webp" alt="Story do Enem Action: #DicaBônus: e - book de cinema" draggable="false"></li>
+        <li class="leque-carta" data-leg="CTA para o e&#8288;-&#8288;book de cinema"><img loading="lazy" decoding="async" src="assets/stories/enem-05.webp" alt="Story do Enem Action: CTA para o e - book de cinema" draggable="false"></li>
+        <li class="leque-carta" data-leg="Interativo: com quem você faria o Enem?"><img loading="lazy" decoding="async" src="assets/stories/enem-06.webp" alt="Story do Enem Action: Interativo: com quem você faria o Enem?" draggable="false"></li>
+      </ul>
+      <div class="leque-pe">
+        <button class="seta prev" type="button" aria-label="Story anterior do Enem Action"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button>
+        <div class="leque-info">
+          <p class="rotulo">Enem Action&nbsp;· Planejamento e redação</p>
+          <h3 id="st-enem-t" class="sr">Stories do Enem Action</h3>
+          <p class="leque-texto">Planejei e escrevi stories em sequência, com pautas frias e quentes, que levavam o público às iscas digitais.</p>
+          <p class="leque-n" aria-live="polite"></p>
         </div>
-      </article>
+        <button class="seta next" type="button" aria-label="Próximo story do Enem Action"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button>
+      </div>
     </div>
   </div>
 </section>
@@ -1264,7 +1287,7 @@ dialog { color: var(--nevoa); }
   <div class="wrap work-grid">
     <div class="slider work-media" data-slider data-case="eventos" data-rise data-delay="100">
       <div class="slider-view"><div class="slider-track">
-        <figure class="slide work-foto"><img loading="lazy" decoding="async" src="assets/fotos/roda-conversa.webp" alt="Vinicius com estudantes do Colégio César Cals depois da roda de conversa" style="object-position:50% 45%" data-leg="Feira das Profissões&nbsp;· Colégio César Cals&nbsp;· set 2026"></figure>
+        <figure class="slide work-foto"><img loading="lazy" decoding="async" src="assets/fotos/roda-conversa.webp?v=2" alt="Vinicius com estudantes do Colégio César Cals depois da roda de conversa" style="object-position:50% 45%" data-leg="Feira das Profissões&nbsp;· Colégio César Cals&nbsp;· set 2026"></figure>
         <figure class="slide work-foto"><img decoding="async" src="assets/fotos/workshop.webp" alt="Vinicius conduzindo o workshop Estratégias Digitais, apontando para um quadro de segmentação e proposta de valor" loading="lazy" data-leg="Workshop Estratégias Digitais&nbsp;· UFC&nbsp;· 13 nov 2025"></figure>
       </div></div>
       <div class="slider-ctrl"><p class="slide-leg"></p><div class="botoes"><button class="seta prev" aria-label="Evento anterior"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button><button class="seta next" aria-label="Próximo evento"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button></div></div>
@@ -1408,10 +1431,11 @@ a.hwf-link:focus-visible, .hwf-up:focus-visible { outline: 1px solid currentColo
   </div>
 </dialog>
 
-<script type="module" src="assets/ceu.js?v=4"></script>
-<script type="module" src="assets/app.js?v=67"></script>
-<script type="module" src="assets/cases.js?v=39"></script>
+<script type="module" src="assets/ceu.js?v=5"></script>
+<script type="module" src="assets/app.js?v=68"></script>
+<script type="module" src="assets/cases.js?v=41"></script>
 <script type="module" src="assets/videos.js?v=5"></script>
+<script type="module" src="assets/leque.js?v=3"></script>
 <!-- O model-viewer é carregado pelo cases.js quando a seção de cases se aproxima -->
 </body>
 </html>

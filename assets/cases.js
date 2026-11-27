@@ -1,7 +1,7 @@
 // ───────── Cases · inventário: um RPG de equipamentos para os projetos ─────────
 // Depende de: window.gsap (carregado antes), <model-viewer> (módulo do CDN), window.VINNI (exposto por app.js:
 // MATERIAIS com os textos de cada material, TOOL_SLUG e abrirMaterial, que abre o pop-up de detalhes).
-import { PROJECTS as BASE, FILTROS } from "./cases-data.js?v=11";
+import { PROJECTS as BASE, FILTROS } from "./cases-data.js?v=12";
 import ICONS from "./icones.js?v=6";
 
 const section = document.querySelector("#cases");
@@ -63,7 +63,7 @@ function iniciar() {
         el.setAttribute("role", "option"); el.setAttribute("aria-label", `${pad(i + 1)} · ${p.titulo}`);
         // miniatura leve (320 px) no slot; o arquivo grande só é usado na lupa e no visualizador. "loading" vem antes de "src" para valer.
         const addImg = (src, cls) => { const img = document.createElement("img"); img.loading = "lazy"; img.decoding = "async"; img.alt = ""; img.src = src.replace(/\/(capas|moda)\//, "/$1/mini/"); if (cls) img.className = cls; el.appendChild(img); };
-        if (p.thumb2) { el.classList.add("par"); if (p.pilha) el.classList.add("pilha"); addImg(p.thumb, "campanha"); addImg(p.thumb2, "ensaio"); } else addImg(p.thumb);
+        if (p.thumb2) { el.classList.add("par"); if (p.pilha) el.classList.add("pilha"); if (p.thumb3) el.classList.add("trio"); addImg(p.thumb, "campanha"); addImg(p.thumb2, "ensaio"); if (p.thumb3) addImg(p.thumb3, "extra"); } else addImg(p.thumb);
         el.addEventListener("click", () => selectCase(i));
       } else { el.setAttribute("aria-hidden", "true"); el.insertAdjacentHTML("beforeend", "—"); }
       grid.insertBefore(el, cursor);
@@ -357,9 +357,10 @@ function iniciar() {
 
 /* ---------- Lupa (desktop) e imagem em tela cheia (toque) ---------- */
 // O model-viewer devolve o ponto exato da imagem (UV) sob o cursor e o material atingido; com isso a lupa mostra
-// o trecho certo do arquivo original mesmo com o card inclinado. Nos itens com duas peças, "ensaio" é o material da imagem de trás.
+// o trecho certo do arquivo original mesmo com o card inclinado. Nos itens com duas peças, "ensaio" é o material da imagem de trás;
+// nos de três, "extra" é a terceira.
 const mouseFino = matchMedia("(hover: hover) and (pointer: fine)");
-const imagemDe = (p, material) => (material === "ensaio" && p.thumb2 ? p.thumb2 : p.thumb);
+const imagemDe = (p, material) => (material === "ensaio" && p.thumb2 ? p.thumb2 : material === "extra" && p.thumb3 ? p.thumb3 : p.thumb);
 const tamanhos = new Map();
 const medir = (src) => tamanhos.get(src) || (tamanhos.set(src, new Promise((res) => {
   const im = new Image(); im.onload = () => res({ w: im.naturalWidth, h: im.naturalHeight }); im.onerror = () => res(null); im.src = src;
@@ -402,8 +403,8 @@ document.body.appendChild(visor);
 const abrirVisor = () => {
   const p = PROJECTS[current]; if (!p) return;
   visor.querySelector(".cases-visor-titulo").textContent = p.titulo;
-  visor.querySelector(".cases-visor-imagens").innerHTML = [p.thumb, p.thumb2].filter(Boolean)
-    .map((src, i) => `<img src="${src}" alt="${esc(p.titulo)}${i ? ` · ${p.legenda2 || "ensaio"}` : ""}" decoding="async">`).join("");
+  visor.querySelector(".cases-visor-imagens").innerHTML = [p.thumb, p.thumb2, p.thumb3].filter(Boolean)
+    .map((src, i) => `<img src="${src}" alt="${esc(p.titulo)}${i ? ` · ${(i > 1 && p.legenda3) || p.legenda2 || "ensaio"}` : ""}" decoding="async">`).join("");
   esconderLupa(); visor.showModal();
   const cx = visor.querySelector(".cases-visor-imagens"); cx.scrollTop = 0; cx.scrollLeft = 0;
 };
@@ -446,9 +447,11 @@ area.addEventListener("click", abrirVisor);
   const obsPerto = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { carregarModelos(); obsPerto.disconnect(); } }, { rootMargin: "150% 0px" });
   obsPerto.observe(section);
   // Também começa em segundo plano depois que a página termina de carregar: quem pula direto para os cases pelo menu não espera
-  const emSegundoPlano = () => (window.requestIdleCallback || ((fn) => setTimeout(fn, 2500)))(carregarModelos, { timeout: 4000 });
+  const conexaoLenta = () => { const c = navigator.connection; return !!c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || "")); };
+  const emSegundoPlano = () => { if (conexaoLenta()) return; setTimeout(() => (window.requestIdleCallback || ((fn) => setTimeout(fn, 1000)))(carregarModelos, { timeout: 4000 }), 3500); };
   if (document.readyState === "complete") emSegundoPlano(); else addEventListener("load", emSegundoPlano, { once: true });
   const prefetch = () => {
+    if (conexaoLenta()) return;
     const urls = new Set(PROJECTS.flatMap((p) => [p.model, ...(p.loot || [])]).filter(Boolean));
     urls.forEach((u) => { const l = document.createElement("link"); l.rel = "prefetch"; l.href = u; l.as = "fetch"; document.head.appendChild(l); });
   };
