@@ -318,13 +318,21 @@ const initTimeline = () => {
   // o texto abre do outro lado da linha, onde a coluna está vazia, centrado na altura do item
   const alvo = (i) => {
     const head = $(".tl-head", items[i]), r = head.getBoundingClientRect(), rail = list.getBoundingClientRect();
+    // deitada: o quadro abre colado no item, por cima dos de cima e por baixo dos de baixo (vira se não couber na tela)
+    if (deitada.matches) {
+      const w = float.offsetWidth, hh = float.offsetHeight, emCima = i % 2 === 0;
+      const x = Math.min(innerWidth - w - 16, Math.max(16, r.left));
+      let y = emCima ? r.top - hh - 14 : r.bottom + 14;
+      if (y < 16) y = r.bottom + 14; if (y + hh > innerHeight - 16) y = r.top - hh - 14;
+      return [x, y];
+    }
     const meio = rail.left + rail.width / 2, w = float.offsetWidth, h = float.offsetHeight;
     const x = r.left < meio ? meio + 48 : meio - 48 - w;
     const y = Math.min(innerHeight - h - 16, Math.max(16, r.top + r.height / 2 - h / 2));
     return [x, y];
   };
   const show = (i) => {
-    if (deitada.matches || !TRAJ[i].txt) return; // item ainda sem descrição: só período e título
+    if (!TRAJ[i].txt) return; // item ainda sem descrição: só período e título
     if (ativo !== i) { ativo = i; $(".rotulo", float).textContent = `${TRAJ[i].ano}\u00a0· ${TRAJ[i].onde}`; $("p", float).textContent = TRAJ[i].txt; }
     const [x, y] = alvo(i);
     if (fo.target < 1) { fx.v = fx.target = x; fy.v = fy.target = y; place(); }

@@ -22,11 +22,11 @@
 <link rel="icon" href="assets/marca/simbolo_cor_negativo.svg">
 <link rel="preload" href="assets/fonts/Unbounded.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/Manrope.woff" as="font" type="font/woff" crossorigin>
-<link rel="modulepreload" href="assets/app.js?v=66">
+<link rel="modulepreload" href="assets/app.js?v=67">
 <link rel="modulepreload" href="assets/icones.js?v=6">
 <link rel="modulepreload" href="assets/cases.js?v=39">
 <link rel="modulepreload" href="assets/cases-data.js?v=11">
-<link rel="stylesheet" href="assets/cases.css?v=37">
+<link rel="stylesheet" href="assets/cases.css?v=38">
 <link rel="stylesheet" href="assets/videos.css?v=9">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" defer></script>
 <link rel="modulepreload" href="assets/glass-folder.js?v=2">
@@ -143,7 +143,7 @@ p, li, dd, .lead { text-wrap: pretty; }
 .layer { position: sticky; top: 0; z-index: 0; }
 .layer-inner { transform-origin: center; }
 .shade { position: absolute; inset: 0; background: var(--noite); opacity: 0; pointer-events: none; }
-.layer-last { position: relative; z-index: 10; background: var(--noite) linear-gradient(var(--noite), var(--noite)); }
+.layer-last { position: relative; z-index: 10; }
 
 /* ───────── 1 · Hero: a assinatura animada ───────── */
 .hero { position: relative; isolation: isolate; height: 100svh; min-height: 560px; overflow: hidden; background: var(--noite) linear-gradient(var(--noite), var(--noite)); }
@@ -248,7 +248,7 @@ p, li, dd, .lead { text-wrap: pretty; }
 .tl-float { position: fixed; left: 0; top: 0; z-index: 40; width: min(400px, calc(50vw - 96px)); padding: var(--s3); pointer-events: none; opacity: 0; font-size: 14.5px; line-height: 1.55; color: var(--nevoa); background: var(--concreto); box-shadow: 0 24px 48px -20px rgb(0 0 0 / .7); }
 .tl-float .rotulo { color: var(--brasa); display: block; margin-bottom: 8px; }
 /* No computador a linha deita: os itens se alternam acima e abaixo de um fio curvo, em 7 trilhas (cada item ocupa 2),
-   para nenhum ficar espremido. A descrição aparece direto, sem depender do mouse. */
+   para nenhum ficar espremido. A descrição abre num quadro ao passar o mouse (ou no foco do teclado). */
 @media (min-width: 1024px) {
   .tl { --onda: 136px; --haste: 30px; margin-top: var(--head); grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: auto var(--onda) auto; }
   .tl-rail { left: 0; right: 0; width: auto; transform: none; }
@@ -264,8 +264,6 @@ p, li, dd, .lead { text-wrap: pretty; }
   .tl-head::after { content: ""; position: absolute; left: 0; width: 1px; height: calc(var(--haste) - 8px); background: rgb(14 12 19 / .16); }
   .tl-item:nth-child(odd of .tl-item) .tl-head::after { top: calc(100% + 2px); }
   .tl-item:nth-child(even of .tl-item) .tl-head::after { bottom: calc(100% + 2px); }
-  .tl-texto { display: block; margin-top: var(--s1); max-width: 34ch; font-size: 14px; line-height: 1.55; color: rgb(14 12 19 / .64); }
-  .tl-float { display: none; }
 }
 
 /* onde há passagem, o respiro da seção é do tamanho dela: nenhum texto fica dentro do degradê */
@@ -273,43 +271,29 @@ p, li, dd, .lead { text-wrap: pretty; }
 #depoimentos, #formacao { padding-block: var(--lado); }
 #metodo { padding-top: var(--lado); }
 .faz .faz-inner { padding-top: max(var(--sec), var(--lado)); }
-/* ───────── Passagens entre seções ───────── */
-/* Cada ponte é um elemento sem altura na divisa. A cor nasce transparente sobre o fim da seção de cima (continua dela
-   exatamente como está), fica opaca na divisa (que some) e volta a ser transparente sobre o começo da seção de baixo.
-   Escuro → claro passa pela Hora azul, pelo Crepúsculo e por um lilás até a Névoa; claro → escuro faz o caminho inverso.
-   A brasa aparece só como o sol no horizonte, em posição diferente a cada passagem (--sol). Ocupa só o respiro das seções. */
-.ponte { --acima: var(--lado); --abaixo: var(--lado); --sol: 50%; position: relative; z-index: 12; height: 0; pointer-events: none; }
-.ponte::before, .ponte::after { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--acima) * -1); height: calc(var(--acima) + var(--abaixo)); }
-.ponte::after { background: url("assets/marca/grao_tile_256.png"); opacity: .16; mix-blend-mode: overlay;
-  -webkit-mask: linear-gradient(transparent, #000 var(--acima), transparent); mask: linear-gradient(transparent, #000 var(--acima), transparent); }
-.ponte.amanhecer::before { background:
-  radial-gradient(38% calc(var(--abaixo) * .8) at var(--sol) var(--acima), rgb(255 122 26 / .34), rgb(217 71 43 / .14) 45%, transparent 75%),
-  linear-gradient(to bottom, rgb(14 12 19 / 0) 0, rgb(30 31 64 / .78) calc(var(--acima) * .55), #2E3566 var(--acima),
-    rgb(106 76 156 / .9) calc(var(--acima) + (100% - var(--acima)) * .3), rgb(185 171 208 / .62) calc(var(--acima) + (100% - var(--acima)) * .64), rgb(242 238 232 / 0) 100%); }
-.ponte.anoitecer::before { background:
-  radial-gradient(38% calc(var(--acima) * .8) at var(--sol) var(--acima), rgb(255 122 26 / .3), rgb(217 71 43 / .12) 45%, transparent 75%),
-  linear-gradient(to bottom, rgb(242 238 232 / 0) 0, rgb(185 171 208 / .62) calc(var(--acima) * .36), rgb(106 76 156 / .9) calc(var(--acima) * .7), #2E3566 var(--acima),
-    rgb(30 31 64 / .78) calc(var(--acima) + (100% - var(--acima)) * .45), rgb(14 12 19 / 0) 100%); }
+/* ───────── O céu: fundo infinito ───────── */
+/* Um fundo só, do Sobre ao Contato, desenhado por assets/ceu.js atrás de todas as seções: as cores mudam em trechos longos
+   medidos a partir das divisas (Névoa ↔ Noite em degradê direto; amanhecer e anoitecer em volta dos Depoimentos), as luzes
+   ficam metade numa seção, metade na seguinte e os anéis nascem na divisa Workshops → Formação. O grão é um só para a página inteira. As seções não têm fundo próprio. */
+main { position: relative; }
+main > section { position: relative; z-index: 6; }
+.ceu { position: absolute; left: 0; top: 0; width: 100%; z-index: 5; overflow: hidden; isolation: isolate; pointer-events: none; background: var(--noite); }
+.ceu-medida { position: absolute; width: 0; height: var(--lado); visibility: hidden; }
+.ceu-cor, .ceu-luzes { position: absolute; inset: 0; }
+.ceu-luzes > div { position: absolute; }
+.ceu-aneis { position: absolute; left: 0; top: 0;
+  -webkit-mask: radial-gradient(closest-side, #000 25%, transparent); mask: radial-gradient(closest-side, #000 25%, transparent); }
+.ceu::after { content: ""; position: absolute; inset: 0; background: url("assets/marca/grao_tile_256.png"); opacity: .16; mix-blend-mode: overlay; }
 
-/* passagem direta: a Névoa vira Noite (ou o contrário) em degradê opaco, com a curva suavizada nas pontas */
-.ponte.direta.para-escuro::before { background: linear-gradient(to bottom, var(--nevoa) 0, #E4E0DB 14%, #BDB9B6 30%, #86828A 47%, #4E4A55 64%, #26232C 80%, #16141C 91%, var(--noite) 100%); }
-.ponte.direta.para-claro::before { background: linear-gradient(to top, var(--nevoa) 0, #E4E0DB 14%, #BDB9B6 30%, #86828A 47%, #4E4A55 64%, #26232C 80%, #16141C 91%, var(--noite) 100%); }
-
-/* o horizonte que sai dos cases (onde a luz nasce embaixo) e entra nos carrosséis: a mesma faixa de cor dos dois lados da divisa */
-.horizonte-cor { background: linear-gradient(90deg, #17152A 0%, #262850 26%, #42356F 48%, #6A3F62 66%, #8E4636 82%, #6E3A36 100%); }
-#cases .cases-pe { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(220px, 28vw, 400px); z-index: 5; pointer-events: none;
-  -webkit-mask: linear-gradient(transparent, #000); mask: linear-gradient(transparent, #000); }
-.carr-topo { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--lado) * 1.9); z-index: -1; pointer-events: none;
-  -webkit-mask: linear-gradient(#000, transparent); mask: linear-gradient(#000, transparent); }
-
-/* o Sobre sobe por cima da abertura com a borda já dissolvida no gradiente dela */
-.layer-last::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 55vh; pointer-events: none;
+/* o Sobre sobe por cima da abertura com a borda já dissolvida no gradiente dela. A borda só aparece quando a rolagem começa
+   (--borda, de 0 a 1, vem do ceu.js): parada no topo, ela cobriria o nome, a assinatura e o "Conheça o portfólio" */
+.layer-last::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 55vh; pointer-events: none; opacity: var(--borda, 0);
   background: linear-gradient(rgb(14 12 19 / 0), rgb(14 12 19 / .7) 60%, var(--noite)); }
 
 /* ───────── Blocos claros ───────── */
 /* manual v3.3: claro e escuro em equilíbrio. O miolo claro é Névoa com a grade (módulo de 96 px, linha de 1 px, 7%),
    que some nas bordas de cima e de baixo para não competir com o conteúdo */
-.claro { position: relative; isolation: isolate; background: var(--nevoa) linear-gradient(var(--nevoa), var(--nevoa)); color: var(--noite); }
+.claro { position: relative; isolation: isolate; color: var(--noite); }
 .claro .rotulo { color: rgb(14 12 19 / .56); }
 .claro .lead { color: rgb(14 12 19 / .72); }
 .grade::before { content: ""; position: absolute; inset: 0; top: calc(var(--pe) * .58); bottom: var(--lado); z-index: -1; pointer-events: none;
@@ -321,17 +305,11 @@ p, li, dd, .lead { text-wrap: pretty; }
    Os logos ficam nas cores originais e entram como adesivos: contorno branco de recorte e sombra suave (manual, p. 20),
    o que garante leitura no fundo escuro sem mexer em nenhuma marca. Cada imagem já traz a mesma margem para a sombra,
    então o vão visível entre todos os adesivos é o mesmo. */
-/* Os adesivos ficam dentro da luz: o horizonte (Hora azul) e o sol passam exatamente atrás da fileira de logos (--meio é
-   metade da altura dela). Acima, a Noite que vem do Sobre; abaixo, a cauda do amanhecer até a Névoa da Trajetória. */
+/* Os adesivos ficam dentro da luz: o céu põe o horizonte (Hora azul) e o sol exatamente atrás da fileira de logos.
+   O respiro de baixo (--pb) e a cauda (--cauda) dão espaço para o amanhecer chegar à Névoa antes do texto da Trajetória. */
 .marcas { --pb: calc(var(--pe) * .42); --cauda: calc(var(--pe) * .58); --meio: 43px; --horiz: calc(100% - var(--cauda) - var(--pb) - var(--meio));
   position: relative; z-index: 2; isolation: isolate; display: flex; align-items: center; gap: var(--gap);
   padding: clamp(48px, 6vw, 96px) 0 var(--pb) var(--edge); }
-.marcas::before { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: calc(var(--cauda) * -1); z-index: -1; pointer-events: none; background:
-  radial-gradient(46% calc(var(--pe) * .62) at 50% var(--horiz), rgb(255 122 26 / .44), rgb(217 71 43 / .2) 40%, transparent 74%),
-  linear-gradient(to bottom, var(--noite) 0, rgb(26 26 56) calc(var(--horiz) * .62), #2E3566 var(--horiz),
-    #5E4A92 calc(var(--horiz) + (100% - var(--horiz)) * .4), #B9ABD0 calc(var(--horiz) + (100% - var(--horiz)) * .74), var(--nevoa) 100%); }
-.marcas::after { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: calc(var(--cauda) * -1); z-index: -1; pointer-events: none; background: url("assets/marca/grao_tile_256.png"); opacity: .16; mix-blend-mode: overlay;
-  -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
 .marcas .marcas-rotulo { color: var(--nevoa-70); }
 .marcas-rotulo { flex: none; max-width: 13em; margin: 0; line-height: 1.5; }
 .marcas-janela { flex: 1; min-width: 0; overflow: hidden;
@@ -524,9 +502,7 @@ dialog { color: var(--nevoa); }
 }
 
 /* ───────── 6 · Carrosséis: anel de pastas de vidro ───────── */
-.carr { overflow: hidden; isolation: isolate; margin-top: -2px; }
-.carr-luz { position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 55% at 50% 62%, rgb(255 122 26 / .32), rgb(217 71 43 / .16) 30%, rgb(106 76 156 / .16) 50%, transparent 72%);
-  -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
+.carr { overflow: hidden; isolation: isolate; }
 /* pastas: o crepúsculo da marca no painel de trás, com grão por cima */
 /* a luz nasce do canto de cima, onde fica a aba de trás (imagem espelhada na vertical) */
 .anel .gf-art { object-position: var(--gf-pos, 80% 100%); transform: translate(calc(var(--gf-px) * -7px), calc(var(--gf-py) * -6px)) scale(1.02, -1.02); opacity: .32; filter: saturate(.8); }
@@ -554,10 +530,7 @@ dialog { color: var(--nevoa); }
 .visor-mini button[aria-current="true"]::after { box-shadow: inset 0 0 0 2px var(--brasa); }
 
 /* ───────── Depoimentos ───────── */
-/* Aurora "Maré": Névoa com as fitas de Crepúsculo e Hora azul embaixo e a brasa só como ponto de calor, com grão.
-   O título fica na área limpa de cima; os depoimentos são cartões brancos (manual v3.3, p. 16 e p. 30). */
-.aurora { background: var(--nevoa) url("assets/marca/aurora_mare_16x9.jpg") center bottom / cover no-repeat; }
-.aurora::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url("assets/marca/grao_tile_256.png"); opacity: .22; mix-blend-mode: overlay; }
+/* A Aurora "Maré" fica no céu, entre o amanhecer e o anoitecer; os depoimentos são cartões brancos (manual v3.3, p. 16 e p. 30). */
 .depo { padding-block: var(--sec); }
 .depo-grid { margin-top: var(--head); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
 .depo-card { position: relative; padding: clamp(24px, 3.4vw, 44px); display: flex; flex-direction: column; gap: var(--s3); background: #fff; border-radius: var(--r); box-shadow: 0 1px 0 rgb(14 12 19 / .04), 0 32px 64px -40px rgb(14 12 19 / .45); }
@@ -630,20 +603,15 @@ dialog { color: var(--nevoa); }
 .certs-lista li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--brasa); }
 .certs-lista .meta { color: var(--nevoa-50); }
 
-/* Formação no claro: o acento aqui são os anéis concêntricos do manual (8%), centrados atrás do certificado,
-   e o certificado fica num cartão branco, como documento */
-.aneis::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: repeating-radial-gradient(circle at 74% 58%, transparent 0 71px, rgb(14 12 19 / .08) 71px 72px);
-  -webkit-mask: radial-gradient(circle at 74% 58%, #000 20%, transparent 62%); mask: radial-gradient(circle at 74% 58%, #000 20%, transparent 62%); }
+/* Formação no claro: os anéis do manual nascem na divisa com Workshops (no céu) e o certificado fica num cartão branco */
 .claro .formacao li, .claro .formacao li:last-child { border-color: rgb(14 12 19 / .12); }
 .claro .formacao span, .claro .certs-lista .meta, .claro .slide-leg { color: rgb(14 12 19 / .58); }
 .claro .palco { background: #fff; box-shadow: 0 1px 0 rgb(14 12 19 / .04), 0 32px 64px -40px rgb(14 12 19 / .45); }
 .claro .seta { color: var(--noite); }
-@media (max-width: 1023px) { .aneis::before { background-position: 0 0; } }
 
 /* ───────── 9 · Contato ───────── */
-/* margem para o respiro antes do painel ficar igual ao das outras seções (2 × --sec) */
-.contato { margin-top: calc(var(--lado) - var(--s2)); padding: var(--s2); background: radial-gradient(120% 95% at 62% 118%, var(--ambar) 0%, var(--brasa) 15%, var(--rubro) 28%, rgb(106 76 156 / .9) 41%, var(--hora-azul) 54%, var(--noite) 78%); }
+/* margem para o respiro antes do painel ficar igual ao das outras seções (2 × --sec); o pôr do sol em volta do painel é do céu */
+.contato { margin-top: calc(var(--lado) - var(--s2)); padding: var(--s2); }
 .contato-painel { position: relative; border-radius: var(--r); background: var(--noite) linear-gradient(var(--noite), var(--noite)); overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: calc(100svh - 32px); }
 .contato-esq { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s5); padding: clamp(24px, 4.4vw, 64px); }
 .contato h2 { font-size: clamp(40px, 5vw, 84px); max-width: 9em; }
@@ -850,7 +818,6 @@ dialog { color: var(--nevoa); }
   </div>
 </div>
 
-<div class="ponte direta para-escuro" aria-hidden="true"></div>
 <!-- 4 · O que eu faço -->
 <section id="o-que-faco" class="faz" aria-labelledby="faz-t">
   <canvas class="faz-canvas" aria-hidden="true"></canvas>
@@ -893,7 +860,6 @@ dialog { color: var(--nevoa); }
     <model-viewer class="loot b6" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="80deg 75deg 105%" loading="lazy"></model-viewer>
   </div>
   <div class="fagulhas" aria-hidden="true"></div>
-  <div class="cases-pe horizonte-cor" aria-hidden="true"></div>
 
   <div class="cases-ui">
     <header class="cases-hud">
@@ -964,8 +930,6 @@ dialog { color: var(--nevoa); }
 
 <!-- 5b · Carrosséis -->
 <section id="carrosseis" class="sec carr" aria-labelledby="carr-t">
-  <div class="carr-luz" aria-hidden="true"></div>
-  <div class="carr-topo horizonte-cor" aria-hidden="true"></div>
   <div class="wrap" style="position:relative;z-index:31">
     <div class="sec-head">
       <p class="rotulo" data-fade>Linha editorial&nbsp;· Cineteatro São Luiz</p>
@@ -1076,26 +1040,26 @@ dialog { color: var(--nevoa); }
             <span class="trilha" aria-hidden="true"><i></i><b></b></span>
           </div>
         </li>
-        <li class="faixa" data-video="assets/video/csl-motion-defeso.mp4" data-capa="assets/video/capas/csl-motion-defeso.webp?v=2" data-encaixe="contain">
-          <span class="faixa-id" aria-hidden="true">V5</span>
-          <span class="faixa-play" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L9.6 6z" fill="currentColor"/></svg></span>
-          <div class="faixa-corpo">
-            <p class="faixa-meta"><span class="rotulo">Cineteatro São Luiz</span><span class="rotulo">Motion&nbsp;· 0:32</span></p>
-            <h3><button type="button" class="faixa-btn" aria-pressed="false">Motion do pós-defeso eleitoral</button></h3>
-            <div class="faixa-txt"><div>
-              <ul class="chips"><li>Roteiro</li><li>Motion design</li></ul>
-            </div></div>
-            <span class="trilha" aria-hidden="true"><i></i><b></b></span>
-          </div>
-        </li>
         <li class="faixa" data-video="assets/video/csl-azirai.mp4" data-capa="assets/video/capas/csl-azirai.webp">
-          <span class="faixa-id" aria-hidden="true">V6</span>
+          <span class="faixa-id" aria-hidden="true">V5</span>
           <span class="faixa-play" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L9.6 6z" fill="currentColor"/></svg></span>
           <div class="faixa-corpo">
             <p class="faixa-meta"><span class="rotulo">Cineteatro São Luiz</span><span class="rotulo">Reel&nbsp;· 0:59</span></p>
             <h3><button type="button" class="faixa-btn" aria-pressed="false">Vídeo educativo de Azira'i</button></h3>
             <div class="faixa-txt"><div>
               <ul class="chips"><li>Conceito</li><li>Roteiro</li></ul>
+            </div></div>
+            <span class="trilha" aria-hidden="true"><i></i><b></b></span>
+          </div>
+        </li>
+        <li class="faixa" data-video="assets/video/csl-motion-defeso.mp4" data-capa="assets/video/capas/csl-motion-defeso.webp?v=2" data-encaixe="contain">
+          <span class="faixa-id" aria-hidden="true">V6</span>
+          <span class="faixa-play" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L9.6 6z" fill="currentColor"/></svg></span>
+          <div class="faixa-corpo">
+            <p class="faixa-meta"><span class="rotulo">Cineteatro São Luiz</span><span class="rotulo">Motion&nbsp;· 0:32</span></p>
+            <h3><button type="button" class="faixa-btn" aria-pressed="false">Motion do pós-defeso eleitoral</button></h3>
+            <div class="faixa-txt"><div>
+              <ul class="chips"><li>Roteiro</li><li>Motion design</li></ul>
             </div></div>
             <span class="trilha" aria-hidden="true"><i></i><b></b></span>
           </div>
@@ -1198,7 +1162,6 @@ dialog { color: var(--nevoa); }
   </div>
 </section>
 
-<div class="ponte amanhecer" style="--sol: 24%" aria-hidden="true"></div>
 <!-- Depoimentos -->
 <section id="depoimentos" class="sec depo claro aurora" aria-labelledby="depo-t">
   <div class="wrap">
@@ -1221,7 +1184,6 @@ dialog { color: var(--nevoa); }
   </div>
 </section>
 
-<div class="ponte anoitecer" style="--sol: 70%" aria-hidden="true"></div>
 <!-- 7 · Como eu trabalho -->
 <section id="metodo" class="sec" aria-labelledby="met-t">
   <div class="wrap">
@@ -1321,7 +1283,6 @@ dialog { color: var(--nevoa); }
   </div>
 </section>
 
-<div class="ponte direta para-claro" aria-hidden="true"></div>
 <!-- 9 · Formação e certificações -->
 <section id="formacao" class="sec claro aneis" aria-labelledby="form-t">
   <div class="wrap">
@@ -1369,7 +1330,6 @@ dialog { color: var(--nevoa); }
   </div>
 </section>
 
-<div class="ponte direta para-escuro" aria-hidden="true"></div>
 <!-- 10 · Contato -->
 <section id="contato" class="contato" aria-labelledby="cont-t">
   <div class="contato-painel">
@@ -1448,7 +1408,8 @@ a.hwf-link:focus-visible, .hwf-up:focus-visible { outline: 1px solid currentColo
   </div>
 </dialog>
 
-<script type="module" src="assets/app.js?v=66"></script>
+<script type="module" src="assets/ceu.js?v=4"></script>
+<script type="module" src="assets/app.js?v=67"></script>
 <script type="module" src="assets/cases.js?v=39"></script>
 <script type="module" src="assets/videos.js?v=5"></script>
 <!-- O model-viewer é carregado pelo cases.js quando a seção de cases se aproxima -->

@@ -17,7 +17,7 @@
   --p: var(--s3);                  /* respiro interno dos painéis */
   position: relative; isolation: isolate; overflow: hidden;
   height: max(100vh, 780px);
-  background: var(--noite) linear-gradient(var(--noite), var(--noite)); color: var(--texto);
+  color: var(--texto);
   font-family: var(--font-texto); font-size: 16px; line-height: 1.5;
 }
 #cases, #cases * { box-sizing: border-box; }
@@ -33,17 +33,10 @@
 /* ───────── Fundo (z 0–1): luz, vinheta, bokeh e o grão, que fica só aqui ───────── */
 #cases .luz-layer {
   position: absolute; inset: -8%; z-index: 0;
-  background: var(--noite) url("marca/gradiente_crepusculo_16x9.webp") right bottom / cover no-repeat;
+  background: url("marca/gradiente_crepusculo_16x9.webp") right bottom / cover no-repeat;
+  /* o pôr do sol do inventário se dissolve no céu em cima e embaixo: a luz atravessa a divisa pelo sol do céu */
+  -webkit-mask: linear-gradient(transparent 6%, #000 44%, #000 68%, transparent 92%); mask: linear-gradient(transparent 6%, #000 44%, #000 68%, transparent 92%);
   transform-origin: 100% 100%; will-change: transform, opacity;
-}
-#cases::before {
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(180deg, var(--noite) 0%, rgba(14, 12, 19, .6) 22%, transparent 45%);
-}
-/* O grão vem depois do bokeh (mesmo z, mais adiante no DOM) e fica abaixo de tudo o que é conteúdo */
-#cases::after {
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: url("marca/grao_tile_256.png") repeat; background-size: 256px; opacity: .2; mix-blend-mode: overlay;
 }
 #cases .bokeh-layer { position: absolute; inset: 0; z-index: 1; pointer-events: none; will-change: transform; }
 #cases .bokeh { position: absolute; border-radius: 50%; filter: blur(30px); will-change: transform;
