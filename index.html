@@ -22,16 +22,16 @@
 <link rel="icon" href="assets/marca/simbolo_cor_negativo.svg">
 <link rel="preload" href="assets/fonts/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="assets/app.js?v=68">
+<link rel="modulepreload" href="assets/app.js?v=69">
 <link rel="modulepreload" href="assets/icones.js?v=6">
-<link rel="modulepreload" href="assets/cases.js?v=42">
+<link rel="modulepreload" href="assets/cases.js?v=44">
 <link rel="modulepreload" href="assets/cases-data.js?v=12">
 <link rel="stylesheet" href="assets/cases.css?v=44">
 <link rel="stylesheet" href="assets/videos.css?v=10">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" defer></script>
 <link rel="modulepreload" href="assets/glass-folder.js?v=2">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<script src="assets/boot.js"></script>
+<script src="assets/boot.js?v=3"></script>
 <style>
 @font-face { font-family: "Unbounded"; src: url("assets/fonts/Unbounded.woff2") format("woff2"), url("assets/fonts/Unbounded.woff") format("woff"), url("assets/fonts/Unbounded.ttf") format("truetype"); font-weight: 200 900; font-display: swap; }
 @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope.woff2") format("woff2"), url("assets/fonts/Manrope.woff") format("woff"), url("assets/fonts/Manrope.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
@@ -346,6 +346,10 @@ p.rotulo[data-fade]::before, .marcas-rotulo::before { content: ""; flex: none; w
    na borda, para mostrar que dá para passar. Cada card tem o crepúsculo nascendo da borda de baixo, com grão. */
 .faz { position: relative; isolation: isolate; overflow: hidden; padding: 0; }
 .faz-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;
+  -webkit-mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+/* celular: a mesma retícula de pontos, fixa e em CSS (sem canvas nem animação) */
+.faz.faz-pontos::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle at 6.5px 6.5px, rgb(242 238 232 / .12) 1.2px, transparent 1.7px) 0 0 / 13px 13px;
   -webkit-mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
 .faz-inner { position: relative; z-index: 3; min-height: 100svh; display: grid; grid-template-columns: var(--cols); gap: var(--gap); align-items: center;
   padding: var(--sec) var(--edge); pointer-events: none; }
@@ -1432,9 +1436,9 @@ a.hwf-link:focus-visible, .hwf-up:focus-visible { outline: 1px solid currentColo
   </div>
 </dialog>
 
-<script type="module" src="assets/ceu.js?v=6"></script>
-<script type="module" src="assets/app.js?v=68"></script>
-<script type="module" src="assets/cases.js?v=42"></script>
+<script type="module" src="assets/ceu.js?v=8"></script>
+<script type="module" src="assets/app.js?v=69"></script>
+<script type="module" src="assets/cases.js?v=44"></script>
 <script type="module" src="assets/videos.js?v=5"></script>
 <script type="module" src="assets/leque.js?v=3"></script>
 <!-- O model-viewer é carregado pelo cases.js quando a seção de cases se aproxima -->

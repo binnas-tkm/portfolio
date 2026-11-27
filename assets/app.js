@@ -412,7 +412,7 @@ const FRENTES = [
   { n: "03", rotulo: "Captação", frente: "Campanhas de captação", onde: "Simuladão do Enem", pre: "+", num: 12.9, casas: 1, uni: "%", metrica: "de aumento relativo na taxa de conversão", base: "De 2023 para 2024.", caso: "ea" },
 ];
 const initFaz = () => {
-  const section = $("#o-que-faco"), canvas = $(".faz-canvas"), ctx = canvas.getContext("2d"), pilha = $(".deck-pilha", section);
+  const section = $("#o-que-faco"), canvas = $(".faz-canvas"), pilha = $(".deck-pilha", section);
   const fmt = (v, casas) => v.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
   // card enxuto: Unbounded só no número, Manrope no resto; sem ícones, para o crepúsculo ao fundo respirar
   pilha.innerHTML = FRENTES.map((r, i) => `<article class="carta" data-i="${i}" aria-label="${r.n} de ${pad(FRENTES.length)}: ${r.frente}">
@@ -465,6 +465,9 @@ const initFaz = () => {
   new IntersectionObserver(([e]) => { if (e.isIntersecting && !visto) { visto = true; contar(cartas[atual]); } }, { threshold: 0.5 }).observe(pilha);
 
   // Fundo: a retícula de pontos e, sob o cursor, a régua de pixel (braços na linha e na coluna, pontos virando quadrados)
+  // Celular e tablet: a retícula animada derrubava a página (tela branca); lá os pontos são fixos, desenhados em CSS
+  if (coarse || matchMedia("(max-width: 900px), (pointer: coarse)").matches) { canvas.remove(); section.classList.add("faz-pontos"); return; }
+  const ctx = canvas.getContext("2d");
   let W = 1, H = 1, ratio = 1, baked = null, last = 0, parado = false;
   const PITCH = 13;
   const build = () => {
