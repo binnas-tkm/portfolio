@@ -46,10 +46,11 @@ if (main && inicio) {
     const direta = (a, b, sobe) => DIRETA.forEach(([f, c], i) => add(a + (b - a) * f, sobe ? DIRETA[DIRETA.length - 1 - i][1] : c));
     add(0, N);
     // o amanhecer atrás das marcas: horizonte na altura dos adesivos, Névoa no começo da Trajetória
-    const yh = (T("janela") + B("janela")) / 2, fimM = B("marcas") + L * .928;
+    const yh = (T("janela") + B("janela")) / 2, fimM = B("marcas") + L * .55 * .58; // a cauda da Trajetória: .58 × --pe (--pe = .55 × --lado)
     add(T("marcas"), N); add(T("marcas") + (yh - T("marcas")) * .62, "#1A1A38"); add(yh, "#2E3566");
     add(yh + (fimM - yh) * .4, "#5E4A92"); add(yh + (fimM - yh) * .74, "#B9ABD0"); add(fimM, V);
-    direta(B("traj") - L, B("traj") + L);
+    // Trajetória → O que eu faço: passagem curta, do tamanho de --pe (.55 × --lado)
+    direta(B("traj") - L * .55, B("traj") + L * .55);
     // a noite não é chapada: a luz que nasce embaixo dos cases e as névoas que passam entre os vídeos
     add(B("cases") - 2 * L, N); add(B("cases"), "#1B1834"); add(B("cases") + 1.5 * L, "#120F21"); add(B("cases") + 3 * L, N);
     add(T("videos"), "#121530"); add(T("stories"), "#15122A");

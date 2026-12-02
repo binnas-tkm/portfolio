@@ -60,7 +60,7 @@
 --r: 8px;
 /* metade de cada passagem entre seções (a passagem inteira tem o dobro) e o amanhecer que sai da faixa de marcas */
 --lado: clamp(120px, 17vw, 260px);
---pe: calc(var(--lado) * 1.6);
+--pe: calc(var(--lado) * .55);
   color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -229,7 +229,7 @@ p, li, dd, .lead { text-wrap: pretty; }
 .foto img { width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
 
 /* ───────── 3 · Trajetória: linha do tempo vertical ───────── */
-.traj { overflow-x: clip; padding-top: calc(var(--pe) * .58 + var(--s5)); padding-bottom: var(--lado); }
+.traj { overflow-x: clip; padding-top: calc(var(--pe) * .58 + var(--s5)); padding-bottom: var(--pe); }
 .tl { position: relative; margin-top: var(--head); display: grid; gap: 0; }
 .tl-rail { position: absolute; top: 0; bottom: 0; left: 50%; width: 24px; transform: translateX(-50%); pointer-events: none; }
 .tl-rail svg { width: 100%; height: 100%; overflow: visible; }
@@ -272,7 +272,7 @@ p, li, dd, .lead { text-wrap: pretty; }
 #stories, #workshop { padding-bottom: var(--lado); }
 #depoimentos, #formacao { padding-block: var(--lado); }
 #metodo { padding-top: var(--lado); }
-.faz .faz-inner { padding-top: max(var(--sec), var(--lado)); }
+.faz .faz-inner { padding-top: max(var(--s5), var(--pe)); }
 /* ───────── O céu: fundo infinito ───────── */
 /* Um fundo só, do Sobre ao Contato, desenhado por assets/ceu.js atrás de todas as seções: as cores mudam em trechos longos
    medidos a partir das divisas (Névoa ↔ Noite em degradê direto; amanhecer e anoitecer em volta dos Depoimentos), as luzes
@@ -299,7 +299,7 @@ main > section { position: relative; z-index: 6; }
 .claro { position: relative; isolation: isolate; color: var(--noite); }
 .claro .rotulo { color: rgb(14 12 19 / .56); }
 .claro .lead { color: rgb(14 12 19 / .72); }
-.grade::before { content: ""; position: absolute; inset: 0; top: calc(var(--pe) * .58); bottom: var(--lado); z-index: -1; pointer-events: none;
+.grade::before { content: ""; position: absolute; inset: 0; top: calc(var(--pe) * .58); bottom: var(--pe); z-index: -1; pointer-events: none;
   background: linear-gradient(90deg, rgb(14 12 19 / .07) 1px, transparent 1px) center top / 96px 96px, linear-gradient(rgb(14 12 19 / .07) 1px, transparent 1px) center top / 96px 96px;
   -webkit-mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
 
@@ -351,7 +351,7 @@ p.rotulo[data-fade]::before, .marcas-rotulo::before { content: ""; flex: none; w
 .faz.faz-pontos::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background: radial-gradient(circle at 6.5px 6.5px, rgb(242 238 232 / .12) 1.2px, transparent 1.7px) 0 0 / 13px 13px;
   -webkit-mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
-.faz-inner { position: relative; z-index: 3; min-height: 100svh; display: grid; grid-template-columns: var(--cols); gap: var(--gap); align-items: center;
+.faz-inner { position: relative; z-index: 3; display: grid; grid-template-columns: var(--cols); gap: var(--gap); align-items: center;
   padding: var(--sec) var(--edge); pointer-events: none; }
 .faz-inner > * { pointer-events: auto; }
 .faz-copy { max-width: 420px; }
@@ -1436,7 +1436,7 @@ a.hwf-link:focus-visible, .hwf-up:focus-visible { outline: 1px solid currentColo
   </div>
 </dialog>
 
-<script type="module" src="assets/ceu.js?v=8"></script>
+<script type="module" src="assets/ceu.js?v=11"></script>
 <script type="module" src="assets/app.js?v=69"></script>
 <script type="module" src="assets/cases.js?v=44"></script>
 <script type="module" src="assets/videos.js?v=5"></script>
