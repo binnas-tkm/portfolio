@@ -43,6 +43,20 @@ function iniciar() {
   const bokehLayer = $(".bokeh-layer"), bokehs = $$(".bokeh"), luz = $(".luz-layer"), ignicao = $(".ignicao");
   const allLoot = $$(".loot"), grid = $(".inv-grid"), cursor = $(".inv-cursor"), fagulhas = $(".fagulhas");
   const mv = () => modelViewer && "cameraOrbit" in modelViewer; // o elemento já foi definido pelo model-viewer?
+  // Sem 3D (WebGL desligado no navegador, aceleração de hardware desativada ou o contexto perdido): o palco mostra as
+  // imagens do projeto, para nunca ficar vazio
+  let sem3d = !(() => { try { const c = document.createElement("canvas"); return c.getContext("webgl2") || c.getContext("webgl"); } catch { return null; } })();
+  let palcoImagens = null;
+  function mostrarImagens(p) {
+    if (!palcoImagens) { palcoImagens = document.createElement("div"); palcoImagens.className = "palco-imagens"; stage.appendChild(palcoImagens); }
+    const fotos = [p.thumb, p.thumb2, p.thumb3].filter(Boolean);
+    palcoImagens.dataset.n = fotos.length;
+    palcoImagens.innerHTML = fotos.map((f) => `<img src="${f}" alt="" decoding="async">`).join("");
+  }
+  function ativarSem3d() {
+    sem3d = true; section.classList.add("sem-3d");
+    mostrarImagens(PROJECTS[current]);
+  }
 
   let current = 0, isSwitching = false, switchSpin = 0, raioAtual = "380%", ultimaOrbita = "", centros = [];
   let inView = false, revelado = false, rafId = null, filtro = "todos";
@@ -156,6 +170,7 @@ function iniciar() {
   /* ---------- Modelo 3D ---------- */
   async function aplicarModelo(p) {
     if (!modelViewer) return;
+    if (sem3d) { mostrarImagens(p); return; }
     if (modelViewer.getAttribute("src") !== p.model) {
       await new Promise((res) => {
         const done = () => { modelViewer.removeEventListener("load", done); res(); };
@@ -429,10 +444,13 @@ area.addEventListener("click", abrirVisor);
   renderFicha(p0); renderEquip(p0);
   gsap.set(luz, { yPercent: p0.luz.y, scale: p0.luz.escala });
   atualizarInventario(); posicionarPalco();
+  if (sem3d) ativarSem3d();
+  // o model-viewer avisa quando o 3D falha (contexto perdido, arquivo que não abre): troca pelas imagens
+  modelViewer?.addEventListener("error", ativarSem3d);
   // O model-viewer vem do CDN: espera o elemento ser definido e a seção chegar perto (1,5 tela) antes de baixar os modelos
   let modelosPedidos = false;
   const carregarModelos = () => {
-    if (modelosPedidos) return; modelosPedidos = true;
+    if (modelosPedidos || sem3d) return; modelosPedidos = true;
     if (!customElements.get("model-viewer") && !document.querySelector("script[data-model-viewer]")) {
       const sc = document.createElement("script"); sc.type = "module"; sc.dataset.modelViewer = "";
       sc.src = "https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js";
