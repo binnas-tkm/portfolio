@@ -1,8 +1,8 @@
 // ───────── Cases · inventário: um RPG de equipamentos para os projetos ─────────
 // Depende de: window.gsap (carregado antes), <model-viewer> (módulo do CDN), window.VINNI (exposto por app.js:
 // MATERIAIS com os textos de cada material, TOOL_SLUG e abrirMaterial, que abre o pop-up de detalhes).
-import { PROJECTS as BASE, FILTROS } from "./cases-data.js?v=12";
-import ICONS from "./icones.js?v=6";
+import { PROJECTS as BASE, FILTROS } from "./cases-data.js?v=13";
+import ICONS from "./icones.js?v=7";
 
 const section = document.querySelector("#cases");
 // O GSAP vem do CDN e o VINNI é criado pelo app.js: se algum ainda não chegou, espera (até 10 s) antes de iniciar

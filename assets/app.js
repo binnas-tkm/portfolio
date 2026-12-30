@@ -1,9 +1,8 @@
-import ICONS from "./icones.js?v=6";
-import { createGlassFolder } from "./glass-folder.js?v=2";
+import ICONS from "./icones.js?v=7";
 document.documentElement.classList.add("js");
 
 // ───────── Símbolos das ferramentas e plataformas ─────────
-const TOOL_SLUG = { "ClickUp": "clickup", "Trello": "trello", "Asana": "asana", "Notion": "notion", "Google Analytics 4": "googleanalytics", "Search Console": "googlesearchconsole", "Looker Studio": "looker", "Google Sheets": "googlesheets", "Meta Ads": "meta", "Google Ads": "googleads", "RD Station": "rdstation", "Manychat": "manychat", "WhatsApp": "whatsapp", "Claude": "claude", "Claude Code": "claude", "Zapier": "zapier", "ChatGPT": "openai", "Photoshop": "adobephotoshop", "CapCut": "capcut", "Instagram": "instagram", "LinkedIn": "linkedin", "YouTube": "youtube", "TikTok": "tiktok", "Canva": "canva", "Illustrator": "adobeillustrator", "Loja Integrada": "lojaintegrada", "Meta Business Suite": "meta", "YouTube Studio": "youtube", "Funnelytics": "funnelytics" };
+const TOOL_SLUG = { "ClickUp": "clickup", "Trello": "trello", "Asana": "asana", "Notion": "notion", "Google Analytics 4": "googleanalytics", "Search Console": "googlesearchconsole", "Looker Studio": "looker", "Google Sheets": "googlesheets", "Meta Ads": "meta", "Google Ads": "googleads", "RD Station": "rdstation", "Manychat": "manychat", "WhatsApp": "whatsapp", "Claude": "claude", "Claude Code": "claude", "ChatGPT": "openai", "Photoshop": "adobephotoshop", "CapCut": "capcut", "Instagram": "instagram", "LinkedIn": "linkedin", "YouTube": "youtube", "TikTok": "tiktok", "Canva": "canva", "Illustrator": "adobeillustrator", "Loja Integrada": "lojaintegrada", "Meta Business Suite": "meta", "YouTube Studio": "youtube", "Funnelytics": "funnelytics" };
 const lum = (hex) => { const n = parseInt(hex.slice(1), 16); return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; };
 const icon = (slug, light) => {
   const i = ICONS[slug];
@@ -289,12 +288,12 @@ const makeSlider = (root) => {
 // ───────── 3 · Trajetória: vertical no celular e no tablet, deitada no computador ─────────
 const deitada = matchMedia("(min-width: 1024px)");
 const TRAJ = [
-  { ano: "2017\u00a0–\u00a02019", onde: "EEEP Leonel de Moura Brizola", papel: "Comunicação, Imagem e Styling", txt: "Onde comecei a produzir conteúdo: cena, luz, foto e narrativa." },
-  { ano: "2020\u00a0–\u00a02021", onde: "AGP Marketing", papel: "Social media", txt: "Meu primeiro trabalho no digital, em agência: conteúdo para marcas de moda infantil, moda casual, moda praia e acessórios." },
+  { ano: "2017\u00a0–\u00a02019", onde: "EEEP Leonel de Moura Brizola", papel: "Técnico em Produção de Moda e Styling", txt: "Onde comecei a produzir conteúdo: cena, luz, foto e narrativa." },
+  { ano: "2020\u00a0–\u00a02021", onde: "AGP Marketing", papel: "Assistente de Marketing e Produção de Moda", txt: "Meu primeiro trabalho no digital, em agência: atuação B2B, com conteúdo para marcas de moda, inclusive do atacado, e marketing de influência." },
   { ano: "2021", onde: "Fargo\u00a0· Bolsas e sapatos", papel: "Assistente de Marketing e E\u2060-\u2060commerce", txt: "Social media e e\u2060-\u2060commerce com foco em conversão: campanhas, influenciadores e lançamentos de coleção. Em paralelo, atendia como freelancer várias marcas ao mesmo tempo, como UAU Conceito, La Reine e Theresa Montenegro." },
-  { ano: "2022", onde: "Freelancer", papel: "Marketing digital", txt: "" }, // PENDENTE: descrição curta do que fiz nos freelas
-  { ano: "2023 – 2025", onde: "Desenrolado · Enem Action (YDUQS)", papel: "Analista de Marketing Digital", txt: "Na agência Desenrolado, atendi o Enem Action com inbound, CRO, conteúdo e monitoramento de patrocinados." },
-  { ano: "2025 – hoje", onde: "Cineteatro São Luiz", papel: "Gestão de Comunicação Digital", txt: "Planejamento digital, linha editorial, dados para a curadoria e orientação da equipe de conteúdo." },
+  { ano: "2022", onde: "Freelancer", papel: "Marketing digital", txt: "Criação e otimização de campanhas no Meta Ads para clientes: segmentação, remarketing, gestão de orçamento e testes A/B de criativos." },
+  { ano: "2023 – 2025", onde: "Desenrolado · Enem Action (YDUQS)", papel: "Analista de Marketing Digital", txt: "Growth marketing e inbound para o Enem Action: geração de leads, CRM e nutrição no RD Station, testes A/B de criativos, análise no GA4 e retenção da base." },
+  { ano: "2025 – hoje", onde: "Cineteatro São Luiz", papel: "Supervisor de Marketing Digital", txt: "Entrei em ago/2025 como Analista de Marketing e assumi a supervisão em abr/2026. Funil de vendas dos eventos, testes A/B, dados para a curadoria e orientação da equipe criativa." },
 ];
 const initTimeline = () => {
   const list = $(".tl"), section = $("#trajetoria"), float = $(".tl-float");
@@ -407,9 +406,10 @@ const initTimeline = () => {
 // ───────── 4 · O que eu faço: um baralho de resultados ─────────
 // Números sempre com a fonte embaixo. `num` é o número que conta; `uni`, a unidade.
 const FRENTES = [
-  { n: "01", rotulo: "Planejamento", frente: "Planejamento e operação de comunicação digital", onde: "Cineteatro São Luiz", pre: "", num: 4, casas: 0, uni: "x", metrica: "mais engajamento no Instagram", base: "Em média, 36% das pessoas alcançadas interagiram por mês a partir de ago/25. No ano anterior, eram 8% a 9%.", caso: "csl" },
-  { n: "02", rotulo: "Conversão", frente: "Inbound e conversão em matrícula", onde: "Enem Action · YDUQS", pre: "", num: 44.5, casas: 1, uni: "%", metrica: "dos leads Enem Action em 2024 vieram das campanhas em que atuei", base: "O maior percentual entre as marcas do grupo.", caso: "ea" },
-  { n: "03", rotulo: "Captação", frente: "Campanhas de captação", onde: "Simuladão do Enem", pre: "+", num: 12.9, casas: 1, uni: "%", metrica: "de aumento relativo na taxa de conversão", base: "De 2023 para 2024.", caso: "ea" },
+  { n: "01", rotulo: "Funil", frente: "Funil de vendas e conversão (CRO)", onde: "Cineteatro São Luiz", pre: "", num: 26, casas: 0, uni: "%", metrica: "de conversão de visita para ingresso vendido (26 a cada 100 visitas)", base: "56 eventos na Sympla em 2026: 29% de visita para checkout, 47 mil ingressos e mais de R$\u00a03,5\u00a0milhões em receita bruta.", caso: "csl" },
+  { n: "02", rotulo: "Receita", frente: "Análise de receita", onde: "Cineteatro São Luiz", pre: "", num: 80.5, casas: 1, uni: "%", metrica: "da arrecadação de 2026 veio de 20% dos eventos", base: "Identificado na curva ABC de bilheteria, que apoia decisões da gestão e da curadoria.", caso: "csl" },
+  { n: "03", rotulo: "Aquisição", frente: "Inbound e geração de leads", onde: "Enem Action · YDUQS", pre: "", num: 44.5, casas: 1, uni: "%", metrica: "dos leads do grupo YDUQS em 2024 vieram do Enem Action", base: "Por meio de campanhas que desenvolvi com copy, fluxos de nutrição e testes A/B de criativos.", caso: "ea" },
+  { n: "04", rotulo: "Conversão", frente: "Conversão (CRO)", onde: "Simuladão do Enem Action", pre: "+", num: 12.9, casas: 1, uni: "%", metrica: "de aumento relativo na taxa de conversão", base: "De 2023 para 2024, com campanhas de prova social.", caso: "ea" },
 ];
 const initFaz = () => {
   const section = $("#o-que-faco"), canvas = $(".faz-canvas"), pilha = $(".deck-pilha", section);
@@ -421,7 +421,7 @@ const initFaz = () => {
         <p class="carta-num"><b aria-label="${r.pre}${fmt(r.num, r.casas)}${r.uni}"><span aria-hidden="true">${r.pre}<i data-num="${r.num}" data-casas="${r.casas}">${fmt(r.num, r.casas)}</i>${r.uni}</span></b></p>
         <p class="carta-metrica">${r.metrica}</p>
         <p class="carta-fonte">${r.base}</p>
-        <a class="btn carta-btn" href="#cases" data-cases-filtro="${r.caso}">Ver o case <svg viewBox="0 0 13.7 10.7" aria-hidden="true"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></a>
+        <a class="btn carta-btn" href="#cases" data-cases-filtro="${r.caso}">Ver cases relacionados <svg viewBox="0 0 13.7 10.7" aria-hidden="true"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></a>
       </div>
     </article>`).join("");
   const cartas = $$(".carta", pilha), N = cartas.length, contador = $(".deck-n b", section);
@@ -514,7 +514,7 @@ const initFaz = () => {
   }, () => (coarse ? 1000 / 30 : 0));
 };
 
-// ───────── 6 · Carrosséis: anel giratório de pastas de vidro ─────────
+// ───────── 6 · Carrosséis: mesa de baralhos, um por carrossel ─────────
 const CARR = [
   { t: "O declínio da atenção", l: "Por que assistir filmes lentos se tornou um desafio?", n: 5 },
   { t: "Filmes não lineares", l: "Nem toda história precisa ser contada do começo ao fim.", n: 6 },
@@ -527,10 +527,6 @@ const CARR = [
 const initCarousels = () => {
   const ring = $(".anel"), N = CARR.length, nLabel = $(".anel-n");
   const visor = $(".visor"), viewer = $('[data-slider="carrossel"]'), track = $(".slider-track", viewer);
-  // a arte do painel de trás: a receita "marble" do original, com as cores da paleta Vinni
-  // fundo das pastas: o gradiente crepúsculo da marca (luz nascendo da borda de baixo), com grão; cada pasta enquadra um trecho diferente dele
-  const CREPUSCULO = "assets/marca/gradiente_crepusculo_16x9.webp";
-  const fw = matchMedia("(max-width: 720px)").matches ? 230 : 300;
   let cur = 0, shown = -1, slider = null;
   const mini = $(".visor-mini", visor);
   const marca = (k) => $$("button", mini).forEach((b, i) => b.setAttribute("aria-current", i === k));
@@ -547,51 +543,57 @@ const initCarousels = () => {
     if (!slider) slider = makeSlider(viewer); else slider.reset();
     new Spring(0, { tension: 170, friction: 24 }, (v) => { visor.style.opacity = v; }).to(1);
   };
+  // cada carrossel é um baralho: a capa na frente e as outras lâminas atrás. O da frente abre em leque.
+  // clique num baralho do lado: ele vem para a frente; clique numa carta do da frente: o visor vai para aquela lâmina
+  const TORTO = [0, 1.8, -1.6, 2.6, -2.4, 1.2, -3, 3.2, -.8];
+  const mostrar = (k) => {
+    slider.go(k);
+    const r = visor.getBoundingClientRect();
+    if (r.top > innerHeight * 0.35 || r.bottom < 0) scrollTo(scrollY + r.top - Math.max(28, (innerHeight - r.height) / 2));
+  };
   const items = CARR.map((c, i) => {
     const holder = document.createElement("div");
-    holder.className = "anel-item";
-    holder.style.marginLeft = `${-fw / 2}px`;
-    // as lâminas entram ao contrário para a capa ficar na frente da pilha, mais perto do vidro
-    const files = Array.from({ length: Math.min(4, c.n) }, (_, k) => ({ name: `Lâmina ${k + 1}`, meta: `${pad(k + 1)}/${pad(c.n)}`, image: `assets/carrosseis/mini/c${i + 1}-${pad(k + 1)}.webp`, k })).reverse();
-    const folder = createGlassFolder({
-      label: c.t, meta: `${pad(i + 1)}\u00a0· ${c.n} lâminas`, tone: "dark", image: CREPUSCULO, art: "none",
-      labelPlacement: "top-left", width: fw, appearDelay: i * 120, files,
-      onHit: () => { if (i === cur) folder.setOpen(!folder.open); else go(i); },
-      onFileSelect: (file) => {
-        showCarousel(i); slider.go(file.k);
-        const r = visor.getBoundingClientRect();
-        if (r.top > innerHeight * 0.7 || r.bottom < 0) scrollTo(visor);
-      },
+    holder.className = "baralho";
+    holder.style.setProperty("--n", c.n);
+    const img = (k) => { const f = `c${i + 1}-${pad(k + 1)}.webp`;
+      return `<img src="assets/carrosseis/mini/${f}"${k ? "" : ` srcset="assets/carrosseis/mini/${f} 440w, assets/carrosseis/${f} 809w" sizes="250px"`} alt="" loading="lazy" decoding="async" draggable="false">`; };
+    holder.innerHTML = Array.from({ length: c.n }, (_, k) => {
+      const at = `class="baralho-carta" data-lamina="${k}" style="--j:${k};--t:${TORTO[k % TORTO.length]}deg;z-index:${c.n - k}"`;
+      return k ? `<span ${at} aria-hidden="true">${img(k)}</span>` : `<button type="button" ${at} aria-label="${c.t}, carrossel com ${c.n} lâminas">${img(k)}</button>`;
+    }).join("");
+    holder.addEventListener("click", (e) => {
+      const carta = e.target.closest(".baralho-carta"); if (!carta) return;
+      if (i !== cur) go(i); else mostrar(+carta.dataset.lamina);
     });
-    holder.style.setProperty("--gf-pos", ["100% 100%", "90% 100%", "100% 95%", "95% 100%", "100% 100%", "85% 100%", "100% 95%"][i % 7]);
-    holder.appendChild(folder.el); ring.appendChild(holder);
-    return { holder, folder };
+    ring.appendChild(holder);
+    return { holder, capa: $("button", holder) };
   });
+  // o leque só abre quando a mesa entra na tela
+  new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { ring.classList.add("visto"); o.disconnect(); } }, { threshold: 0.45 }).observe(ring);
   let girando = false;
   const rot = new Spring(0, { tension: 120, friction: 22 }, (v) => {
     layout(v);
     const move = rot.vel !== 0 || v !== rot.target;
     if (move !== girando) { girando = move; items.forEach(({ holder }) => (holder.style.willChange = move ? "transform, opacity" : "auto")); }
   });
+  // lugares na mesa, do centro para fora: [distância em larguras de carta, escala, opacidade]; o baralho troca de ponta invisível
+  const MESA = [[0, 1, 1], [1.42, .78, .62], [2.24, .62, .3], [2.7, .5, 0], [2.7, .5, 0]];
+  const MESA_CEL = [[0, 1, 1], [1.02, .66, .42], [1.4, .5, 0], [1.4, .5, 0], [1.4, .5, 0]];
+  let larg = 250, lugares = MESA;
+  const medir = () => { larg = items[0].holder.offsetWidth; lugares = ring.clientWidth < 600 ? MESA_CEL : MESA; };
   function layout(v) {
-    // no celular o anel abre mais e as pastas de trás encolhem mais: a da frente fica sozinha no centro
-    // e as vizinhas só aparecem na borda da tela, sem encostar nela
-    const cel = ring.clientWidth < 600;
-    const R = cel ? ring.clientWidth * 0.8 : Math.min(ring.clientWidth * 0.4, 440);
     items.forEach(({ holder }, i) => {
-      const a = ((i - v) / N) * Math.PI * 2;
-      const depth = (Math.cos(a) + 1) / 2;
-      const escala = cel ? 0.4 + 0.6 * depth * depth : 0.56 + 0.44 * depth;
-      holder.style.transform = `translate3d(${Math.sin(a) * R}px, ${(1 - depth) * -40}px, 0) scale(${escala})`;
-      holder.style.zIndex = String(Math.round(depth * 100));
-      holder.style.opacity = String(cel && depth < 0.3 ? 0 : 0.18 + 0.82 * depth);
-      holder.style.pointerEvents = depth < 0.25 ? "none" : "";
-      holder.toggleAttribute("inert", depth < 0.25);
+      let d = (((i - v) % N) + N) % N; if (d > N / 2) d -= N;
+      const m = Math.abs(d), b = Math.floor(m), f = m - b, [x, s, o] = lugares[b].map((q, k) => q + (lugares[b + 1][k] - q) * f);
+      holder.style.transform = `translate3d(${Math.sign(d) * x * larg}px, 0, 0) scale(${s})`;
+      holder.style.zIndex = String(100 - Math.round(m * 10));
+      holder.style.opacity = String(o);
+      holder.toggleAttribute("inert", o < 0.15);
     });
   }
   const settle = (k) => {
     cur = ((k % N) + N) % N;
-    items.forEach(({ folder }, i) => { if (i !== cur) folder.setOpen(false); });
+    items.forEach(({ holder, capa }, i) => { holder.classList.toggle("ativo", i === cur); capa.setAttribute("aria-pressed", i === cur); });
     nLabel.textContent = `${pad(cur + 1)} / ${pad(N)}`;
     showCarousel(cur);
   };
@@ -603,18 +605,17 @@ const initCarousels = () => {
   }
   $$("[data-anel]").forEach((b) => b.addEventListener("click", () => go(cur + +b.dataset.anel)));
   ring.addEventListener("keydown", (e) => {
-    if (e.target.closest(".gf-files")) return;
-    if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); items[cur].folder.focus(); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); items[cur].folder.focus(); }
+    if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); items[cur].capa.focus({ preventScroll: true }); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); items[cur].capa.focus({ preventScroll: true }); }
   });
   // arrastar para girar
   let drag = null, dragEnd = 0;
-  ring.addEventListener("pointerdown", (e) => { if (!e.target.closest(".gf-sheet")) drag = { x: e.clientX, v: rot.v, moved: false }; });
+  ring.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, v: rot.v, moved: false }; });
   addEventListener("pointermove", (e) => {
     if (!drag) return;
     const dx = e.clientX - drag.x;
     if (Math.abs(dx) > 6) drag.moved = true;
-    if (drag.moved) { rot.v = rot.target = drag.v - dx / 200; layout(rot.v); }
+    if (drag.moved) { rot.v = rot.target = drag.v - dx / (larg * 1.2); layout(rot.v); }
   });
   addEventListener("pointerup", () => {
     if (!drag) return;
@@ -624,15 +625,16 @@ const initCarousels = () => {
     const k = Math.round(rot.v); rot.to(k); settle(k);
   });
   ring.addEventListener("click", (e) => { if (performance.now() - dragEnd < 80) e.stopPropagation(); }, true);
-  addEventListener("resize", () => layout(rot.v));
-  layout(0); settle(0);
+  addEventListener("pointercancel", () => { if (drag && drag.moved) { const k = Math.round(rot.v); rot.to(k); settle(k); } drag = null; });
+  addEventListener("resize", () => { medir(); layout(rot.v); });
+  medir(); layout(0); settle(0);
 };
 
 // ───────── Contato, gaveta e menu ─────────
 // ───────── Materiais dos cases: o texto acompanha a imagem do carrossel ─────────
 const ISCA_OQUE = ["Pesquisa de pautas e temas sociais em alta entre os estudantes", "Briefing da isca digital: público, tema e objetivo", "Redação completa do material e diretrizes de design para a equipe de criação", "Plano de divulgação inbound: redes, landing page, e\u2060-\u2060mail e WhatsApp", "Meta de geração de leads e acompanhamento dos resultados por campanha"];
 const ISCA_COMO = "Defini o tema, escrevi o briefing e todo o texto, orientei a direção de arte e acompanhei os leads gerados.";
-const ISCA_HAB = ["Inbound marketing", "Pesquisa de pauta", "Briefing", "Nutrição de leads"];
+const ISCA_HAB = ["Inbound marketing", "Geração de leads", "Copywriting", "Nutrição de leads", "Pesquisa de pauta"];
 const ISCA_FERR = ["RD Station", "Meta Ads", "Google Analytics 4", "WhatsApp"];
 const FAZSOL = { r: "Fargo · campanha de verão", b: "Entender a campanha",
   oque: ["Concepção conceitual: o verão como estado de espírito da persona da marca, com a luz do sol que faz dentro dela", "Planejamento de cenários para uma diária inteira: piquenique, casa com piscina, grutas e praia", "Produção executiva do ensaio, da equipe às locações", "Casting e styling dos looks com as bolsas e os sapatos da coleção", "Pós-produção e tratamento das imagens no Photoshop"],
@@ -658,11 +660,11 @@ const MATERIAIS = {
       porque: "A comunicação precisava de uma direção para quatro anos, menos dependente de um único canal e com dados para a curadoria decidir.",
       como: "Cruzei dados dos canais, do site e da bilheteria com pesquisa de mercado e escuta do público, e condensei os 14 capítulos em slides para a gestão.",
       hab: ["Pesquisa de mercado", "Análise de dados", "Planejamento estratégico", "OKRs", "Escrita estratégica", "Storytelling com dados", "Comunicação executiva"], ferr: ["Google Analytics 4", "Search Console", "Looker Studio", "Google Sheets", "Canva"] },
-    { t: "Dashboard · Curva ABC de bilheteria", l: "Idealizei e construí sozinho este dashboard, que classifica os eventos por arrecadação e público e acompanha o funil de cada um. Números borrados por confidencialidade.", b: "Entender o dashboard",
+    { t: "Dashboard · Curva ABC de bilheteria", l: "Idealizei e construí sozinho este dashboard, que classifica os eventos por arrecadação e público e acompanha o funil de cada um. Os números por evento estão borrados por confidencialidade.", b: "Entender o dashboard",
       oque: ["Classificação dos eventos em classes A, B e C, por arrecadação e por público", "Funil de cada evento: views da campanha, cliques, sessões na página de venda, ingressos e comparecimento", "Diagnóstico automático que aponta onde a venda travou (alcance, conversão ou comparecimento) e sugere onde agir"],
       porque: "Para apoiar decisões de curadoria e gestão, e já foi usado pelos gestores.",
       como: "Montei a base de bilheteria e dos canais no Google Sheets e construí o dashboard com o Claude Code. Ele foi adotado no processo curatorial.",
-      hab: ["Análise de dados", "Curva ABC", "Funil de conversão", "Visualização de dados"], ferr: ["Google Sheets", "Claude Code"] },
+      hab: ["Análise de dados", "Análise de receita", "Funil de vendas", "Taxa de conversão", "Visualização de dados"], ferr: ["Google Sheets", "Claude Code"] },
     { t: "Dashboard · OKRs 2027⁠–⁠2030", l: "Defini os OKRs a partir das metas do contrato de gestão, dos objetivos de bilheteria e do histórico do equipamento. O dashboard acompanha os 17 resultados-chave. Números borrados por confidencialidade.", b: "Entender o dashboard",
       oque: ["Visão geral dos 6 objetivos e dos 17 resultados-chave", "Atingimento de cada resultado-chave em relação ao marco do ano, com três níveis de meta: regular, boa e ótima", "Uma página por objetivo, com linha de base, realizado e o que falta para o marco"],
       porque: "Para o plano virar rotina de decisão, com uma revisão a cada sprint trimestral.",
@@ -675,10 +677,10 @@ const MATERIAIS = {
       hab: ["Planejamento editorial", "Análise de conteúdo", "Pesquisa de audiência"], ferr: ["Instagram", "Google Sheets", "ClickUp"] },
   ],
   ea: [
-    { t: "E\u2060-\u2060book Estudos sobre Cinema", l: "Isca digital da campanha Férias com Conteúdo, para atrair estudantes interessados em cinema.", b: "Entender o material",
+    { t: "E\u2060-\u2060book Estudos sobre Cinema", l: "Isca digital da campanha Férias com o EA, para atrair estudantes interessados em cinema.", b: "Entender o material",
       oque: ISCA_OQUE, porque: "Julho tem menos conversões. Um conteúdo útil mantém a plataforma relevante nas férias e traz leads qualificados.",
       como: ISCA_COMO, hab: ISCA_HAB, ferr: ISCA_FERR },
-    { t: "E\u2060-\u2060book História da Moda", l: "Isca digital da campanha Férias com Conteúdo sobre o que a moda diz da cultura e da história de um povo.", b: "Entender o material",
+    { t: "E\u2060-\u2060book História da Moda", l: "Isca digital da campanha Férias com o EA sobre o que a moda diz da cultura e da história de um povo.", b: "Entender o material",
       oque: ISCA_OQUE, porque: "Um tema de repertório útil para a redação atrai um público interessado e mantém a base ativa nas férias.",
       como: ISCA_COMO, hab: ISCA_HAB, ferr: ISCA_FERR },
     { t: "Planner 30 dias de Redação", l: "Isca digital para o estudante organizar 30 dias de prática de redação antes do Enem.", b: "Entender o material",
@@ -689,12 +691,12 @@ const MATERIAIS = {
       porque: "Mostra o que funcionou e onde investir conteúdo e verba para captar leads.",
       como: "Consolidei os dados das redes, comparei os períodos e transformei os números numa narrativa com recomendações para a gestão.",
       hab: ["Análise de dados", "Storytelling com dados", "Apresentação de resultados"], ferr: ["Instagram", "TikTok"] },
-    { t: "Aulões ao vivo e grupos de WhatsApp", l: "Estratégia de retenção que propus: YouTube e WhatsApp, dois canais parados no Enem Action, trabalhando juntos para manter os estudantes por perto.", b: "Entender a estratégia",
+    { t: "Aulões ao vivo e grupos de WhatsApp", l: "Estratégia de retenção que idealizei: YouTube e WhatsApp, dois canais parados no Enem Action, trabalhando juntos para manter os estudantes por perto.", b: "Entender a estratégia",
       ctx: "No começo de 2025, vi nos dados que a retenção caía em períodos em que não esperávamos baixas. YouTube e WhatsApp não eram canais ativos da marca nem entravam nos planos da equipe.",
       oque: ["Análise de churn e de outros indicadores de retenção no Google Analytics 4 para localizar as quedas", "Os dois canais juntos: aulões ao vivo no YouTube como conteúdo de valor e grupos de WhatsApp como lugar de conversa", "Os aulões viravam assunto nos grupos, e os grupos ajudavam a escolher a ordem das disciplinas das lives", "Novidades e materiais em primeira mão como isca para entrar nos grupos", "Jornada desenhada no Funnelytics, do convite para o grupo até a aula ao vivo", "Pauta das lives e briefing das thumbnails para a equipe de design"],
-      porque: "Reter custava menos: quem mantinha a conversa era a própria comunidade, e os aulões davam o assunto. Funcionou muito bem no período mais forte de aquisição, de agosto a outubro.",
+      porque: "Reter custava menos: quem mantinha a conversa era a própria comunidade, e os aulões davam o assunto. As ações que idealizei continuaram depois da minha saída, no período mais forte de aquisição, de agosto a outubro.",
       como: "Analisei o churn no GA4, desenhei no Funnelytics a jornada entre os dois canais e acompanhei as lives no YouTube Studio.",
-      hab: ["Estratégia de retenção", "Análise de churn", "Comunidade", "Jornada do usuário", "Estratégia multicanal"], ferr: ["Google Analytics 4", "Funnelytics", "YouTube Studio", "WhatsApp"] },
+      hab: ["Growth marketing", "Estratégia de retenção", "Análise de churn", "Jornada do cliente", "Comunidade"], ferr: ["Google Analytics 4", "Funnelytics", "YouTube Studio", "WhatsApp"] },
   ],
   eventos: [
     { d: "Set 2026\u00a0· Feira das Profissões\u00a0· Colégio César Cals, Fortaleza", t: "Roda de conversa: O mercado e o profissional de comunicação", l: "Conversei com estudantes do ensino médio sobre carreira e o dia a dia da comunicação." },

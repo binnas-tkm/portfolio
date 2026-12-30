@@ -1,6 +1,6 @@
 # Portfólio · Vinicius Teixeira
 
-Landing page de portfólio de Vinicius Teixeira, Supervisor de Comunicação Digital no Cineteatro São Luiz, em Fortaleza.
+Landing page de portfólio de Vinicius Teixeira, Supervisor de Marketing Digital no Cineteatro São Luiz, em Fortaleza.
 
 Site estático em uma página: HTML, CSS e JavaScript puros, sem etapa de build. A identidade visual segue o manual da marca Vinni 2026 (Unbounded, Manrope e Instrument Serif; paleta Noite, Brasa, Âmbar e Névoa).
 
@@ -12,7 +12,6 @@ robots.txt
 assets/
   app.js                 interações, carrosséis, textos dos materiais
   boot.js                ajuste de rolagem antes do carregamento
-  glass-folder.js        anel de pastas de vidro dos carrosséis
   icones.js              símbolos das ferramentas
   fonts/                 WOFF (com TTF de reserva)
   video/                 assinatura animada do hero

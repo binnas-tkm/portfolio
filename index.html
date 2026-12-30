@@ -5,31 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Vinicius Teixeira · Estrategista de Conteúdo</title>
-<meta name="description" content="Portfólio de Vinicius Teixeira, estrategista de conteúdo em Fortaleza. Conteúdo, mídias, inbound e automação de marketing, com cases do Cineteatro São Luiz, do Enem Action e de campanhas de moda.">
+<title>Vinicius Teixeira · Growth Marketing</title>
+<meta name="description" content="Portfólio de Vinicius Teixeira: growth marketing, CRM, aquisição e análise de dados, com cases do Cineteatro São Luiz e do Enem Action.">
 <!-- Endereço que é compartilhado. Se vier um domínio próprio, trocar aqui, no og:url e no og:image -->
 <link rel="canonical" href="https://portfolio-vinni-mkt.vercel.app/">
 <meta property="og:url" content="https://portfolio-vinni-mkt.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Vinicius Teixeira · Portfólio">
-<meta property="og:description" content="Portfólio de estratégia digital: conteúdo, mídias, inbound e automação de marketing, com cases do Cineteatro São Luiz, do Enem Action e de campanhas de moda.">
-<meta property="og:image" content="https://portfolio-vinni-mkt.vercel.app/assets/og-conteudo.jpg">
+<meta property="og:title" content="Vinicius Teixeira · Growth Marketing">
+<meta property="og:description" content="Growth marketing, CRM, aquisição, análise de dados e testes A/B, com cases do Cineteatro São Luiz e do Enem Action.">
+<meta property="og:image" content="https://portfolio-vinni-mkt.vercel.app/assets/og-growth.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Marca Vinni, estrategista de conteúdo. Vinicius Teixeira: conteúdo, mídias, inbound e automação de marketing">
+<meta property="og:image:alt" content="Marca Vinni, growth marketing. Vinicius Teixeira: CRM, aquisição, análise de dados, testes A/B e IA generativa">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/marca/simbolo_cor_negativo.svg">
 <link rel="preload" href="assets/fonts/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="assets/app.js?v=69">
-<link rel="modulepreload" href="assets/icones.js?v=6">
-<link rel="modulepreload" href="assets/cases.js?v=45">
-<link rel="modulepreload" href="assets/cases-data.js?v=12">
+<link rel="modulepreload" href="assets/app.js?v=71">
+<link rel="modulepreload" href="assets/icones.js?v=7">
+<link rel="modulepreload" href="assets/cases.js?v=46">
+<link rel="modulepreload" href="assets/cases-data.js?v=13">
 <link rel="stylesheet" href="assets/cases.css?v=45">
 <link rel="stylesheet" href="assets/videos.css?v=10">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" defer></script>
-<link rel="modulepreload" href="assets/glass-folder.js?v=2">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script src="assets/boot.js?v=3"></script>
 <style>
@@ -368,7 +367,8 @@ p.rotulo[data-fade]::before, .marcas-rotulo::before { content: ""; flex: none; w
 .carta[data-pos="0"] { z-index: 3; }
 .carta[data-pos="1"] { z-index: 2; opacity: .62; filter: brightness(.7); pointer-events: none; }
 .carta[data-pos="2"] { z-index: 1; opacity: .34; filter: brightness(.55); pointer-events: none; }
-.carta[data-pos="1"] .carta-corpo, .carta[data-pos="2"] .carta-corpo { visibility: hidden; }
+.carta[data-pos="3"] { z-index: 0; opacity: 0; filter: brightness(.55); pointer-events: none; }
+.carta[data-pos="1"] .carta-corpo, .carta[data-pos="2"] .carta-corpo, .carta[data-pos="3"] .carta-corpo { visibility: hidden; }
 .carta.sai { animation: cartaSai .38s var(--ease) forwards; }
 .carta.entra { animation: cartaEntra .5s var(--ease); }
 @keyframes cartaSai { to { transform: translate(-46%, 18px) rotate(-7deg); opacity: 0; } }
@@ -532,12 +532,8 @@ dialog { color: var(--nevoa); }
   #material[data-sub="recursos"] .mat-recursos > .mat-sub:first-child { margin-top: 0; }
 }
 
-/* ───────── 6 · Carrosséis: anel de pastas de vidro ───────── */
+/* ───────── 6 · Carrosséis: mesa de baralhos ───────── */
 .carr { overflow: hidden; isolation: isolate; }
-/* pastas: o crepúsculo da marca no painel de trás, com grão por cima */
-/* a luz nasce do canto de cima, onde fica a aba de trás (imagem espelhada na vertical) */
-.anel .gf-art { object-position: var(--gf-pos, 80% 100%); transform: translate(calc(var(--gf-px) * -7px), calc(var(--gf-py) * -6px)) scale(1.02, -1.02); opacity: .32; filter: saturate(.8); }
-.anel .gf-back::after { content: ""; position: absolute; inset: 0; background: url("assets/marca/grao_tile_256.png"); opacity: .14; mix-blend-mode: overlay; pointer-events: none; }
 .anel-ctrl { display: flex; justify-content: center; align-items: center; gap: var(--s3); margin-top: var(--s2); }
 .anel-ctrl .rotulo { min-width: 90px; text-align: center; }
 .visor { margin-top: var(--head); display: grid; grid-template-columns: var(--cols); gap: var(--gap); align-items: start; }
@@ -655,12 +651,22 @@ dialog { color: var(--nevoa); }
 .contato-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 30%; }
 .contato-foto::after { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 60% at 108% 80%, rgb(255 181 71 / .62), rgb(255 122 26 / .3) 30%, transparent 60%), linear-gradient(to top, rgb(14 12 19 / .7), transparent 38%); pointer-events: none; }
 
-/* O anel de pastas de vidro (Glass Folder portada) */
-.anel { position: relative; height: 410px; margin-top: var(--s3); touch-action: pan-y; user-select: none; }
-.anel-item { position: absolute; left: 50%; top: 70px; }
-.anel .gf-title { font-family: var(--font-titulo); font-size: 16px; letter-spacing: -.02em; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.15; }
-.anel .gf-meta { font-family: var(--font-texto); font-size: 12px; }
-.anel .gf-sheet-name { font-family: var(--font-texto); font-weight: 600; }
+/* Carrosséis: cada um é um baralho sobre a mesa, com a capa na frente e as outras lâminas atrás. O da frente abre em leque (--giro por
+   carta, que diminui quando o baralho é grande); os dos lados ficam fechados, com as cartas um pouco tortas. */
+.anel { --w: clamp(180px, 17.4vw, 250px); position: relative; height: calc(var(--w) * 4 / 3 + 120px); margin-top: var(--s4); touch-action: pan-y; user-select: none; }
+.baralho { position: absolute; left: 50%; top: 68px; width: var(--w); aspect-ratio: 3 / 4; margin-left: calc(var(--w) / -2); }
+.baralho-carta { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: var(--concreto); cursor: pointer;
+  box-shadow: 0 1px 0 rgb(242 238 232 / .06) inset, 0 18px 34px -18px rgb(0 0 0 / .7); transform-origin: 50% 130%;
+  transform: translate3d(calc(var(--j) * 2.5px), calc(var(--j) * -2px), 0) rotate(calc(var(--t) * .5)); transition: transform .7s var(--ease); }
+.baralho-carta::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--nevoa-12); }
+.baralho-carta img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.baralho-carta:focus-visible { outline: 2px solid var(--brasa); outline-offset: 4px; }
+.anel.visto .baralho.ativo .baralho-carta { --giro: calc(27deg / (var(--n) - 1)); transform: translate3d(-34px, 0, 0) rotate(calc(-7deg + var(--j) * var(--giro))); }
+@media (hover: hover) {
+  .baralho:not(.ativo):hover .baralho-carta { transform: translate3d(calc(var(--j) * 5px), calc(var(--j) * -3px), 0) rotate(calc(var(--t) * .9)); }
+  .anel.visto .baralho.ativo .baralho-carta:hover { transform: translate3d(-34px, 0, 0) rotate(calc(-7deg + var(--j) * var(--giro))) translateY(-12px); }
+}
+@media (prefers-reduced-motion: reduce) { .baralho-carta { transition: none; } }
 
 .video-dlg { width: min(1100px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: #000; }
 
@@ -714,8 +720,8 @@ dialog { color: var(--nevoa); }
   .etapa { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--s2); align-items: center; padding: var(--s3); }
   .etapa p { margin-top: 0; }
   .hero-pe { flex-direction: column; align-items: flex-start; }
-  .anel { height: 330px; }
-  .anel-item { top: 56px; }
+  .anel { --w: 50vw; height: calc(var(--w) * 4 / 3 + 84px); margin-top: var(--s3); }
+  .baralho { top: 46px; }
   .contato { margin-top: calc(var(--lado) - var(--s1)); padding: var(--s1); }
   .carr-fatos { grid-template-columns: 1fr; }
   .carr-fatos div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--nevoa-12); margin-top: var(--s3); }
@@ -765,14 +771,14 @@ dialog { color: var(--nevoa); }
 <div class="stack">
   <!-- 1 · Hero: a assinatura animada toca uma vez; depois, só os gradientes se movem -->
   <div class="layer"><div class="layer-inner">
-    <section id="inicio" class="hero" aria-label="Vinicius Teixeira, estrategista de conteúdo">
+    <section id="inicio" class="hero" aria-label="Vinicius Teixeira, growth marketing">
       <div class="hero-media" aria-hidden="true">
-        <video class="hero-video" muted playsinline preload="auto" src="assets/video/assinatura-conteudo.mp4"></video>
-        <img class="hero-logo" src="assets/marca/completa_cor_negativo.svg" alt="">
+        <video class="hero-video" muted playsinline preload="auto" src="assets/video/assinatura-growth.mp4"></video>
+        <img class="hero-logo" src="assets/marca/growth_marketing_cor_negativo.svg" alt="">
         <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
         <div class="hero-grain"></div>
       </div>
-      <h1 class="sr">Vinicius Teixeira, estrategista de conteúdo</h1>
+      <h1 class="sr">Vinicius Teixeira, growth marketing</h1>
       <header class="mast" data-fade data-group="hero" data-delay="300">
         <a class="mast-sim" href="#inicio" aria-label="Início"><img src="assets/marca/simbolo_cor_negativo.svg" alt=""></a>
         <div class="mast-dir">
@@ -790,7 +796,7 @@ dialog { color: var(--nevoa); }
         </div>
       </header>
       <div class="hero-pe" data-rise data-group="hero-fim" data-delay="0">
-        <p><img class="hero-assinatura" src="assets/marca/profissional_nome_negativo.svg" alt="Vinicius Teixeira" width="1130" height="99"><span>Conteúdo • Mídias • Inbound • Automação de Marketing</span></p>
+        <p><img class="hero-assinatura" src="assets/marca/profissional_nome_negativo.svg" alt="Vinicius Teixeira" width="1130" height="99"><span>CRM&nbsp;• Aquisição&nbsp;• Análise&nbsp;de&nbsp;Dados&nbsp;• Testes&nbsp;A/&#8288;B&nbsp;• IA&nbsp;Generativa</span></p>
         <a class="rolar" href="#sobre"><i aria-hidden="true"></i>Conheça o portfólio</a>
       </div>
     </section>
@@ -803,15 +809,15 @@ dialog { color: var(--nevoa); }
       <figure class="sobre-foto" data-rise data-delay="100"><img loading="lazy" decoding="async" src="assets/fotos/retrato-cor.webp" alt="Retrato de Vinicius Teixeira"></figure>
       <div>
         <p class="rotulo" data-fade>Sobre mim</p>
-        <h2 id="sobre-t" class="titulo" data-split="words" data-stagger="70">Marketing digital com <span class="acento">visão de funil</span> e decisão baseada em dados</h2>
+        <h2 id="sobre-t" class="titulo" data-split="words" data-stagger="70">Growth marketing com <span class="acento">visão de funil</span> e decisão baseada em dados</h2>
         <div class="sobre-textos" data-rise data-delay="250">
-          <p class="lead">Sou Vinicius Teixeira e estive à frente da comunicação digital do Cineteatro São Luiz, em Fortaleza.</p>
-          <p class="lead">Comecei na produção de conteúdo e fui para o inbound e a performance, sempre olhando o funil inteiro.</p>
-          <p class="lead">Trabalho de forma <i lang="en">data-driven</i>, testando formatos e criativos, e uso automações com Inteligência Artificial para ganhar agilidade.</p>
+          <p class="lead">Sou Vinicius Teixeira, profissional de marketing digital com atuação em growth marketing, CRM, aquisição e conteúdo.</p>
+          <p class="lead">Hoje sou Supervisor de Marketing Digital no Cineteatro São Luiz, em Fortaleza. Analiso o funil de vendas dos eventos e, por iniciativa própria, adotei a metodologia de growth na rotina.</p>
+          <p class="lead">Comecei na produção de conteúdo e passei por e&#8288;-&#8288;commerce e inbound, da aquisição à retenção. Decido com base em dados, faço testes A/&#8288;B e uso Inteligência Artificial generativa e agentes de IA para automatizar processos.</p>
         </div>
         <dl class="fatos" data-rise data-delay="350">
           <div><dt>6 anos</dt><dd>em marketing digital</dd></div>
-          <div><dt>11</dt><dd>certificações em marketing e comunicação</dd></div>
+          <div><dt>14</dt><dd>certificações e cursos em marketing, dados e IA</dd></div>
         </dl>
       </div>
     </div>
@@ -833,7 +839,7 @@ dialog { color: var(--nevoa); }
     <div class="wrap">
       <div class="sec-head">
         <p class="rotulo" data-fade>Trajetória</p>
-        <h2 id="traj-t" class="titulo h2" data-split="words" data-stagger="80">Da produção de conteúdo à <span class="acento">estratégia digital</span></h2>
+        <h2 id="traj-t" class="titulo h2" data-split="words" data-stagger="80">Da produção de conteúdo ao <span class="acento">growth marketing</span></h2>
       </div>
       <ol class="tl">
         <li class="tl-rail" aria-hidden="true"><svg preserveAspectRatio="none"></svg></li>
@@ -851,13 +857,13 @@ dialog { color: var(--nevoa); }
     <div class="faz-copy">
       <p class="rotulo" data-fade>O que eu faço</p>
       <h2 id="faz-t" class="titulo h2" data-split="words" data-stagger="80">Principais resultados que <span class="acento">entreguei</span></h2>
-      <p class="lead" data-fade data-delay="250">Planejamento, conversão e captação: um resultado de cada frente.</p>
+      <p class="lead" data-fade data-delay="250">Funil, receita, aquisição e conversão: um resultado de cada frente.</p>
     </div>
     <div class="deck" data-rise data-delay="200" role="region" aria-roledescription="carrossel" aria-label="Resultados por frente de trabalho">
       <div class="deck-pilha" tabindex="0" aria-live="polite"></div>
       <div class="deck-nav">
         <button class="seta prev" type="button" aria-label="Resultado anterior"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button>
-        <span class="deck-n" aria-hidden="true"><b>01</b> / 03</span>
+        <span class="deck-n" aria-hidden="true"><b>01</b> / 04</span>
         <button class="seta next" type="button" aria-label="Próximo resultado"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button>
       </div>
     </div>
@@ -960,13 +966,13 @@ dialog { color: var(--nevoa); }
     <div class="sec-head">
       <p class="rotulo" data-fade>Linha editorial&nbsp;· Cineteatro São Luiz</p>
       <h2 id="carr-t" class="titulo h2" data-split="words" data-stagger="80"><span class="acento">Carrosséis</span> educativos</h2>
-      <p class="lead" data-fade data-delay="200">Cinema, teatro e música em profundidade, nas seis editorias que criei para o Cineteatro, onde 40% da pauta virou repertório. Gire as pastas e clique na da frente para abrir.</p>
+      <p class="lead" data-fade data-delay="200">Cinema, teatro e música em profundidade, nas seis editorias que criei para o Cineteatro, onde 40% da pauta virou repertório. Escolha um baralho e abra uma carta.</p>
     </div>
     <div class="anel" aria-label="Carrosséis"></div>
     <div class="anel-ctrl">
-      <button class="seta prev" data-anel="-1" aria-label="Girar para a pasta anterior"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button>
+      <button class="seta prev" data-anel="-1" aria-label="Baralho anterior"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button>
       <span class="rotulo anel-n">01 / 07</span>
-      <button class="seta next" data-anel="1" aria-label="Girar para a próxima pasta"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button>
+      <button class="seta next" data-anel="1" aria-label="Próximo baralho"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button>
     </div>
     <div class="visor" role="tabpanel">
       <div class="slider" data-slider="carrossel">
@@ -982,7 +988,7 @@ dialog { color: var(--nevoa); }
       </div>
     </div>
     <dl class="carr-fatos" data-rise>
-      <div><dt>+169%</dt><dd>de interações no Instagram entre ago/25 e jun/26, em relação aos mesmos meses do ano anterior</dd></div>
+      <div><dt>+158%</dt><dd>de interações no Instagram entre ago/25 e mar/26, em relação aos mesmos meses do ano anterior</dd></div>
       <div><dt>+10,8%</dt><dd>de seguidores no Instagram entre ago/25 e out/26, mesmo com três meses de defeso eleitoral</dd></div>
     </dl>
   </div>
@@ -1119,7 +1125,7 @@ dialog { color: var(--nevoa); }
           <span class="faixa-play" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L9.6 6z" fill="currentColor"/></svg></span>
           <div class="faixa-corpo">
             <p class="faixa-meta"><span class="rotulo">Enem Action</span><span class="rotulo">Vídeo&nbsp;· 0:10</span></p>
-            <h3><button type="button" class="faixa-btn" aria-pressed="false">E&#8288;-&#8288;books Férias com Conteúdo</button></h3>
+            <h3><button type="button" class="faixa-btn" aria-pressed="false">E&#8288;-&#8288;books Férias com o EA</button></h3>
             <div class="faixa-txt"><div>
               <ul class="chips"><li>Redação</li><li>Isca digital</li><li>Inbound</li></ul>
             </div></div>
@@ -1221,14 +1227,14 @@ dialog { color: var(--nevoa); }
     </div>
     <div class="auto glass" data-rise data-delay="150">
       <div>
-        <p class="rotulo">Equipe e automações com Inteligência Artificial</p>
-        <h3>Rotina de equipe e automações com Inteligência Artificial</h3>
-        <p class="auto-txt">Orientei uma equipe de design, texto e vídeo, com pauta, briefing e planejamento editorial mensal a partir da programação do Cineteatro. Também ajudei a selecionar e formar três estagiários.</p>
+        <p class="rotulo">Equipe e automações com IA generativa e agentes de IA</p>
+        <h3>Rotina de equipe e automações com IA generativa e agentes de IA</h3>
+        <p class="auto-txt">Oriento a equipe criativa de design, texto e vídeo, com delegação de pautas, briefing e planejamento editorial mensal a partir da programação do Cineteatro. Também ajudei a selecionar e formar três estagiários.</p>
         <p class="auto-txt">Uso o Claude de forma avançada: criei com ele este portfólio, os dashboards do Cineteatro e motions para as redes.</p>
       </div>
       <div>
-      <p class="auto-txt auto-intro">No Cineteatro, criei automações com Claude e Zapier a partir das tarefas no ClickUp:</p>
-      <div class="fluxo" role="group" aria-label="Esquema das automações: as tasks do ClickUp passam pelo Claude e pelo Zapier, que geram quatro saídas">
+      <p class="auto-txt auto-intro">No Cineteatro, criei automações com Claude a partir das tarefas no ClickUp:</p>
+      <div class="fluxo" role="group" aria-label="Esquema das automações: as tasks do ClickUp passam pelo Claude, que gera quatro saídas">
         <svg class="fluxo-svg" aria-hidden="true"></svg>
         <div class="no no--origem" data-no="origem">
           <span class="no-rotulo">Origem</span>
@@ -1239,11 +1245,11 @@ dialog { color: var(--nevoa); }
         <div class="no no--hub" data-no="hub">
           <img class="no-simbolo" src="assets/marca/simbolo_cor_negativo.svg" alt="">
           <span class="no-rotulo">Automação</span>
-          <b>Claude + Zapier</b>
-          <span class="no-icos" data-icos="claude zapier"></span>
+          <b>Claude</b>
+          <span class="no-icos" data-icos="claude"></span>
         </div>
         <ul class="fluxo-saidas">
-          <li class="no" data-no="s0"><b><img class="marcador" src="assets/marca/simbolo_cor_negativo.svg" alt="">Calendário editorial</b><span class="sub">atualizado sozinho a cada mudança; era o que a gestão acompanhava</span></li>
+          <li class="no" data-no="s0"><b><img class="marcador" src="assets/marca/simbolo_cor_negativo.svg" alt="">Calendário editorial</b><span class="sub">atualizado sozinho a cada mudança; é o que a gestão acompanha</span></li>
           <li class="no" data-no="s1"><b><img class="marcador" src="assets/marca/simbolo_cor_negativo.svg" alt="">Auditorias</b><span class="sub">periódicas, das redes sociais e do site</span></li>
           <li class="no" data-no="s2"><b><img class="marcador" src="assets/marca/simbolo_cor_negativo.svg" alt="">Notificações</b><span class="sub">automáticas para o time</span></li>
           <li class="no" data-no="s3"><b><img class="marcador" src="assets/marca/simbolo_cor_negativo.svg" alt="">Posts em massa</b><span class="sub">disparo nas redes sociais</span></li>
@@ -1260,7 +1266,7 @@ dialog { color: var(--nevoa); }
       <p class="rotulo">Apresentações à gestão</p>
       <h3>Do plano tático ao relatório mensal</h3>
     </div>
-    <p class="auto-txt">Apresentei à gestão do Cineteatro o plano tático do ano, a linha editorial e os relatórios mensais de desempenho.</p>
+    <p class="auto-txt">Apresento à gestão e à curadoria os resultados de cada mês, além do plano tático do ano e da linha editorial.</p>
   </div>
   <div class="mosaico">
     <figure class="alto">
@@ -1277,11 +1283,11 @@ dialog { color: var(--nevoa); }
   </div>
 </div>
     <div class="grupos">
-      <div class="grupo glass" data-rise data-delay="100"><p class="rotulo">Gestão de tarefas</p><ul class="chips"><li data-tool="clickup">ClickUp</li><li data-tool="trello">Trello</li><li data-tool="asana">Asana</li><li data-tool="notion">Notion</li></ul></div>
-      <div class="grupo glass" data-rise data-delay="160"><p class="rotulo">Dados e pesquisa</p><ul class="chips"><li data-tool="googleanalytics">GA4</li><li data-tool="googlesearchconsole">Search Console</li><li data-tool="looker">Looker Studio</li><li data-tool="funnelytics">Funnelytics</li><li data-tool="googlesheets">Google Sheets</li><li>Entrevistas com público</li></ul></div>
+      <div class="grupo glass" data-rise data-delay="100"><p class="rotulo">Dados e pesquisa</p><ul class="chips"><li data-tool="googleanalytics">GA4</li><li>Google Tag Manager</li><li data-tool="googlesearchconsole">Search Console</li><li data-tool="looker">Looker Studio</li><li data-tool="funnelytics">Funnelytics</li><li data-tool="googlesheets">Google Sheets</li><li>Entrevistas com público</li></ul></div>
+      <div class="grupo glass" data-rise data-delay="160"><p class="rotulo">CRM, automação e Inteligência Artificial</p><ul class="chips"><li data-tool="rdstation">RD Station</li><li data-tool="manychat">Manychat</li><li data-tool="claude">Claude Code</li></ul></div>
       <div class="grupo glass" data-rise data-delay="220"><p class="rotulo">Mídia e canais digitais</p><ul class="chips"><li data-tool="meta">Meta&nbsp;Ads</li><li data-tool="googleads">Google&nbsp;Ads</li><li data-tool="instagram">Instagram</li><li data-tool="tiktok">TikTok</li><li data-tool="linkedin">LinkedIn</li><li data-tool="youtube">YouTube</li><li data-tool="whatsapp">WhatsApp Business</li><li data-tool="lojaintegrada">Loja Integrada</li></ul></div>
-      <div class="grupo glass" data-rise data-delay="250"><p class="rotulo">Agendamento e gestão de redes</p><ul class="chips"><li data-tool="mlabs">mLabs</li><li data-tool="etus">Etus</li><li data-tool="meta">Meta Business Suite</li></ul></div>
-      <div class="grupo glass" data-rise data-delay="280"><p class="rotulo">CRM, automação e Inteligência Artificial</p><ul class="chips"><li data-tool="rdstation">RD Station</li><li data-tool="manychat">Manychat</li><li data-tool="zapier">Zapier</li><li data-tool="claude">Claude</li></ul></div>
+      <div class="grupo glass" data-rise data-delay="250"><p class="rotulo">Gestão de tarefas</p><ul class="chips"><li data-tool="clickup">ClickUp</li><li data-tool="trello">Trello</li><li data-tool="asana">Asana</li><li data-tool="notion">Notion</li></ul></div>
+      <div class="grupo glass" data-rise data-delay="280"><p class="rotulo">Agendamento e gestão de redes</p><ul class="chips"><li data-tool="mlabs">mLabs</li><li data-tool="etus">Etus</li><li data-tool="meta">Meta Business Suite</li></ul></div>
       <div class="grupo glass" data-rise data-delay="340"><p class="rotulo">Criação</p><ul class="chips"><li data-tool="adobephotoshop">Photoshop</li><li data-tool="adobeillustrator">Illustrator</li><li data-tool="canva">Canva</li><li data-tool="capcut">CapCut</li></ul></div>
     </div>
   </div>
@@ -1322,17 +1328,17 @@ dialog { color: var(--nevoa); }
       <div data-rise data-delay="100">
         <ul class="formacao">
           <li><b>Marketing</b><span>Universidade de Fortaleza (Unifor)&nbsp;· 2026&nbsp;–&nbsp;2028, em andamento</span></li>
-          <li><b>Comunicação, Imagem e Styling</b><span>EEEP Leonel de Moura Brizola&nbsp;· 2017&nbsp;–&nbsp;2019</span></li>
+          <li><b>Técnico em Produção de Moda e Styling</b><span>EEEP Leonel de Moura Brizola&nbsp;· 2017&nbsp;–&nbsp;2019</span></li>
         </ul>
         <p class="rotulo bloco-t">Certificados</p>
         <ul class="certs-lista">
           <li>Analista de Growth Marketing <span class="meta"><span class="sep">· </span>Escola&nbsp;DNC&nbsp;· 246&nbsp;h&nbsp;· 2026</span></li>
-          <li>Analista de Social Media <span class="meta"><span class="sep">· </span>Escola&nbsp;DNC&nbsp;· 164&nbsp;h&nbsp;· 2026</span></li>
-          <li>Gestor de Tráfego <span class="meta"><span class="sep">· </span>Escola&nbsp;DNC&nbsp;· 134&nbsp;h&nbsp;· 2026</span></li>
-          <li>Analista de Marketing <span class="meta"><span class="sep">· </span>Escola&nbsp;DNC&nbsp;· 120&nbsp;h&nbsp;· 2026</span></li>
           <li>Analista de CRM <span class="meta"><span class="sep">· </span>Escola&nbsp;DNC&nbsp;· 114&nbsp;h&nbsp;· 2026</span></li>
+          <li>Analista de Marketing <span class="meta"><span class="sep">· </span>Escola&nbsp;DNC&nbsp;· 120&nbsp;h&nbsp;· 2026</span></li>
+          <li>Gestor de Tráfego <span class="meta"><span class="sep">· </span>Escola&nbsp;DNC&nbsp;· 134&nbsp;h&nbsp;· 2026</span></li>
           <li>Subido de Tráfego: <span class="tool" data-tool="googleads">Google&nbsp;Ads</span> <span class="meta"><span class="sep">· </span>Pedro&nbsp;Sobral&nbsp;· 2026</span></li>
-          <li>Subido de Tráfego: <span class="tool" data-tool="meta">Meta&nbsp;Ads</span> <span class="meta"><span class="sep">· </span>Pedro&nbsp;Sobral&nbsp;· 2026</span></li>
+          <li>Subido de Tráfego: <span class="tool" data-tool="meta">Meta&nbsp;Ads</span> <span class="meta"><span class="sep">· </span>Pedro&nbsp;Sobral&nbsp;· 2025</span></li>
+          <li>Analista de Social Media <span class="meta"><span class="sep">· </span>Escola&nbsp;DNC&nbsp;· 164&nbsp;h&nbsp;· 2026</span></li>
         </ul>
         <p class="rotulo bloco-t">Outros cursos</p>
         <ul class="certs-lista">
@@ -1340,17 +1346,20 @@ dialog { color: var(--nevoa); }
           <li>Análise de Dados + Estatística para Growth <span class="meta"><span class="sep">· </span>Escola&nbsp;DNC&nbsp;· 2026</span></li>
           <li>Conteúdo e SEO <span class="meta"><span class="sep">· </span>Escola&nbsp;DNC&nbsp;· 2026</span></li>
           <li>Growth Marketing <span class="meta"><span class="sep">· </span>Coderhouse&nbsp;· 2025</span></li>
+          <li>Inbound Marketing <span class="meta"><span class="sep">· </span>Escola&nbsp;DNC&nbsp;· 2026</span></li>
+          <li>Inteligência Artificial para Marketing <span class="meta"><span class="sep">· </span>Conversion&nbsp;· 2025</span></li>
+          <li>Capacita+: Construa com o Gemini <span class="meta"><span class="sep">· </span>Google&nbsp;Cloud&nbsp;· 2026</span></li>
         </ul>
       </div>
       <div class="slider" data-slider data-rise data-delay="200">
         <div class="slider-view"><div class="slider-track">
           <div class="slide"><div class="palco"><div class="mk-print"><img loading="lazy" decoding="async" src="assets/capas/cert-dnc-1.webp" alt="Certificado de Analista de Growth Marketing, Escola&nbsp;DNC" data-leg="Analista de Growth Marketing&nbsp;· Escola&nbsp;DNC&nbsp;· 246&nbsp;h"></div></div></div>
-          <div class="slide"><div class="palco"><div class="mk-print"><img decoding="async" src="assets/capas/cert-dnc-4.webp" alt="Certificado de Analista de Social Media, Escola&nbsp;DNC" loading="lazy" data-leg="Analista de Social Media&nbsp;· Escola&nbsp;DNC&nbsp;· 164&nbsp;h"></div></div></div>
-          <div class="slide"><div class="palco"><div class="mk-print"><img decoding="async" src="assets/capas/cert-dnc-2.webp" alt="Certificado de Gestor de Tráfego, Escola&nbsp;DNC" loading="lazy" data-leg="Gestor de Tráfego&nbsp;· Escola&nbsp;DNC&nbsp;· 134&nbsp;h"></div></div></div>
-          <div class="slide"><div class="palco"><div class="mk-print"><img decoding="async" src="assets/capas/cert-dnc-5.webp" alt="Certificado de Analista de Marketing, Escola&nbsp;DNC" loading="lazy" data-leg="Analista de Marketing&nbsp;· Escola&nbsp;DNC&nbsp;· 120&nbsp;h"></div></div></div>
           <div class="slide"><div class="palco"><div class="mk-print"><img decoding="async" src="assets/capas/cert-dnc-3.webp" alt="Certificado de Analista de CRM, Escola&nbsp;DNC" loading="lazy" data-leg="Analista de CRM&nbsp;· Escola&nbsp;DNC&nbsp;· 114&nbsp;h"></div></div></div>
+          <div class="slide"><div class="palco"><div class="mk-print"><img decoding="async" src="assets/capas/cert-dnc-5.webp" alt="Certificado de Analista de Marketing, Escola&nbsp;DNC" loading="lazy" data-leg="Analista de Marketing&nbsp;· Escola&nbsp;DNC&nbsp;· 120&nbsp;h"></div></div></div>
+          <div class="slide"><div class="palco"><div class="mk-print"><img decoding="async" src="assets/capas/cert-dnc-2.webp" alt="Certificado de Gestor de Tráfego, Escola&nbsp;DNC" loading="lazy" data-leg="Gestor de Tráfego&nbsp;· Escola&nbsp;DNC&nbsp;· 134&nbsp;h"></div></div></div>
           <div class="slide"><div class="palco"><div class="mk-print"><img decoding="async" src="assets/capas/cert-google-ads.webp" alt="Certificado Subido de Tráfego, Google&nbsp;Ads" loading="lazy" data-leg="Subido de Tráfego&nbsp;· Google&nbsp;Ads&nbsp;· Pedro&nbsp;Sobral"></div></div></div>
           <div class="slide"><div class="palco"><div class="mk-print"><img decoding="async" src="assets/capas/cert-meta-ads.webp" alt="Certificado Subido de Tráfego, Meta&nbsp;Ads" loading="lazy" data-leg="Subido de Tráfego&nbsp;· Meta&nbsp;Ads&nbsp;· Pedro&nbsp;Sobral"></div></div></div>
+          <div class="slide"><div class="palco"><div class="mk-print"><img decoding="async" src="assets/capas/cert-dnc-4.webp" alt="Certificado de Analista de Social Media, Escola&nbsp;DNC" loading="lazy" data-leg="Analista de Social Media&nbsp;· Escola&nbsp;DNC&nbsp;· 164&nbsp;h"></div></div></div>
         </div></div>
         <div class="slider-ctrl"><p class="slide-leg"></p><div class="botoes"><button class="seta prev" aria-label="Certificado anterior"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button><button class="seta next" aria-label="Próximo certificado"><svg viewBox="0 0 13.7 10.7"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></button></div></div>
       </div>
@@ -1364,7 +1373,7 @@ dialog { color: var(--nevoa); }
     <div class="contato-esq">
       <div>
         <h2 id="cont-t" class="titulo" data-split="words" data-stagger="90">Vamos <span class="acento">conversar?</span></h2>
-        <p class="lead" data-fade data-delay="250">Estou aberto a vagas em conteúdo, social media, mídia, inbound e automação de marketing.</p>
+        <p class="lead" data-fade data-delay="250">Aberto a conexões e trocas sobre growth, CRM, aquisição, dados e Inteligência Artificial.</p>
       </div>
       <div class="contato-acoes" data-rise data-delay="300">
         <a class="btn" href="#contato" data-k="mail"><span data-t="email">Enviar e&#8288;-&#8288;mail</span> <svg viewBox="0 0 13.7 10.7" aria-hidden="true"><path d="M0 5.35H13M8 10.35L13 5.35L8 .35" stroke="currentColor" fill="none"/></svg></a>
@@ -1385,7 +1394,7 @@ dialog { color: var(--nevoa); }
 <!-- Rodapé -->
 <footer class="hwf-root" style="--hwf-bg:#0E0C13;--hwf-ink:#F2EEE8;--hwf-mono:'Unbounded',system-ui,sans-serif">
   <div class="hwf-top">
-    <div class="hwf-brand"><strong>Vinicius Teixeira</strong><span>Estratégia digital em Fortaleza, CE</span></div>
+    <div class="hwf-brand"><strong>Vinicius Teixeira</strong><span>Growth marketing em Fortaleza, CE</span></div>
     <nav class="hwf-col" aria-label="Portfólio"><h3>Portfólio</h3><ul>
       <li><a class="hwf-link" href="#sobre">Sobre</a></li><li><a class="hwf-link" href="#cases">Cases</a></li><li><a class="hwf-link" href="#carrosseis">Carrosséis</a></li><li><a class="hwf-link" href="#videos">Vídeos</a></li></ul></nav>
     <nav class="hwf-col" aria-label="Contato"><h3>Contato</h3><ul>
@@ -1437,8 +1446,8 @@ a.hwf-link:focus-visible, .hwf-up:focus-visible { outline: 1px solid currentColo
 </dialog>
 
 <script type="module" src="assets/ceu.js?v=11"></script>
-<script type="module" src="assets/app.js?v=69"></script>
-<script type="module" src="assets/cases.js?v=45"></script>
+<script type="module" src="assets/app.js?v=71"></script>
+<script type="module" src="assets/cases.js?v=46"></script>
 <script type="module" src="assets/videos.js?v=5"></script>
 <script type="module" src="assets/leque.js?v=3"></script>
 <!-- O model-viewer é carregado pelo cases.js quando a seção de cases se aproxima -->
