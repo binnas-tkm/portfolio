@@ -293,14 +293,10 @@ main > section { position: relative; z-index: 6; }
   background: linear-gradient(rgb(14 12 19 / 0), rgb(14 12 19 / .7) 60%, var(--noite)); }
 
 /* ───────── Blocos claros ───────── */
-/* manual v3.3: claro e escuro em equilíbrio. O miolo claro é Névoa com a grade (módulo de 96 px, linha de 1 px, 7%),
-   que some nas bordas de cima e de baixo para não competir com o conteúdo */
+/* manual v3.3: claro e escuro em equilíbrio. O miolo claro é Névoa lisa, sem grade */
 .claro { position: relative; isolation: isolate; color: var(--noite); }
 .claro .rotulo { color: rgb(14 12 19 / .56); }
 .claro .lead { color: rgb(14 12 19 / .72); }
-.grade::before { content: ""; position: absolute; inset: 0; top: calc(var(--pe) * .58); bottom: var(--pe); z-index: -1; pointer-events: none;
-  background: linear-gradient(90deg, rgb(14 12 19 / .07) 1px, transparent 1px) center top / 96px 96px, linear-gradient(rgb(14 12 19 / .07) 1px, transparent 1px) center top / 96px 96px;
-  -webkit-mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
 
 /* ───────── Marcas onde trabalhei ───────── */
 /* Faixa Noite com a luz do crepúsculo subindo da borda de baixo (a composição "Linha" do manual).
@@ -835,7 +831,7 @@ dialog { color: var(--nevoa); }
   </section>
 
   <!-- 3 · Trajetória -->
-  <section id="trajetoria" class="sec traj claro grade" aria-labelledby="traj-t">
+  <section id="trajetoria" class="sec traj claro" aria-labelledby="traj-t">
     <div class="wrap">
       <div class="sec-head">
         <p class="rotulo" data-fade>Trajetória</p>
